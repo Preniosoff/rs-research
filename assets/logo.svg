@@ -1,32 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <defs>
-    <mask id="mask-waist">
-      <rect width="1024" height="1024" fill="white" />
-      <path
-        d="M 502 484 C 464 508, 452 536, 460 564"
-        fill="none"
-        stroke="black"
-        stroke-width="46"
-        stroke-linecap="butt"
-      />
-    </mask>
-    <mask id="mask-tail">
-      <rect width="1024" height="1024" fill="white" />
-      <path
-        d="M 520 538 L 570 608"
-        fill="none"
-        stroke="black"
-        stroke-width="46"
-        stroke-linecap="butt"
-      />
-    </mask>
-  </defs>
-
   <rect width="1024" height="1024" fill="#09090B" />
-
   <g transform="translate(0, 6)">
     <text
-      x="324"
+      x="328"
       y="610"
       text-anchor="middle"
       fill="#F4F4F5"
@@ -35,24 +11,12 @@
       font-weight="600"
       letter-spacing="-10"
     >R</text>
-
-    <g fill="none" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(36, 0)">
-      <path
-        d="M 502 484 C 454 514, 444 558, 468 588 C 492 616, 540 612, 566 574 L 584 542"
-        stroke="#7D93A8"
-        stroke-width="29"
-        mask="url(#mask-tail)"
-      />
-      <path
-        d="M 554 446 C 546 415, 520 401, 492 408 C 462 416, 456 449, 476 476 L 568 606"
-        stroke="#7D93A8"
-        stroke-width="29"
-        mask="url(#mask-waist)"
-      />
+    <g fill="none" stroke="#7D93A8" stroke-width="28" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(36, 0)">
+      <path d="M 552 446 C 544 415, 518 402, 492 408 C 462 415, 456 449, 478 478 L 570 606" />
+      <path d="M 480 502 C 452 524, 448 562, 472 588 C 496 614, 534 610, 560 578 L 580 546" />
     </g>
-
     <text
-      x="696"
+      x="694"
       y="610"
       text-anchor="middle"
       fill="#F4F4F5"
