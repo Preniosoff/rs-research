@@ -4,35 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R&amp;S — Research &amp; Supervision</title>
-  <meta name="description" content="R&amp;S is an independent research initiative building 24/7 AI infrastructure for fundamental scientific discovery under human supervision.">
+  <meta name="description" content="R&amp;S is an independent research initiative developing computational methods for 24/7 AI-assisted scientific discovery under human supervision.">
   <meta name="theme-color" content="#09090B">
   <meta name="robots" content="index, follow">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="R&amp;S — Research &amp; Supervision">
-  <meta property="og:description" content="Catalyzing fundamental research. 24/7 AI-assisted scientific research under human supervision.">
+  <meta property="og:description" content="Catalyzing fundamental research. Independent scientific research programmes and computational infrastructure under human supervision.">
   <meta property="og:image" content="./assets/og-image.png">
   <meta property="og:locale" content="en_US">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="R&amp;S — Research &amp; Supervision">
-  <meta name="twitter:description" content="Catalyzing fundamental research. 24/7 AI-assisted scientific research under human supervision.">
+  <meta name="twitter:description" content="Catalyzing fundamental research. Independent scientific research programmes and computational infrastructure under human supervision.">
   <meta name="twitter:image" content="./assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="wordmark" aria-label="R&amp;S — Research &amp; Supervision">
+      <a href="./" class="wordmark" aria-label="R&amp;S — Research &amp; Supervision">
         <span class="wordmark-letter">R</span><svg class="wordmark-amp-svg" viewBox="0 0 18 22" width="14" height="17" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
             <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
@@ -40,362 +39,290 @@
           </g>
         </svg><span class="wordmark-letter">S</span>
       </a>
+
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#approach">Approach</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#about">About</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" id="research-menu-trigger" aria-expanded="false" aria-controls="research-menu">
+            <span>Research</span>
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 4.5 L6 8 L9.5 4.5" />
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="research-menu" role="menu">
+            <a class="dropdown-item" data-prog="energy" href="./research/energy/" role="menuitem">
+              <span class="dropdown-code">01</span>
+              <span class="dropdown-name">R&amp;S Energy</span>
+              <span class="dropdown-sub">Energy systems and efficiency</span>
+            </a>
+            <a class="dropdown-item" data-prog="physics" href="./research/physics/" role="menuitem">
+              <span class="dropdown-code">02</span>
+              <span class="dropdown-name">R&amp;S Physics</span>
+              <span class="dropdown-sub">Fundamental and computational physics</span>
+            </a>
+            <a class="dropdown-item" data-prog="mathematics" href="./research/mathematics/" role="menuitem">
+              <span class="dropdown-code">03</span>
+              <span class="dropdown-name">R&amp;S Mathematics</span>
+              <span class="dropdown-sub">Mathematical methods and discovery</span>
+            </a>
+            <a class="dropdown-item" data-prog="climate" href="./research/climate/" role="menuitem">
+              <span class="dropdown-code">04</span>
+              <span class="dropdown-name">R&amp;S Climate</span>
+              <span class="dropdown-sub">Climate and environmental systems</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="./engine/">Engine</a>
+        <a class="nav-link" href="./about/">About</a>
       </nav>
+
+      <button type="button" class="mobile-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        Menu
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer">
+      <div class="container">
+        <div class="mobile-group-label">Research programmes</div>
+        <div class="mobile-links">
+          <a href="./research/energy/"><span>R&amp;S Energy</span><span class="mobile-code">01</span></a>
+          <a href="./research/physics/"><span>R&amp;S Physics</span><span class="mobile-code">02</span></a>
+          <a href="./research/mathematics/"><span>R&amp;S Mathematics</span><span class="mobile-code">03</span></a>
+          <a href="./research/climate/"><span>R&amp;S Climate</span><span class="mobile-code">04</span></a>
+        </div>
+        <div class="mobile-group-label">Initiative</div>
+        <div class="mobile-links">
+          <a href="./engine/"><span>R&amp;S Engine</span><span class="mobile-code">INFRA</span></a>
+          <a href="./about/"><span>About R&amp;S</span><span class="mobile-code">INFO</span></a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">RESEARCH &amp; SUPERVISION</p>
-          <h1 id="hero-title" class="hero-title">
-            Catalyzing<br>fundamental research.
-          </h1>
-          <p class="hero-description">
-            R&amp;S is an independent initiative building AI infrastructure to run scientific research 24/7 under human supervision.
+    <section class="band-hero" aria-labelledby="hero-title">
+      <div class="container grid-12 hero-layout">
+        <div class="col-5 hero-text-col">
+          <p class="mono-eyebrow">Research &amp; Supervision</p>
+          <h1 id="hero-title" class="page-title">Catalyzing fundamental research.</h1>
+          <p class="lead-copy">
+            R&amp;S is an independent research initiative developing computational methods for AI-assisted scientific discovery under human supervision.
           </p>
-          <div class="hero-meta-row">
-            <p class="hero-status">
-              <span class="status-indicator" aria-hidden="true"></span>
-              <span>Currently in development.</span>
-            </p>
+          <p class="body-copy">
+            Planned systems operate continuously, 24 hours a day, to explore literature, test mathematical models, and run numerical simulations—while human researchers retain full scientific authority.
+          </p>
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Research initiative — In development.</span>
           </div>
         </div>
 
-        <figure class="hero-visual">
-          <div class="canvas-stage">
-            <div class="stage-ambient" aria-hidden="true"></div>
+        <figure class="col-7">
+          <div class="hero-visual-stage">
             <canvas
-              id="phase-canvas"
-              aria-label="Procedural three-dimensional phase-space trajectory visualization representing continuous computational exploration"
+              id="lorenz-canvas"
+              aria-label="Three-dimensional Lorenz dynamical system trajectory visualization"
             ></canvas>
           </div>
-          <figcaption class="visual-meta">
-            <span class="visual-caption">Fig. 00 — Procedural phase-space trajectories (illustrative dynamical system).</span>
-            <span class="visual-readout" id="phase-readout" aria-hidden="true">x +0.00 · y +0.00 · z +0.00</span>
+          <figcaption class="hero-visual-caption">
+            <span>FIG. 00 — Lorenz attractor ($\sigma=10$, $\rho=28$, $\beta=8/3$). Illustrative dynamical system; not empirical R&amp;S data.</span>
+            <span id="lorenz-readout" aria-hidden="true">x +0.00 · y +0.00 · z +0.00</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 01 · Research -->
-    <section id="research" class="section reveal" aria-labelledby="research-heading">
+    <!-- Research Programmes (2x2 Editorial Grid) -->
+    <section id="programmes" class="band reveal" aria-labelledby="programmes-heading">
       <div class="container">
-        <div class="section-intro-wide">
-          <span class="section-index">01 · Research</span>
-          <div class="intro-split">
-            <h2 id="research-heading" class="section-title-lg">Research</h2>
-            <p class="lead-text">
-              R&amp;S is building a 24/7 computational infrastructure for continuous scientific work—from reading papers and forming hypotheses to running simulations and logging reproducible results.
+        <div class="grid-12 section-header-row">
+          <div class="col-5">
+            <span class="mono-eyebrow">01 · Research Programmes</span>
+            <h2 id="programmes-heading" class="section-heading">Planned scientific domains</h2>
+          </div>
+          <div class="col-7">
+            <p class="body-copy">
+              Four interdisciplinary programmes are currently scoped around shared computational and mathematical foundations. None of these programmes are presented as fully operational departments; R&amp;S Energy serves as the proposed pilot track.
             </p>
           </div>
         </div>
 
-        <div class="research-columns">
-          <div class="research-col">
-            <h3 class="column-kicker">24/7 capabilities</h3>
-            <ul class="capability-list">
-              <li class="capability-item">
-                <span class="capability-name">Literature synthesis</span>
-                <p class="capability-desc">Scans and cross-checks published work continuously to surface open questions.</p>
-              </li>
-              <li class="capability-item">
-                <span class="capability-name">Hypothesis &amp; math</span>
-                <p class="capability-desc">Proposes hypotheses, runs calculations, and verifies formal consistency.</p>
-              </li>
-              <li class="capability-item">
-                <span class="capability-name">Simulations</span>
-                <p class="capability-desc">Executes numerical models round the clock and examines computed outputs.</p>
-              </li>
-              <li class="capability-item">
-                <span class="capability-name">Research memory</span>
-                <p class="capability-desc">Builds a cumulative, reproducible record of experiments and draft reports.</p>
-              </li>
-            </ul>
-          </div>
-
-          <div class="research-col">
-            <h3 class="column-kicker">Planned domains</h3>
-            <ol class="domain-list">
-              <li class="domain-item">
-                <span class="domain-num">01</span>
-                <span class="domain-sep" aria-hidden="true">—</span>
-                <span class="domain-name">Mathematics</span>
-              </li>
-              <li class="domain-item">
-                <span class="domain-num">02</span>
-                <span class="domain-sep" aria-hidden="true">—</span>
-                <span class="domain-name">Physics</span>
-              </li>
-              <li class="domain-item">
-                <span class="domain-num">03</span>
-                <span class="domain-sep" aria-hidden="true">—</span>
-                <span class="domain-name">Energy systems</span>
-              </li>
-              <li class="domain-item">
-                <span class="domain-num">04</span>
-                <span class="domain-sep" aria-hidden="true">—</span>
-                <span class="domain-name">Environmental science</span>
-              </li>
-            </ol>
-            <p class="domain-note">
-              Planned focus areas alongside computational science, not active departments yet. Biomedical research may follow once domain expertise and required approvals are in place.
+        <div class="programmes-grid">
+          <article class="programme-entry" data-prog="energy">
+            <div class="programme-meta">
+              <span class="programme-ref">PROG. 01 · PILOT</span>
+              <span class="mono-meta">Heat transfer · Optimization</span>
+            </div>
+            <h3 class="programme-title">R&amp;S Energy</h3>
+            <p class="body-copy">
+              Numerical optimization of heat exchangers, industrial efficiency, energy conversion, and material trade-offs.
             </p>
-          </div>
+            <div class="programme-figure">
+              <picture>
+                <source srcset="./assets/figures/energy-heat-diffusion.webp" type="image/webp">
+                <img src="./assets/figures/energy-heat-diffusion.png" alt="2D heat diffusion field around a finned solid geometry" loading="lazy" width="1600" height="940">
+              </picture>
+            </div>
+            <a class="programme-link" href="./research/energy/">Explore R&amp;S Energy →</a>
+          </article>
+
+          <article class="programme-entry" data-prog="physics">
+            <div class="programme-meta">
+              <span class="programme-ref">PROG. 02</span>
+              <span class="mono-meta">Quantum · Nonlinear dynamics</span>
+            </div>
+            <h3 class="programme-title">R&amp;S Physics</h3>
+            <p class="body-copy">
+              Simulation and characterization of quantum systems, statistical mechanics, and nonlinear dynamical regimes.
+            </p>
+            <div class="programme-figure">
+              <picture>
+                <source srcset="./assets/figures/physics-phase-portrait.webp" type="image/webp">
+                <img src="./assets/figures/physics-phase-portrait.png" alt="Nonlinear damped Duffing oscillator phase portrait" loading="lazy" width="1600" height="960">
+              </picture>
+            </div>
+            <a class="programme-link" href="./research/physics/">Explore R&amp;S Physics →</a>
+          </article>
+
+          <article class="programme-entry" data-prog="mathematics">
+            <div class="programme-meta">
+              <span class="programme-ref">PROG. 03</span>
+              <span class="mono-meta">Analysis · Formal methods</span>
+            </div>
+            <h3 class="programme-title">R&amp;S Mathematics</h3>
+            <p class="body-copy">
+              Theoretical foundation for all programmes: differential geometry, non-convex optimization, and formal verification.
+            </p>
+            <div class="programme-figure">
+              <picture>
+                <source srcset="./assets/figures/math-catenoid.webp" type="image/webp">
+                <img src="./assets/figures/math-catenoid.png" alt="Three-dimensional minimal surface catenoid wireframe" loading="lazy" width="1520" height="1080">
+              </picture>
+            </div>
+            <a class="programme-link" href="./research/mathematics/">Explore R&amp;S Mathematics →</a>
+          </article>
+
+          <article class="programme-entry" data-prog="climate">
+            <div class="programme-meta">
+              <span class="programme-ref">PROG. 04</span>
+              <span class="mono-meta">Advection · Uncertainty</span>
+            </div>
+            <h3 class="programme-title">R&amp;S Climate</h3>
+            <p class="body-copy">
+              Idealized advection–diffusion models, atmospheric fluid dynamics, and rigorous uncertainty quantification.
+            </p>
+            <div class="programme-figure">
+              <picture>
+                <source srcset="./assets/figures/climate-advection-diffusion.webp" type="image/webp">
+                <img src="./assets/figures/climate-advection-diffusion.png" alt="Idealized 2D advection-diffusion scalar tracer simulation" loading="lazy" width="1520" height="1020">
+              </picture>
+            </div>
+            <a class="programme-link" href="./research/climate/">Explore R&amp;S Climate →</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 02 · Approach -->
-    <section id="approach" class="section reveal" aria-labelledby="approach-heading">
+    <!-- Shared Research Infrastructure (R&S Engine) -->
+    <section class="band reveal" aria-labelledby="engine-overview-heading">
       <div class="container">
-        <div class="section-intro-wide">
-          <span class="section-index">02 · Approach</span>
-          <div class="intro-split">
-            <h2 id="approach-heading" class="section-title-lg">Research framework</h2>
-            <p class="lead-text">
-              AI runs 24/7; human researchers set direction, validate findings, and control publication.
-            </p>
-          </div>
-        </div>
-
-        <div class="framework-track" role="region" aria-label="24/7 research workflow under continuous human supervision">
-          <div class="oversight-spine">
-            <span class="oversight-dot" aria-hidden="true"></span>
-            <span class="oversight-label">Continuous human supervision across every stage</span>
-          </div>
-
-          <ol class="track-nodes">
-            <li class="track-node">
-              <span class="node-marker" aria-hidden="true"></span>
-              <span class="node-num">01</span>
-              <span class="node-title">Scientific literature</span>
-            </li>
-            <li class="track-node">
-              <span class="node-marker" aria-hidden="true"></span>
-              <span class="node-num">02</span>
-              <span class="node-title">24/7 AI exploration</span>
-            </li>
-            <li class="track-node">
-              <span class="node-marker" aria-hidden="true"></span>
-              <span class="node-num">03</span>
-              <span class="node-title">Computational experimentation</span>
-            </li>
-            <li class="track-node">
-              <span class="node-marker" aria-hidden="true"></span>
-              <span class="node-num">04</span>
-              <span class="node-title">Human review</span>
-            </li>
-            <li class="track-node">
-              <span class="node-marker" aria-hidden="true"></span>
-              <span class="node-num">05</span>
-              <span class="node-title">Scientific publication</span>
-            </li>
-          </ol>
-        </div>
-
-        <div class="approach-notes">
-          <p class="body-text">
-            AI operates strictly as a scientific instrument, never as an independent authority.
-          </p>
-          <p class="body-text">
-            Every finding must be independently verifiable and reproducible.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · Philosophy -->
-    <section id="philosophy" class="section reveal" aria-labelledby="philosophy-heading">
-      <div class="container">
-        <div class="section-intro-wide">
-          <span class="section-index">03 · Philosophy</span>
-          <div class="intro-split">
-            <h2 id="philosophy-heading" class="section-title-lg">Human supervision</h2>
-            <div class="body-stack">
-              <p class="lead-text">
-                AI expands computational reach, while scientific judgment and responsibility remain human.
+        <div class="grid-12 section-header-row">
+          <div class="col-5">
+            <span class="mono-eyebrow">02 · Shared Infrastructure</span>
+            <h2 id="engine-overview-heading" class="section-heading">R&amp;S Engine</h2>
+            <div class="copy-stack" style="margin-top: 1.25rem;">
+              <p class="body-copy">
+                R&amp;S Engine is the proposed computational core designed to support 24/7 literature synthesis, hypothesis formulation, numerical simulation, and reproducibility checks across all domains.
               </p>
-              <p class="body-text">
-                Speed of output never takes precedence over scientific reliability.
+              <p class="body-copy">
+                Human researchers remain in the loop at every stage: setting research scope, authorizing compute runs, auditing reasoning traces, and validating findings prior to publication.
               </p>
+              <div style="margin-top: 0.5rem;">
+                <a class="inline-action-link" href="./engine/">View proposed architecture →</a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <dl class="principles-grid">
-          <div class="principle-card">
-            <dt class="principle-term">Human oversight</dt>
-            <dd class="principle-def">Researchers define questions, experimental constraints, and final validation.</dd>
-          </div>
-          <div class="principle-card">
-            <dt class="principle-term">Scientific integrity</dt>
-            <dd class="principle-def">Empirical rigor and negative results carry full weight.</dd>
-          </div>
-          <div class="principle-card">
-            <dt class="principle-term">Reproducibility</dt>
-            <dd class="principle-def">Code, parameters, and reasoning traces stay archived for audit.</dd>
-          </div>
-          <div class="principle-card">
-            <dt class="principle-term">Research independence</dt>
-            <dd class="principle-def">Fundamental inquiry stays insulated from short-term commercial pressure.</dd>
-          </div>
-          <div class="principle-card">
-            <dt class="principle-term">Transparency</dt>
-            <dd class="principle-def">Assumptions, sources, and uncertainties are documented explicitly.</dd>
-          </div>
-          <div class="principle-card">
-            <dt class="principle-term">24/7 exploration</dt>
-            <dd class="principle-def">Persistent compute sustains investigation continuously between human reviews.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 04 · Roadmap -->
-    <section id="roadmap" class="section reveal" aria-labelledby="roadmap-heading">
-      <div class="container">
-        <div class="section-intro-wide">
-          <span class="section-index">04 · Roadmap</span>
-          <div class="intro-split">
-            <h2 id="roadmap-heading" class="section-title-lg">Roadmap</h2>
-            <p class="lead-text">
-              Distinguishing immediate engineering steps from longer-term scientific ambitions.
-            </p>
-          </div>
-        </div>
-
-        <div class="roadmap-columns">
-          <div class="roadmap-col">
-            <h3 class="column-kicker">Near-term · Concrete steps</h3>
-            <ol class="roadmap-list">
-              <li class="roadmap-item">
-                <span class="roadmap-step">01</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Core 24/7 research pipeline</span>
-                  <p class="roadmap-desc">Build continuous literature ingestion, persistent memory, and experiment logging.</p>
-                </div>
-              </li>
-              <li class="roadmap-item">
-                <span class="roadmap-step">02</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Verification &amp; simulation benchmarks</span>
-                  <p class="roadmap-desc">Test automated math checks and numerical runs against known published baselines.</p>
-                </div>
-              </li>
-              <li class="roadmap-item">
-                <span class="roadmap-step">03</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Pilot collaborations</span>
-                  <p class="roadmap-desc">Run early supervised studies with independent researchers and partner labs.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="roadmap-col">
-            <h3 class="column-kicker">Long-term · Scientific ambitions</h3>
-            <ol class="roadmap-list">
-              <li class="roadmap-item">
-                <span class="roadmap-step">04</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Multidisciplinary infrastructure</span>
-                  <p class="roadmap-desc">Dedicated 24/7 compute across mathematics, physics, energy, and climate science.</p>
-                </div>
-              </li>
-              <li class="roadmap-item">
-                <span class="roadmap-step">05</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Self-sustaining funding loop</span>
-                  <p class="roadmap-desc">Reinvest applied contract revenue directly into independent fundamental work.</p>
-                </div>
-              </li>
-              <li class="roadmap-item">
-                <span class="roadmap-step">06</span>
-                <div class="roadmap-content">
-                  <span class="roadmap-title">Biomedical extension</span>
-                  <p class="roadmap-desc">Expand only when domain specialists, wet-lab partners, and approvals are in place.</p>
-                </div>
-              </li>
-            </ol>
+          <div class="col-7">
+            <figure class="figure-panel">
+              <div class="figure-panel-media">
+                <img src="./assets/figures/engine-research-cycle.svg" alt="Proposed 24/7 research cycle showing literature scan, hypothesis formulation, simulation, critique, persistent memory, and human audit gates" loading="lazy" width="880" height="320">
+              </div>
+              <figcaption class="figure-panel-caption">
+                <span class="figure-id">FIG. 01 — Proposed 24/7 research cycle</span>
+                <span class="figure-desc">Schematic interaction between literature synthesis, computational tools, persistent memory, and transversal human supervision. Architecture in development.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 · Sustainability -->
-    <section id="sustainability" class="section reveal" aria-labelledby="sustainability-heading">
-      <div class="container">
-        <div class="split-band">
-          <div class="split-band-lead">
-            <span class="section-index">05 · Sustainability</span>
-            <h2 id="sustainability-heading" class="section-title-lg">Research sustainability</h2>
-            <p class="lead-text">
-              A hybrid funding model combining applied work and institutional support to finance independent fundamental research.
-            </p>
-            <p class="body-text">
-              Applied revenue is reinvested into long-horizon science—economic sustainability serves research, not the reverse.
-            </p>
-          </div>
-
-          <div class="split-band-aside">
-            <h3 class="column-kicker">Funding mechanisms</h3>
-            <ul class="mechanisms-list" aria-label="Planned funding mechanisms">
-              <li>Industrial research partnerships</li>
-              <li>Applied research contracts</li>
-              <li>Technology licensing</li>
-              <li>Research grants</li>
-              <li>Scientific philanthropy</li>
-              <li>Institutional partnerships</li>
-            </ul>
-          </div>
+    <!-- Environmental Commitment -->
+    <section class="band reveal" aria-labelledby="environment-heading">
+      <div class="container grid-12">
+        <div class="col-5">
+          <span class="mono-eyebrow">03 · Environmental Scope</span>
+          <h2 id="environment-heading" class="section-heading">Environmental accountability</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- 06 · About & Contact -->
-    <section id="about" class="section section-about reveal" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about-block">
-          <span class="section-index">06 · About</span>
-          <h2 id="about-heading" class="about-title">An emerging research initiative</h2>
-          <p class="lead-text about-text">
-            R&amp;S is in early development and open to researchers, institutions, and partners interested in supervised 24/7 AI-assisted science.
+        <div class="col-7 copy-stack">
+          <p class="lead-copy">
+            Studying energy and climate systems requires measuring the resource cost of computation itself.
           </p>
-
-          <div class="contact-row" aria-label="Professional contact">
-            <span class="contact-label">Direct inquiry</span>
-            <div class="contact-actions">
-              <a class="contact-link" href="mailto:aboulkerjoseph@gmail.com">aboulkerjoseph@gmail.com</a>
-              <button type="button" class="copy-btn" id="copy-email-btn" data-email="aboulkerjoseph@gmail.com">Copy</button>
-            </div>
-          </div>
+          <p class="body-copy">
+            R&amp;S aims to address industrial heat losses, material efficiency, and idealized environmental transport models while instrumenting its own computational workflows for energy usage, compute hours, and execution limits.
+          </p>
+          <p class="body-copy">
+            Applied industrial research, licensing, and institutional grants are planned to cross-subsidize independent fundamental inquiry without compromising methodological rigor.
+          </p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">R&amp;S — Research &amp; Supervision</span>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <span class="footer-meta">Independent research initiative.</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">R&amp;S — Research &amp; Supervision</div>
+          <p class="body-copy" style="font-size: 0.875rem;">
+            Independent research initiative building supervised 24/7 computational infrastructure for fundamental science.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Programmes</div>
+          <ul class="footer-links">
+            <li><a href="./research/energy/">R&amp;S Energy</a></li>
+            <li><a href="./research/physics/">R&amp;S Physics</a></li>
+            <li><a href="./research/mathematics/">R&amp;S Mathematics</a></li>
+            <li><a href="./research/climate/">R&amp;S Climate</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Architecture</div>
+          <ul class="footer-links">
+            <li><a href="./engine/">R&amp;S Engine</a></li>
+            <li><a href="./about/">About R&amp;S</a></li>
+            <li><a href="./about/#roadmap">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:aboulkerjoseph@gmail.com">aboulkerjoseph@gmail.com</a></li>
+            <li><a href="https://github.com/Preniosoff/rs-research" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-right">
-        <span class="footer-meta">France, 2026.</span>
-        <span id="github-slot" class="footer-github" hidden></span>
+      <div class="footer-bottom">
+        <span>R&amp;S — Research &amp; Supervision · France, 2026.</span>
+        <span>Currently in development.</span>
       </div>
     </div>
   </footer>
 
-  <script src="./script.js" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="./script.js"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="mem-title">
+  <title id="mem-title">Persistent Scientific Memory Schema</title>
+  <rect width="880" height="340" fill="#111113" />
+
+  <text x="36" y="40" fill="#C4C8D0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11">
+    PROPOSED PERSISTENT SCIENTIFIC MEMORY &amp; VERSIONING MODEL
+  </text>
+
+  <!-- Central Backbone -->
+  <line x1="440" y1="72" x2="440" y2="288" stroke="#27272A" stroke-width="1.5" />
+
+  <!-- Four structured stores -->
+  <g stroke="#27272A" fill="#09090B">
+    <rect x="36" y="72" width="368" height="92" rx="2" />
+    <rect x="476" y="72" width="368" height="92" rx="2" />
+    <rect x="36" y="192" width="368" height="92" rx="2" />
+    <rect x="476" y="192" width="368" height="92" rx="2" />
+  </g>
+
+  <g stroke="#71717A" stroke-width="1">
+    <line x1="404" y1="118" x2="476" y2="118" />
+    <line x1="404" y1="238" x2="476" y2="238" />
+  </g>
+  <circle cx="440" cy="118" r="3.5" fill="#C4C8D0" />
+  <circle cx="440" cy="238" r="3.5" fill="#C4C8D0" />
+
+  <!-- Card 1 -->
+  <text x="56" y="98" fill="#C4C8D0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">01 · BIBLIOGRAPHIC GRAPH</text>
+  <text x="56" y="122" fill="#F4F4F5" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Citation &amp; Assumption Registry</text>
+  <text x="56" y="144" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="11.5">DOI links, scope boundaries, and contradictory findings</text>
+
+  <!-- Card 2 -->
+  <text x="496" y="98" fill="#C4C8D0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">02 · HYPOTHESIS LEDGER</text>
+  <text x="496" y="122" fill="#F4F4F5" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Versioned Claims &amp; Refutations</text>
+  <text x="496" y="144" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="11.5">Distinguishes conjecture, numerical check, and formal proof</text>
+
+  <!-- Card 3 -->
+  <text x="56" y="218" fill="#C4C8D0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">03 · REPRODUCIBILITY BUNDLE</text>
+  <text x="56" y="242" fill="#F4F4F5" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Deterministic Solver Snapshots</text>
+  <text x="56" y="264" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="11.5">Equations, boundary meshes, random seeds, SHA checksums</text>
+
+  <!-- Card 4 -->
+  <text x="496" y="218" fill="#C4C8D0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">04 · COMPUTE &amp; ENERGY LOG</text>
+  <text x="496" y="242" fill="#F4F4F5" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Cost &amp; Environmental Accounting</text>
+  <text x="496" y="264" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="11.5">CPU/GPU hours, estimated kWh per run, halt thresholds</text>
+
+  <text x="36" y="316" fill="#71717A" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10">
+    DESIGN SPECIFICATION — IMMUTABLE LOGS FOR INDEPENDENT HUMAN VERIFICATION
+  </text>
+</svg>

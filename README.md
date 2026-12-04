@@ -1,65 +1,50 @@
 # R&S — Research & Supervision
 
-Static landing page for **R&S (Research & Supervision)**, an independent scientific research initiative exploring continuous AI-assisted exploration under human supervision.
+Static scientific research portal for **R&S — Research & Supervision**, an independent initiative developing computational infrastructure for 24/7 AI-assisted scientific discovery under human supervision.
 
-## Repository Structure
+## Architecture
+
+Multi-page static architecture with relative asset resolution compatible with GitHub Pages subdirectory hosting (`https://<username>.github.io/rs-research/`):
 
 ```text
 .
-├── index.html          # Single-page English document and semantic structure
-├── styles.css          # Monochrome editorial layout and responsive design
-├── script.js           # Procedural phase-space visualization and UI interactions
-├── favicon.svg         # Typographic R&S vector icon
-├── assets/
-│   ├── og-image.png    # Open Graph preview image (1200x630)
-│   └── og-image.svg    # Vector source for the Open Graph image
-├── .nojekyll            # Disables Jekyll processing on GitHub Pages
-└── README.md
+├── index.html                      # Home (Hero + Lorenz attractor, 4 programmes, Engine overview)
+├── research/
+│   ├── energy/index.html           # R&S Energy (pilot programme)
+│   ├── physics/index.html          # R&S Physics
+│   ├── mathematics/index.html      # R&S Mathematics
+│   └── climate/index.html          # R&S Climate
+├── engine/index.html               # R&S Engine proposed distributed architecture
+├── about/index.html                # Mission, governance, qualitative roadmap, contact
+├── styles.css                      # Shared 12-column design system & programme accent tokens
+├── script.js                       # Navigation, KaTeX auto-render, Lorenz 3D canvas, scroll reveal
+├── favicon.svg                     # Typographic R&S vector icon
+├── sitemap.xml / robots.txt        # Search indexing metadata
+├── scripts/figures/                # Reproducible Python generators (NumPy, SciPy, Matplotlib, Pillow)
+└── assets/figures/                 # Generated PNG + WebP figures and technical SVG diagrams
 ```
 
-## Optional Configuration
+## Regenerating Scientific Figures
 
-No placeholder email addresses or external URLs are included by default. Once an institutional email address or public repository URL is available, set them at the top of `script.js`:
+All numerical and analytical figures can be reproduced deterministically from the Python scripts in `scripts/figures/`:
 
-```js
-const SITE_CONFIG = {
-  contactEmail: 'contact@example.org',
-  githubUrl: 'https://github.com/your-org/your-repo'
-};
+```bash
+pip install -r scripts/figures/requirements.txt
+python3 scripts/figures/generate_all.py
 ```
 
-When non-empty, the contact link appears in the **About** section and the repository link appears in the footer.
+This outputs high-resolution `.png` and optimized `.webp` figures directly into `assets/figures/`.
 
 ## Local Preview
-
-Serve the directory with any static HTTP server:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Open `http://localhost:8080`.
 
-## Deploying to GitHub Pages
+## GitHub Pages Deployment
 
-All asset references use relative paths (`./styles.css`, `./script.js`, `./favicon.svg`, `./assets/og-image.png`), so the site works both at a custom root domain and in a GitHub Pages repository subdirectory (`https://<username>.github.io/<repository>/`).
-
-1. Create a new repository on GitHub and push the contents of this directory to the `main` branch:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial R&S site"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repository>.git
-   git push -u origin main
-   ```
-
-2. Open the repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-5. After the deployment workflow finishes (typically under one minute), the site will be live at `https://<username>.github.io/<repository>/`.
-
-### Custom Domain (Optional)
-
-If you attach a custom domain under **Settings → Pages → Custom domain**, GitHub automatically creates a `CNAME` record file in the repository root. Update the Open Graph `og:image` and `twitter:image` URLs to absolute HTTPS URLs if required by external link preview crawlers.
+1. Push all changes to the `main` branch.
+2. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, and save.
+3. `.nojekyll` disables Jekyll processing so directory routes (`/research/energy/`, `/engine/`, `/about/`) and static assets resolve cleanly.

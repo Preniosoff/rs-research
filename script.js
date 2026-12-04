@@ -1,33 +1,68 @@
 /**
  * R&S — Research & Supervision
- * Static site configuration and procedural phase-space visualization.
+ * Shared navigation, KaTeX rendering, Lorenz hero visualization, and accessibility utilities.
  */
 
-const SITE_CONFIG = {
-  // Set a real email address (e.g., 'contact@yourdomain.org') to display the contact link in #about.
-  contactEmail: 'aboulkerjoseph@gmail.com',
-  // Set a real GitHub repository URL (e.g., 'https://github.com/org/repo') to display it in the footer.
-  githubUrl: 'https://github.com/Preniosoff/rs-research'
-};
-
-(function initSite() {
+(function initPortal() {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  configureOptionalLinks();
+  initDropdownNav();
+  initMobileNav();
   initCopyEmail();
   initScrollReveal(prefersReducedMotion);
-  initNavigationHighlight();
-  initPhaseVisualization(prefersReducedMotion);
+  initKaTeX();
+  initLorenzHero(prefersReducedMotion);
+
+  function initDropdownNav() {
+    const trigger = document.getElementById('research-menu-trigger');
+    const menu = document.getElementById('research-menu');
+    if (!trigger || !menu) return;
+
+    function setOpen(open) {
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.classList.toggle('is-open', open);
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const currentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && e.target !== trigger) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
+  function initMobileNav() {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      drawer.classList.toggle('is-open', !open);
+    });
+  }
 
   function initCopyEmail() {
     const btn = document.getElementById('copy-email-btn');
     if (!btn) return;
-    const email = btn.getAttribute('data-email') || SITE_CONFIG.contactEmail.trim();
+    const email = btn.getAttribute('data-email');
     if (!email) return;
 
-    let timerId = null;
+    let timer = null;
     btn.addEventListener('click', async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -42,8 +77,8 @@ const SITE_CONFIG = {
         }
         btn.textContent = 'Copied';
         btn.classList.add('is-copied');
-        if (timerId) window.clearTimeout(timerId);
-        timerId = window.setTimeout(() => {
+        if (timer) window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
           btn.textContent = 'Copy';
           btn.classList.remove('is-copied');
         }, 1800);
@@ -51,42 +86,6 @@ const SITE_CONFIG = {
         // Fallback: mailto link remains directly clickable
       }
     });
-  }
-
-  function configureOptionalLinks() {
-    const contactSlot = document.getElementById('contact-slot');
-    const email = SITE_CONFIG.contactEmail.trim();
-    if (contactSlot && email) {
-      const label = document.createElement('span');
-      label.className = 'contact-label';
-      label.textContent = 'Direct inquiry';
-
-      const link = document.createElement('a');
-      link.className = 'contact-link';
-      link.href = `mailto:${email}`;
-      link.textContent = email;
-
-      contactSlot.append(label, link);
-      contactSlot.hidden = false;
-    }
-
-    const githubSlot = document.getElementById('github-slot');
-    const repoUrl = SITE_CONFIG.githubUrl.trim();
-    if (githubSlot && repoUrl) {
-      const sep = document.createElement('span');
-      sep.className = 'footer-sep';
-      sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '·';
-
-      const link = document.createElement('a');
-      link.href = repoUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'GitHub';
-
-      githubSlot.append(sep, link);
-      githubSlot.hidden = false;
-    }
   }
 
   function initScrollReveal(reducedMotion) {
@@ -98,7 +97,7 @@ const SITE_CONFIG = {
 
     document.documentElement.classList.add('js-animate');
 
-    function revealVisibleOrAbove() {
+    function revealVisibleOrTarget() {
       const limit = window.innerHeight * 0.96;
       const hashId = window.location.hash ? window.location.hash.slice(1) : '';
       let reachedHash = false;
@@ -124,114 +123,82 @@ const SITE_CONFIG = {
           }
         });
       },
-      {
-        threshold: 0.04,
-        rootMargin: '0px 0px -16px 0px'
-      }
+      { threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
     );
 
-    revealVisibleOrAbove();
+    revealVisibleOrTarget();
     targets.forEach((el) => {
       if (!el.classList.contains('is-visible')) {
         observer.observe(el);
       }
     });
 
-    window.addEventListener('hashchange', revealVisibleOrAbove);
-    window.addEventListener('load', revealVisibleOrAbove);
+    window.addEventListener('hashchange', revealVisibleOrTarget);
+    window.addEventListener('load', revealVisibleOrTarget);
   }
 
-  function initNavigationHighlight() {
-    const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
-    if (!navLinks.length || !('IntersectionObserver' in window)) return;
-
-    const sectionMap = new Map();
-    navLinks.forEach((link) => {
-      const id = link.getAttribute('href').slice(1);
-      const section = document.getElementById(id);
-      if (section) sectionMap.set(section, link);
-    });
-
-    if (!sectionMap.size) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const link = sectionMap.get(entry.target);
-          if (!link) return;
-          if (entry.isIntersecting) {
-            navLinks.forEach((item) => item.classList.remove('is-active'));
-            link.classList.add('is-active');
-          }
+  function initKaTeX() {
+    const run = () => {
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
         });
-      },
-      {
-        rootMargin: '-35% 0px -55% 0px',
-        threshold: 0
       }
-    );
-
-    sectionMap.forEach((_, section) => observer.observe(section));
+    };
+    run();
+    window.addEventListener('load', run);
   }
 
-  function initPhaseVisualization(reducedMotion) {
-    const canvas = document.getElementById('phase-canvas');
+  function initLorenzHero(reducedMotion) {
+    const canvas = document.getElementById('lorenz-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const readoutEl = document.getElementById('phase-readout');
+    const readout = document.getElementById('lorenz-readout');
 
-    // Thomas' cyclically symmetric attractor: dx/dt = sin(y) - b*x, etc.
-    const b = 0.198;
-    const dt = 0.095;
-    const trailLength = 340;
-    const warmSteps = 420;
+    // Classical Lorenz system: sigma = 10, rho = 28, beta = 8/3
+    const sigma = 10.0;
+    const rho = 28.0;
+    const beta = 8.0 / 3.0;
+    const dt = 0.0085;
+    const trailLength = 1900;
+    const warmSteps = 2600;
+
+    function rk4(s) {
+      const f = (x, y, z) => ({
+        dx: sigma * (y - x),
+        dy: x * (rho - z) - y,
+        dz: x * y - beta * z
+      });
+      const k1 = f(s.x, s.y, s.z);
+      const k2 = f(s.x + 0.5 * dt * k1.dx, s.y + 0.5 * dt * k1.dy, s.z + 0.5 * dt * k1.dz);
+      const k3 = f(s.x + 0.5 * dt * k2.dx, s.y + 0.5 * dt * k2.dy, s.z + 0.5 * dt * k2.dz);
+      const k4 = f(s.x + dt * k3.dx, s.y + dt * k3.dy, s.z + dt * k3.dz);
+      s.x += (dt / 6.0) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
+      s.y += (dt / 6.0) * (k1.dy + 2 * k2.dy + 2 * k3.dy + k4.dy);
+      s.z += (dt / 6.0) * (k1.dz + 2 * k2.dz + 2 * k3.dz + k4.dz);
+    }
 
     const seeds = [
-      { x: 0.12, y: 0.0, z: 0.0, primary: true },
-      { x: 0.14, y: 0.02, z: -0.02, primary: false },
-      { x: -0.1, y: 0.14, z: 0.04, primary: false },
-      { x: 0.04, y: -0.12, z: 0.15, primary: false },
-      { x: -0.15, y: -0.04, z: -0.12, primary: false }
+      { x: 1.0, y: 1.0, z: 1.0, primary: true },
+      { x: 1.005, y: 1.0, z: 1.0, primary: false },
+      { x: -1.0, y: -1.0, z: 1.05, primary: false }
     ];
-
-    function rk4Step(s) {
-      const f = (x, y, z) => ({
-        dx: Math.sin(y) - b * x,
-        dy: Math.sin(z) - b * y,
-        dz: Math.sin(x) - b * z
-      });
-
-      const k1 = f(s.x, s.y, s.z);
-      const k2 = f(
-        s.x + 0.5 * dt * k1.dx,
-        s.y + 0.5 * dt * k1.dy,
-        s.z + 0.5 * dt * k1.dz
-      );
-      const k3 = f(
-        s.x + 0.5 * dt * k2.dx,
-        s.y + 0.5 * dt * k2.dy,
-        s.z + 0.5 * dt * k2.dz
-      );
-      const k4 = f(
-        s.x + dt * k3.dx,
-        s.y + dt * k3.dy,
-        s.z + dt * k3.dz
-      );
-
-      s.x += (dt / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx);
-      s.y += (dt / 6) * (k1.dy + 2 * k2.dy + 2 * k3.dy + k4.dy);
-      s.z += (dt / 6) * (k1.dz + 2 * k2.dz + 2 * k3.dz + k4.dz);
-    }
 
     const trajectories = seeds.map((seed) => {
       const state = { x: seed.x, y: seed.y, z: seed.z };
       const points = [];
       for (let i = 0; i < warmSteps; i++) {
-        rk4Step(state);
+        rk4(state);
         if (i >= warmSteps - trailLength) {
-          points.push({ x: state.x, y: state.y, z: state.z });
+          points.push({ x: state.x, y: state.y, z: state.z - 25.0 });
         }
       }
       return { state, points, primary: seed.primary };
@@ -240,16 +207,12 @@ const SITE_CONFIG = {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let yaw = 0.62;
-    const basePitch = 0.44;
-    let pointerOffsetX = 0;
-    let pointerOffsetY = 0;
-    let targetOffsetX = 0;
-    let targetOffsetY = 0;
+    let yaw = -0.82;
+    const pitch = 0.34;
     let isVisible = true;
     let rafId = null;
-    let lastTimestamp = 0;
-    let readoutAccumulator = 0;
+    let lastTs = 0;
+    let readoutAcc = 0;
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -259,109 +222,68 @@ const SITE_CONFIG = {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawFrame();
+      draw();
     }
 
     function project(pt) {
-      const effectiveYaw = yaw + pointerOffsetX;
-      const effectivePitch = basePitch + pointerOffsetY;
-      const cy = Math.cos(effectiveYaw);
-      const sy = Math.sin(effectiveYaw);
-      const cp = Math.cos(effectivePitch);
-      const sp = Math.sin(effectivePitch);
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const cp = Math.cos(pitch);
+      const sp = Math.sin(pitch);
 
-      const x1 = pt.x * cy - pt.z * sy;
-      const z1 = pt.x * sy + pt.z * cy;
-      const y2 = pt.y * cp - z1 * sp;
-      const z2 = pt.y * sp + z1 * cp;
+      const x1 = pt.x * cy - pt.y * sy;
+      const y1 = pt.x * sy + pt.y * cy;
+      const z2 = pt.z * cp - y1 * sp;
+      const y2 = pt.z * sp + y1 * cp;
 
-      const scale = Math.min(width, height) * 0.11;
-      const perspective = 1 / (1 - z2 * 0.045);
+      const scale = Math.min(width, height) * 0.0185;
+      const persp = 1.0 / (1.0 - y2 * 0.008);
       return {
-        x: width * 0.5 + x1 * scale * perspective,
-        y: height * 0.5 - y2 * scale * perspective,
-        depth: z2
+        x: width * 0.5 + x1 * scale * persp,
+        y: height * 0.54 - z2 * scale * persp
       };
     }
 
-    function drawReferenceFrame() {
-      const extent = 3.2;
-      const axes = [
-        [{ x: -extent, y: 0, z: 0 }, { x: extent, y: 0, z: 0 }],
-        [{ x: 0, y: -extent, z: 0 }, { x: 0, y: extent, z: 0 }],
-        [{ x: 0, y: 0, z: -extent }, { x: 0, y: 0, z: extent }]
-      ];
-
-      // Faint equatorial calibration ring in 3D space
-      const ringRadius = 2.65;
-      const ringSteps = 64;
+    function drawReferenceGrid() {
+      ctx.strokeStyle = 'rgba(39, 39, 42, 0.55)';
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(39, 39, 42, 0.52)';
-      ctx.beginPath();
-      for (let i = 0; i <= ringSteps; i++) {
-        const theta = (i / ringSteps) * Math.PI * 2;
-        const p = project({
-          x: Math.cos(theta) * ringRadius,
-          y: 0,
-          z: Math.sin(theta) * ringRadius
-        });
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      }
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(39, 39, 42, 0.72)';
-
-      axes.forEach(([a, bPt]) => {
+      const e = 22;
+      const axes = [
+        [{ x: -e, y: 0, z: -22 }, { x: e, y: 0, z: -22 }],
+        [{ x: 0, y: -e, z: -22 }, { x: 0, y: e, z: -22 }],
+        [{ x: 0, y: 0, z: -22 }, { x: 0, y: 0, z: 22 }]
+      ];
+      axes.forEach(([a, b]) => {
         const pa = project(a);
-        const pb = project(bPt);
+        const pb = project(b);
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
         ctx.stroke();
       });
-
-      // Subtle calibration ticks along each axis
-      const ticks = [-2, -1, 1, 2];
-      ctx.fillStyle = 'rgba(113, 113, 122, 0.55)';
-      ticks.forEach((t) => {
-        const pts = [
-          project({ x: t, y: 0, z: 0 }),
-          project({ x: 0, y: t, z: 0 }),
-          project({ x: 0, y: 0, z: t })
-        ];
-        pts.forEach((p) => {
-          ctx.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, 2, 2);
-        });
-      });
     }
 
     function drawTrajectories() {
-      const segmentSize = 18;
-
-      trajectories.forEach((traj) => {
+      const chunk = 28;
+      trajectories.forEach((traj, idx) => {
         const pts = traj.points;
         const n = pts.length;
-        if (n < 2) return;
-
-        ctx.lineWidth = traj.primary ? 1.25 : 0.9;
+        ctx.lineWidth = traj.primary ? 1.15 : 0.75;
         ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
 
-        for (let i = 0; i < n - 1; i += segmentSize) {
-          const end = Math.min(i + segmentSize, n - 1);
-          const progress = end / (n - 1);
-          const alpha = traj.primary
-            ? 0.08 + progress * 0.78
-            : 0.04 + progress * 0.32;
-
+        for (let i = 0; i < n - 1; i += chunk) {
+          const end = Math.min(i + chunk, n - 1);
+          const prog = end / (n - 1);
+          const alpha = traj.primary ? 0.1 + prog * 0.78 : 0.04 + prog * 0.28;
           ctx.strokeStyle = traj.primary
             ? `rgba(244, 244, 245, ${alpha.toFixed(3)})`
-            : `rgba(161, 161, 170, ${alpha.toFixed(3)})`;
+            : idx === 1
+              ? `rgba(145, 175, 203, ${alpha.toFixed(3)})`
+              : `rgba(113, 113, 122, ${alpha.toFixed(3)})`;
 
           ctx.beginPath();
-          const startProj = project(pts[i]);
-          ctx.moveTo(startProj.x, startProj.y);
+          const p0 = project(pts[i]);
+          ctx.moveTo(p0.x, p0.y);
           for (let j = i + 1; j <= end; j++) {
             const p = project(pts[j]);
             ctx.lineTo(p.x, p.y);
@@ -369,93 +291,69 @@ const SITE_CONFIG = {
           ctx.stroke();
         }
 
-        const head = project(pts[n - 1]);
         if (traj.primary) {
-          // Subtle crosshair reticle around primary trajectory state
-          ctx.strokeStyle = 'rgba(110, 133, 156, 0.55)';
-          ctx.lineWidth = 1;
+          const head = project(pts[n - 1]);
+          ctx.fillStyle = '#91AFCB';
           ctx.beginPath();
-          ctx.moveTo(head.x - 7, head.y);
-          ctx.lineTo(head.x - 3, head.y);
-          ctx.moveTo(head.x + 3, head.y);
-          ctx.lineTo(head.x + 7, head.y);
-          ctx.moveTo(head.x, head.y - 7);
-          ctx.lineTo(head.x, head.y - 3);
-          ctx.moveTo(head.x, head.y + 3);
-          ctx.lineTo(head.x, head.y + 7);
-          ctx.stroke();
-
-          ctx.fillStyle = '#6E859C';
-          ctx.beginPath();
-          ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = 'rgba(161, 161, 170, 0.45)';
-          ctx.beginPath();
-          ctx.arc(head.x, head.y, 1.3, 0, Math.PI * 2);
+          ctx.arc(head.x, head.y, 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
       });
     }
 
     function updateReadout() {
-      if (!readoutEl) return;
+      if (!readout) return;
       const s = trajectories[0].state;
       const fmt = (v) => (v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
-      readoutEl.textContent = `x ${fmt(s.x)} · y ${fmt(s.y)} · z ${fmt(s.z)}`;
+      readout.textContent = `x ${fmt(s.x)} · y ${fmt(s.y)} · z ${fmt(s.z)}`;
     }
 
-    function drawFrame() {
+    function draw() {
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
-      drawReferenceFrame();
+      drawReferenceGrid();
       drawTrajectories();
       updateReadout();
     }
 
-    function tick(timestamp) {
+    function tick(ts) {
       if (!isVisible || document.hidden || reducedMotion) {
         rafId = null;
         return;
       }
+      if (!lastTs) lastTs = ts;
+      const elapsed = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
 
-      if (!lastTimestamp) lastTimestamp = timestamp;
-      const elapsed = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
-      lastTimestamp = timestamp;
-
-      yaw += elapsed * 0.075;
-      const damp = 1 - Math.exp(-elapsed * 4.5);
-      pointerOffsetX += (targetOffsetX - pointerOffsetX) * damp;
-      pointerOffsetY += (targetOffsetY - pointerOffsetY) * damp;
-      readoutAccumulator += elapsed;
+      yaw += elapsed * 0.055;
+      readoutAcc += elapsed;
 
       trajectories.forEach((traj) => {
-        rk4Step(traj.state);
-        traj.points.push({ x: traj.state.x, y: traj.state.y, z: traj.state.z });
+        rk4(traj.state);
+        traj.points.push({ x: traj.state.x, y: traj.state.y, z: traj.state.z - 25.0 });
         if (traj.points.length > trailLength) {
           traj.points.shift();
         }
       });
 
       ctx.clearRect(0, 0, width, height);
-      drawReferenceFrame();
+      drawReferenceGrid();
       drawTrajectories();
 
-      if (readoutAccumulator >= 0.12) {
+      if (readoutAcc >= 0.14) {
         updateReadout();
-        readoutAccumulator = 0;
+        readoutAcc = 0;
       }
-
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function startLoop() {
+    function start() {
       if (reducedMotion || rafId !== null || document.hidden || !isVisible) return;
-      lastTimestamp = 0;
+      lastTs = 0;
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function stopLoop() {
+    function stop() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
@@ -463,54 +361,25 @@ const SITE_CONFIG = {
     }
 
     if ('ResizeObserver' in window) {
-      const ro = new ResizeObserver(resize);
-      ro.observe(canvas.parentElement);
+      new ResizeObserver(resize).observe(canvas.parentElement);
     } else {
       window.addEventListener('resize', resize);
     }
 
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          isVisible = entries[0].isIntersecting;
-          if (isVisible) {
-            startLoop();
-          } else {
-            stopLoop();
-          }
-        },
-        { threshold: 0.02 }
-      );
-      io.observe(canvas);
+      new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) start();
+        else stop();
+      }, { threshold: 0.02 }).observe(canvas);
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        stopLoop();
-      } else {
-        startLoop();
-      }
+      if (document.hidden) stop();
+      else start();
     });
 
-    if (!reducedMotion) {
-      canvas.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        targetOffsetX = nx * 0.34;
-        targetOffsetY = -ny * 0.22;
-      });
-
-      canvas.addEventListener('pointerleave', () => {
-        targetOffsetX = 0;
-        targetOffsetY = 0;
-      });
-    }
-
     resize();
-    if (!reducedMotion) {
-      startLoop();
-    }
+    if (!reducedMotion) start();
   }
 })();
