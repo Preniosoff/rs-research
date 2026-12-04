@@ -33,8 +33,22 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="wordmark" aria-label="R&amp;S — Research &amp; Supervision">
-        <span class="wordmark-span" aria-hidden="true"><span class="wordmark-node"></span></span>
-        <span class="wordmark-text"><span class="wordmark-letter">R</span><span class="wordmark-amp" aria-hidden="true">&amp;</span><span class="wordmark-letter">S</span></span>
+        <span class="wordmark-letter">R</span><svg class="wordmark-amp-svg" viewBox="0 0 18 22" width="14" height="17" aria-hidden="true">
+          <defs>
+            <mask id="wm-waist">
+              <rect width="18" height="22" fill="white" />
+              <path d="M 8.5 9.2 C 4.9 11.4, 3.8 14.0, 4.5 16.6" fill="none" stroke="black" stroke-width="4.2" stroke-linecap="butt" />
+            </mask>
+            <mask id="wm-tail">
+              <rect width="18" height="22" fill="white" />
+              <path d="M 10.2 14.2 L 15.0 20.8" fill="none" stroke="black" stroke-width="4.2" stroke-linecap="butt" />
+            </mask>
+          </defs>
+          <g fill="none" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
+            <path d="M 8.5 9.2 C 4.0 12.0, 3.0 16.2, 5.3 19.0 C 7.6 21.6, 12.1 21.2, 14.6 17.6 L 16.2 14.6" stroke="currentColor" stroke-width="2.6" mask="url(#wm-tail)" />
+            <path d="M 13.4 5.6 C 12.7 2.7, 10.2 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.1 8.4 L 14.8 20.6" stroke="currentColor" stroke-width="2.6" mask="url(#wm-waist)" />
+          </g>
+        </svg><span class="wordmark-letter">S</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#research">Research</a>

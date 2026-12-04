@@ -107,12 +107,9 @@ a {
 }
 
 .wordmark {
-  position: relative;
   display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.25rem;
-  font-size: 1.0625rem;
+  align-items: center;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -120,50 +117,20 @@ a {
   padding-block: 0.25rem;
 }
 
-.wordmark-span {
-  position: relative;
-  display: block;
-  height: 3px;
-  border-top: 1px solid rgba(113, 113, 122, 0.45);
-  border-left: 1px solid rgba(113, 113, 122, 0.45);
-  border-right: 1px solid rgba(113, 113, 122, 0.45);
-  transition: border-color var(--transition-fast);
-}
-
-.wordmark-node {
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background-color: var(--accent-steel);
-  transform: translateX(-50%);
-  box-shadow: 0 0 0 2px var(--bg);
-}
-
-.wordmark-text {
-  display: inline-flex;
-  align-items: baseline;
-}
-
 .wordmark-letter {
   display: inline-block;
 }
 
-.wordmark-amp {
-  font-weight: 400;
-  font-size: 0.9em;
+.wordmark-amp-svg {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.96em;
+  margin-inline: 0.04em;
   color: #7D93A8;
-  margin-inline: 0.03em;
   transition: color var(--transition-fast);
 }
 
-.wordmark:hover .wordmark-span {
-  border-color: var(--accent-steel-dim);
-}
-
-.wordmark:hover .wordmark-amp {
+.wordmark:hover .wordmark-amp-svg {
   color: var(--text-primary);
 }
 

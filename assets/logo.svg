@@ -1,55 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <radialGradient id="bg-glow" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#6E859C" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="meridian-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6E859C" stop-opacity="0" />
-      <stop offset="30%" stop-color="#6E859C" stop-opacity="0.24" />
-      <stop offset="70%" stop-color="#6E859C" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#6E859C" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="catalytic-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#27272A" stop-opacity="0" />
-      <stop offset="28%" stop-color="#71717A" stop-opacity="0.35" />
-      <stop offset="50%" stop-color="#6E859C" stop-opacity="0.75" />
-      <stop offset="72%" stop-color="#71717A" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#27272A" stop-opacity="0" />
-    </linearGradient>
+    <mask id="mask-waist">
+      <rect width="1024" height="1024" fill="white" />
+      <path
+        d="M 502 484 C 464 508, 452 536, 460 564"
+        fill="none"
+        stroke="black"
+        stroke-width="46"
+        stroke-linecap="butt"
+      />
+    </mask>
+    <mask id="mask-tail">
+      <rect width="1024" height="1024" fill="white" />
+      <path
+        d="M 520 538 L 570 608"
+        fill="none"
+        stroke="black"
+        stroke-width="46"
+        stroke-linecap="butt"
+      />
+    </mask>
   </defs>
 
   <rect width="1024" height="1024" fill="#09090B" />
-  <rect width="1024" height="1024" fill="url(#bg-glow)" />
 
-  <!-- Optical meridian -->
-  <rect x="511" y="150" width="2" height="724" fill="url(#meridian-grad)" />
+  <g transform="translate(0, 6)">
+    <text
+      x="324"
+      y="610"
+      text-anchor="middle"
+      fill="#F4F4F5"
+      font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="296"
+      font-weight="600"
+      letter-spacing="-10"
+    >R</text>
 
-  <!-- Corner calibration ticks -->
-  <g fill="none" stroke="#71717A" stroke-opacity="0.32" stroke-width="2">
-    <path d="M120 146 V120 H146" />
-    <path d="M878 120 H904 V146" />
-    <path d="M120 878 V904 H146" />
-    <path d="M878 904 H904 V878" />
+    <g fill="none" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(36, 0)">
+      <path
+        d="M 502 484 C 454 514, 444 558, 468 588 C 492 616, 540 612, 566 574 L 584 542"
+        stroke="#7D93A8"
+        stroke-width="29"
+        mask="url(#mask-tail)"
+      />
+      <path
+        d="M 554 446 C 546 415, 520 401, 492 408 C 462 416, 456 449, 476 476 L 568 606"
+        stroke="#7D93A8"
+        stroke-width="29"
+        mask="url(#mask-waist)"
+      />
+    </g>
+
+    <text
+      x="696"
+      y="610"
+      text-anchor="middle"
+      fill="#F4F4F5"
+      font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="296"
+      font-weight="600"
+      letter-spacing="-10"
+    >S</text>
   </g>
-
-  <!-- Supervision span bar -->
-  <path d="M217 360 V346 H807 V360" fill="none" stroke="#71717A" stroke-opacity="0.45" stroke-width="2" />
-  <circle cx="512" cy="346" r="10" fill="#09090B" />
-  <circle cx="512" cy="346" r="5" fill="#6E859C" />
-
-  <!-- Typographic lockup -->
-  <text
-    x="512"
-    y="618"
-    text-anchor="middle"
-    fill="#F4F4F5"
-    font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-    font-size="288"
-    font-weight="600"
-    letter-spacing="-15"
-  >R<tspan fill="#7D93A8" font-weight="400" font-size="254">&amp;</tspan>S</text>
-
-  <!-- Catalytic baseline -->
-  <rect x="217" y="672" width="590" height="2" fill="url(#catalytic-grad)" />
 </svg>
