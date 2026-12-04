@@ -41,7 +41,7 @@ body {
   background-color: var(--bg);
   color: var(--text-primary);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, dt, figure, figcaption {
@@ -594,7 +594,63 @@ a {
   color: var(--text-secondary);
 }
 
-/* 04 · Sustainability Split Band */
+/* 04 · Roadmap */
+.roadmap-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.roadmap-col {
+  min-width: 0;
+}
+
+.roadmap-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.roadmap-item:hover {
+  border-bottom-color: var(--text-muted);
+}
+
+.roadmap-step {
+  font-size: 0.8125rem;
+  color: var(--accent-steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.roadmap-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.roadmap-title {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.roadmap-desc {
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* 05 · Sustainability Split Band */
 .split-band {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -653,7 +709,7 @@ a {
   background-color: var(--accent-steel);
 }
 
-/* 05 · About Closing Band */
+/* 06 · About & Contact */
 .section-about {
   padding-block: clamp(5rem, 9vw, 8rem);
 }
@@ -675,13 +731,13 @@ a {
   color: var(--text-secondary);
 }
 
-.contact-slot:not([hidden]) {
+.contact-row {
   margin-top: 2.25rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem 1.5rem;
 }
 
@@ -691,8 +747,15 @@ a {
   color: var(--text-muted);
 }
 
+.contact-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
 .contact-link {
-  font-size: 0.9375rem;
+  font-size: 0.96875rem;
   color: var(--text-primary);
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.15rem;
@@ -702,6 +765,30 @@ a {
 .contact-link:hover {
   color: var(--accent-steel);
   border-bottom-color: var(--accent-steel);
+}
+
+.copy-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.copy-btn.is-copied {
+  color: var(--accent-steel);
+  border-color: var(--accent-steel-dim);
 }
 
 /* Footer */
@@ -773,6 +860,7 @@ html.js-animate .reveal.is-visible {
   .hero-grid,
   .intro-split,
   .research-columns,
+  .roadmap-columns,
   .split-band {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -846,6 +934,14 @@ html.js-animate .reveal.is-visible {
 }
 
 @media (max-width: 640px) {
+  .site-nav {
+    gap: 0.95rem;
+  }
+
+  .site-nav a {
+    font-size: 0.8125rem;
+  }
+
   .principles-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;

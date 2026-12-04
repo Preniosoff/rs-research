@@ -5,7 +5,7 @@
 
 const SITE_CONFIG = {
   // Set a real email address (e.g., 'contact@yourdomain.org') to display the contact link in #about.
-  contactEmail: '',
+  contactEmail: 'aboulkerjoseph@gmail.com',
   // Set a real GitHub repository URL (e.g., 'https://github.com/org/repo') to display it in the footer.
   githubUrl: 'https://github.com/Preniosoff/rs-research'
 };
@@ -16,9 +16,42 @@ const SITE_CONFIG = {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   configureOptionalLinks();
+  initCopyEmail();
   initScrollReveal(prefersReducedMotion);
   initNavigationHighlight();
   initPhaseVisualization(prefersReducedMotion);
+
+  function initCopyEmail() {
+    const btn = document.getElementById('copy-email-btn');
+    if (!btn) return;
+    const email = btn.getAttribute('data-email') || SITE_CONFIG.contactEmail.trim();
+    if (!email) return;
+
+    let timerId = null;
+    btn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const input = document.createElement('input');
+          input.value = email;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+        }
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        if (timerId) window.clearTimeout(timerId);
+        timerId = window.setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch (_) {
+        // Fallback: mailto link remains directly clickable
+      }
+    });
+  }
 
   function configureOptionalLinks() {
     const contactSlot = document.getElementById('contact-slot');
@@ -65,6 +98,23 @@ const SITE_CONFIG = {
 
     document.documentElement.classList.add('js-animate');
 
+    function revealVisibleOrAbove() {
+      const limit = window.innerHeight * 0.96;
+      const hashId = window.location.hash ? window.location.hash.slice(1) : '';
+      let reachedHash = false;
+
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= limit || (hashId && !reachedHash)) {
+          el.classList.add('is-visible');
+        }
+        if (hashId && el.id === hashId) {
+          el.classList.add('is-visible');
+          reachedHash = true;
+        }
+      });
+    }
+
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -75,19 +125,20 @@ const SITE_CONFIG = {
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -32px 0px'
+        threshold: 0.04,
+        rootMargin: '0px 0px -16px 0px'
       }
     );
 
+    revealVisibleOrAbove();
     targets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add('is-visible');
-      } else {
+      if (!el.classList.contains('is-visible')) {
         observer.observe(el);
       }
     });
+
+    window.addEventListener('hashchange', revealVisibleOrAbove);
+    window.addEventListener('load', revealVisibleOrAbove);
   }
 
   function initNavigationHighlight() {
