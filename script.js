@@ -7,7 +7,7 @@ const SITE_CONFIG = {
   // Set a real email address (e.g., 'contact@yourdomain.org') to display the contact link in #about.
   contactEmail: '',
   // Set a real GitHub repository URL (e.g., 'https://github.com/org/repo') to display it in the footer.
-  githubUrl: ''
+  githubUrl: 'https://github.com/Preniosoff/rs-research'
 };
 
 (function initSite() {
