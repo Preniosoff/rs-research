@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="8" fill="#09090B" />
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="7.25" fill="none" stroke="#27272A" stroke-width="1.5" />
+  <rect width="64" height="64" rx="10" fill="#09090B" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="9.25" fill="none" stroke="#27272A" stroke-width="1.5" />
+  <path d="M14 21 V18.5 H50 V21" fill="none" stroke="#71717A" stroke-opacity="0.5" stroke-width="1" />
+  <circle cx="32" cy="18.5" r="2.2" fill="#6E859C" />
   <text
     x="32"
-    y="39.5"
+    y="42"
     text-anchor="middle"
     fill="#F4F4F5"
-    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-size="22"
+    font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+    font-size="21"
     font-weight="600"
-    letter-spacing="-0.8"
-  >R<tspan fill="#71717A" font-weight="400">&amp;</tspan>S</text>
+    letter-spacing="-1"
+  >R<tspan fill="#7D93A8" font-weight="400">&amp;</tspan>S</text>
 </svg>
