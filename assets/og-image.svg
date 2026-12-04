@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#09090B" />
+  <g stroke="#27272A" stroke-width="1">
+    <line x1="80" y1="80" x2="1120" y2="80" />
+    <line x1="80" y1="550" x2="1120" y2="550" />
+    <line x1="80" y1="80" x2="80" y2="550" />
+    <line x1="1120" y1="80" x2="1120" y2="550" />
+  </g>
+  <text
+    x="140"
+    y="168"
+    fill="#6E859C"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="14"
+    letter-spacing="2.4"
+  >RESEARCH &amp; SUPERVISION</text>
+  <text
+    x="140"
+    y="285"
+    fill="#F4F4F5"
+    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="64"
+    font-weight="500"
+    letter-spacing="-1.8"
+  >R<tspan fill="#71717A" font-weight="400">&amp;</tspan>S</text>
+  <text
+    x="140"
+    y="355"
+    fill="#F4F4F5"
+    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="38"
+    font-weight="400"
+    letter-spacing="-0.8"
+  >Catalyzing fundamental research.</text>
+  <text
+    x="140"
+    y="420"
+    fill="#A1A1AA"
+    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="22"
+    font-weight="400"
+  >Independent scientific research infrastructure under human supervision.</text>
+  <text
+    x="140"
+    y="505"
+    fill="#71717A"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="13"
+    letter-spacing="1.4"
+  >FRANCE, 2026 · CURRENTLY IN DEVELOPMENT</text>
+</svg>
