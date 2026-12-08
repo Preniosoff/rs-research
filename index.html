@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261208-2">
+  <link rel="stylesheet" href="./styles.css?v=20261208-5">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -117,6 +117,29 @@
             <dd><span class="status-dot" aria-hidden="true"></span>In design and development.</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Trailer -->
+    <section class="film trailer" id="trailer" aria-labelledby="trailer-heading">
+      <div class="container">
+        <div class="film-head reveal">
+          <h2 id="trailer-heading" class="eyebrow">Trailer</h2>
+          <p class="film-head-note">Research is changing scale. 0:47, with sound.</p>
+        </div>
+        <figure class="film-figure reveal">
+          <div class="film-stage trailer-stage" id="trailer-stage">
+            <video class="trailer-video" id="trailer-video" preload="metadata" playsinline
+                   poster="./assets/video/rs-trailer-poster.jpg">
+              <source src="./assets/video/rs-trailer.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="trailer-play" id="trailer-play" aria-label="Play the R&amp;S trailer, with sound">
+              <span class="trailer-play-ring" aria-hidden="true"><span class="trailer-play-icon"></span></span>
+              <span class="trailer-play-label">Play trailer</span>
+            </button>
+          </div>
+          <figcaption class="arch-note">R&amp;S trailer. Includes licence-free stock footage of cities; R&amp;S infrastructure is in development.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -453,6 +476,6 @@
     </div>
   </footer>
 
-  <script defer src="./script.js?v=20261208-2"></script>
+  <script defer src="./script.js?v=20261208-5"></script>
 </body>
 </html>

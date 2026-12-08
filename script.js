@@ -17,6 +17,7 @@
   initCopyEmail();
   initArchitecture();
   initFilm();
+  initTrailer();
 
   window.requestAnimationFrame(function () { root.classList.add('is-ready'); });
 
@@ -650,6 +651,34 @@
     }
     pickLayout();
     setPlaying(playing);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Trailer: plays with sound on request, native controls once started      */
+  /* ---------------------------------------------------------------------- */
+  function initTrailer() {
+    var stage = document.getElementById('trailer-stage');
+    var video = document.getElementById('trailer-video');
+    var play = document.getElementById('trailer-play');
+    if (!stage || !video || !play) return;
+    play.addEventListener('click', function () {
+      video.controls = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      video.focus();
+    });
+    video.addEventListener('play', function () { stage.classList.add('is-playing'); });
+    video.addEventListener('ended', function () {
+      stage.classList.remove('is-playing');
+      video.controls = false;
+      video.currentTime = 0;
+      video.load();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (!e.isIntersecting && !video.paused) video.pause(); });
+      }, { threshold: 0.15 }).observe(stage);
+    }
   }
 
   /* ---------------------------------------------------------------------- */
