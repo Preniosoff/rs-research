@@ -1,51 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#09090B" />
-  <g stroke="#27272A" stroke-width="1">
-    <line x1="80" y1="80" x2="1120" y2="80" />
-    <line x1="80" y1="550" x2="1120" y2="550" />
-    <line x1="80" y1="80" x2="80" y2="550" />
-    <line x1="1120" y1="80" x2="1120" y2="550" />
+  <rect width="1200" height="630" fill="#08090A" />
+  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 96H1200M0 192H1200M0 288H1200M0 384H1200M0 480H1200M0 576H1200" />
+    <path d="M96 0V630M192 0V630M288 0V630M384 0V630M480 0V630M576 0V630M672 0V630M768 0V630M864 0V630M960 0V630M1056 0V630M1152 0V630" />
   </g>
-  <text
-    x="140"
-    y="168"
-    fill="#6E859C"
-    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-    font-size="14"
-    letter-spacing="2.4"
-  >RESEARCH &amp; SUPERVISION</text>
-  <text
-    x="140"
-    y="285"
-    fill="#F4F4F5"
-    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-size="64"
-    font-weight="500"
-    letter-spacing="-1.8"
-  >R<tspan fill="#71717A" font-weight="400">&amp;</tspan>S</text>
-  <text
-    x="140"
-    y="355"
-    fill="#F4F4F5"
-    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-size="38"
-    font-weight="400"
-    letter-spacing="-0.8"
-  >Catalyzing fundamental research.</text>
-  <text
-    x="140"
-    y="420"
-    fill="#A1A1AA"
-    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
-    font-size="22"
-    font-weight="400"
-  >Independent scientific research infrastructure under human supervision.</text>
-  <text
-    x="140"
-    y="505"
-    fill="#71717A"
-    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-    font-size="13"
-    letter-spacing="1.4"
-  >FRANCE, 2026 · CURRENTLY IN DEVELOPMENT</text>
+  <g transform="translate(88, 96)">
+    <text x="0" y="40" fill="#F2F3F5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="600" letter-spacing="-2">R</text>
+    <g fill="none" stroke="#7D93A8" stroke-width="4.6" stroke-linecap="butt" stroke-linejoin="round" transform="translate(33, 2) scale(2.05) skewX(-4) translate(0.8, 0)">
+      <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" stroke-width="2.4" />
+      <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" stroke-width="2.4" />
+    </g>
+    <text x="72" y="40" fill="#F2F3F5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="600" letter-spacing="-2">S</text>
+  </g>
+  <text x="88" y="250" fill="#6E737C" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">RESEARCH &amp; SUPERVISION</text>
+  <text x="84" y="350" fill="#F2F3F5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="500" letter-spacing="-3.6">Human-supervised</text>
+  <text x="84" y="440" fill="#F2F3F5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="500" letter-spacing="-3.6">AI research.</text>
+  <line x1="88" y1="510" x2="1112" y2="510" stroke="#1B1D21" />
+  <rect x="88" y="545" width="7" height="7" fill="#9DB3C6" />
+  <text x="108" y="553" fill="#6E737C" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">RESEARCH INFRASTRUCTURE IN DEVELOPMENT</text>
+  <text x="1112" y="553" text-anchor="end" fill="#6E737C" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">FRANCE · 2026</text>
 </svg>

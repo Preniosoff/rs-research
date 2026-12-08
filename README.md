@@ -1,41 +1,28 @@
 # R&S — Research & Supervision
 
-Static scientific research portal for **R&S — Research & Supervision**, an independent initiative developing computational infrastructure for 24/7 AI-assisted scientific discovery under human supervision.
+Institutional website for **R&S — Research & Supervision**, a deeptech project developing scientific research infrastructure for human-supervised AI research.
 
-## Architecture
+Single static page. No build step, no framework, no runtime dependencies besides Google Fonts (Inter, IBM Plex Mono).
 
-Multi-page static architecture with relative asset resolution compatible with GitHub Pages subdirectory hosting (`https://<username>.github.io/rs-research/`):
+## Structure
 
 ```text
 .
-├── index.html                      # Home (Hero + Lorenz attractor, 4 programmes, Engine overview)
-├── research/
-│   ├── energy/index.html           # R&S Energy (pilot programme)
-│   ├── physics/index.html          # R&S Physics
-│   ├── mathematics/index.html      # R&S Mathematics
-│   └── climate/index.html          # R&S Climate
-├── engine/index.html               # R&S Engine proposed distributed architecture
-├── about/index.html                # Mission, governance, qualitative roadmap, contact
-├── styles.css                      # Shared 12-column design system & programme accent tokens
-├── script.js                       # Navigation, KaTeX auto-render, Lorenz 3D canvas, scroll reveal
-├── favicon.svg                     # Typographic R&S vector icon
-├── sitemap.xml / robots.txt        # Search indexing metadata
-├── scripts/figures/                # Reproducible Python generators (NumPy, SciPy, Matplotlib, Pillow)
-└── assets/figures/                 # Generated PNG + WebP figures and technical SVG diagrams
+├── index.html          # Single page: Hero, Infrastructure, Integration, Supervision, Vision, Contact
+├── styles.css          # Design tokens and all page styles
+├── script.js           # Navigation, scroll reveal, copy-to-clipboard, interactive architecture diagram
+├── favicon.svg         # R&S mark (white R and S, blue ampersand)
+├── assets/
+│   ├── logo.svg        # Official R&S logo
+│   ├── og-image.svg    # Open Graph source
+│   └── og-image.png    # Open Graph image (1200×630), rendered from og-image.svg
+├── robots.txt
+└── sitemap.xml
 ```
 
-## Regenerating Scientific Figures
+The architecture diagram in the *Research infrastructure* section is generated as inline SVG by `script.js` from a small data model (components, flows, supervision controls, research cycle steps). It switches between a wide and a vertical layout depending on the available width, and its autoplay respects `prefers-reduced-motion`.
 
-All numerical and analytical figures can be reproduced deterministically from the Python scripts in `scripts/figures/`:
-
-```bash
-pip install -r scripts/figures/requirements.txt
-python3 scripts/figures/generate_all.py
-```
-
-This outputs high-resolution `.png` and optimized `.webp` figures directly into `assets/figures/`.
-
-## Local Preview
+## Local preview
 
 ```bash
 python3 -m http.server 8080
@@ -43,8 +30,10 @@ python3 -m http.server 8080
 
 Open `http://localhost:8080`.
 
-## GitHub Pages Deployment
+## Regenerating the Open Graph image
 
-1. Push all changes to the `main` branch.
-2. In GitHub **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, and save.
-3. `.nojekyll` disables Jekyll processing so directory routes (`/research/energy/`, `/engine/`, `/about/`) and static assets resolve cleanly.
+`assets/og-image.png` is a 1200×630 render of `assets/og-image.svg` with the Inter and IBM Plex Mono web fonts loaded (for example with headless Chrome, `--window-size=1200,630 --screenshot`).
+
+## Deployment
+
+GitHub Pages, `main` branch, `/ (root)`. `.nojekyll` disables Jekyll processing.
