@@ -120,6 +120,71 @@
       </div>
     </section>
 
+    <!-- Concept film -->
+    <section class="film" id="film" aria-labelledby="film-heading">
+      <div class="container">
+        <div class="film-head reveal">
+          <h2 id="film-heading" class="eyebrow">Concept film</h2>
+          <p class="film-head-note">A supervised investigation, from question to validated result.</p>
+        </div>
+
+        <figure class="film-figure reveal">
+          <div class="film-stage" id="film-stage">
+            <canvas class="film-canvas" id="film-canvas" aria-hidden="true"></canvas>
+
+            <div class="film-hud" aria-hidden="true">
+              <span>R&amp;S · Concept film</span>
+              <span class="film-time" id="film-time">00:00 / 00:00</span>
+            </div>
+
+            <div class="film-caption" id="film-caption" aria-hidden="true">
+              <p class="film-kicker" id="film-kicker"></p>
+              <p class="film-title" id="film-title"></p>
+              <p class="film-console" id="film-console"></p>
+            </div>
+
+            <div class="film-end" aria-hidden="true">
+              <p class="film-end-mark">
+                <span>R</span><svg viewBox="0 0 18 22" focusable="false">
+                  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
+                    <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
+                    <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" />
+                  </g>
+                </svg><span>S</span>
+              </p>
+              <p class="film-end-title">Human-supervised AI research.</p>
+              <p class="film-end-sub">Research infrastructure in development</p>
+            </div>
+
+            <div class="film-controls">
+              <button type="button" class="film-play" id="film-play" aria-pressed="true" aria-label="Pause concept film">
+                <span class="film-play-icon" aria-hidden="true"></span>
+              </button>
+              <ol class="film-segs" id="film-segs" aria-label="Film chapters">
+                <li><button type="button" class="film-seg" data-scene="0" aria-label="Chapter 1: Direction"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="1" aria-label="Chapter 2: Investigation"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="2" aria-label="Chapter 3: Memory"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="3" aria-label="Chapter 4: Supervision"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="4" aria-label="Chapter 5: Validation"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="5" aria-label="Chapter 6: R&amp;S"><span></span></button></li>
+              </ol>
+            </div>
+          </div>
+
+          <ol class="visually-hidden">
+            <li>Direction. Researchers set the question, the scope and the review requirements.</li>
+            <li>Investigation. AI agents for literature, hypotheses, computation and critique investigate continuously.</li>
+            <li>Memory. Every source, run and decision is recorded in a persistent memory.</li>
+            <li>Supervision. Researchers can redirect or stop any agent at any time.</li>
+            <li>Validation. Nothing becomes a result without human approval; rejected findings are kept in memory.</li>
+            <li>R&amp;S. Human-supervised AI research. Research infrastructure in development.</li>
+          </ol>
+
+          <figcaption class="arch-note">Illustrative concept animation. It does not show a working product.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- 01 Research infrastructure -->
     <section class="section" id="infrastructure" aria-labelledby="infrastructure-title">
       <div class="container">
