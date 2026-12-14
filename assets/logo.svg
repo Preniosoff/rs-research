@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#09090B" />
+  <g transform="translate(0, 6)">
+    <text
+      x="328"
+      y="610"
+      text-anchor="middle"
+      fill="#F4F4F5"
+      font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="296"
+      font-weight="600"
+      letter-spacing="-10"
+    >R</text>
+    <g fill="none" stroke="#7D93A8" stroke-width="28" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(36, 0)">
+      <path d="M 552 446 C 544 415, 518 402, 492 408 C 462 415, 456 449, 478 478 L 570 606" />
+      <path d="M 480 502 C 452 524, 448 562, 472 588 C 496 614, 534 610, 560 578 L 580 546" />
+    </g>
+    <text
+      x="694"
+      y="610"
+      text-anchor="middle"
+      fill="#F4F4F5"
+      font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="296"
+      font-weight="600"
+      letter-spacing="-10"
+    >S</text>
+  </g>
+</svg>
