@@ -9,7 +9,10 @@ The software is developed in a separate private repository and is not
 distributed; no software code, documentation or build instructions belong
 here.
 
-Publishing: GitHub Pages, branch `main`, folder `/ (root)`. `.nojekyll`
+Publishing: GitHub Pages, branch `main`, folder `/ (root)`. Changes to the
+website are pushed directly to `main`, without pull requests (owner's
+decision, 2026-12-15); each one is checked locally before and on the
+published site after. `.nojekyll`
 disables Jekyll processing. Stylesheet and script links carry a `?v=` value,
 changed with each update so that browsers load the new files.
 
