@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-9"
+V = "20261215-10"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -24,6 +24,14 @@ def on_white(h):
     h = h.lstrip('#'); r, g, b = [int(h[i:i+2], 16) for i in (0, 2, 4)]
     while (1.05) / (lum('%02x%02x%02x' % (r, g, b)) + 0.05) < 3.0:
         r, g, b = int(r * 0.92), int(g * 0.92), int(b * 0.92)
+    return '#%02X%02X%02X' % (r, g, b)
+
+def on_dark(h):
+    """Lighten a brand colour until it reaches 3:1 against the dark page."""
+    h = h.lstrip('#'); r, g, b = [int(h[i:i+2], 16) for i in (0, 2, 4)]
+    while (lum('%02x%02x%02x' % (r, g, b)) + 0.05) / (lum('0f1114') + 0.05) < 3.0:
+        r, g, b = r + (255 - r) // 8 + 1, g + (255 - g) // 8 + 1, b + (255 - b) // 8 + 1
+        r, g, b = min(r, 255), min(g, 255), min(b, 255)
     return '#%02X%02X%02X' % (r, g, b)
 
 COLOR_FILES = {"apacheparquet", "c", "cplusplus", "fortran", "julia", "jupyter", "matlab", "numpy",
@@ -116,7 +124,7 @@ def logo(item):
     cls = "logo has-color" if has_color else "logo"
     style = ""
     if col and not has_color:
-        style = ' style="--hc:%s"' % on_white(col)
+        style = ' style="--hc:%s;--hcd:%s"' % (on_white(col), on_dark(col))
     if kind == "x":
         ic = '<span class="logo-letter">%s</span>' % icon
     else:
@@ -183,7 +191,11 @@ def page():
   <title>%(title)s</title>
   <meta name="description" content="%(desc)s">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Dark theme chosen with the header button: apply it before the page paints.
+    try { if (localStorage.getItem('rs-site-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="%(url)s">
   <link rel="alternate" hreflang="en" href="%(base)s">
@@ -235,7 +247,7 @@ def page():
 <a class="skip" href="#main">%(skip)s</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark" src="%(p)sassets/emblem.svg" alt="" width="36" height="38"><span class="brand-text"><span class="brand-name">R&amp;S</span><span class="brand-sub">Research &amp; Supervision</span></span></a>
+    <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark only-light" src="%(p)sassets/emblem.svg" alt="" width="36" height="38"><img class="brand-mark only-dark" src="%(p)sassets/emblem-dark.svg" alt="" width="36" height="38"><span class="brand-text"><span class="brand-name">R&amp;S</span><span class="brand-sub">Research &amp; Supervision</span></span></a>
     <nav class="nav" aria-label="%(navl)s">
       <a href="#stakes">%(n1)s</a>
       <a href="#sobriety">%(n2)s</a>
@@ -243,13 +255,14 @@ def page():
       <a href="#sovereignty">%(n4)s</a>
       <a href="#ecosystem">%(n5)s</a>
       <a href="#software">%(n6)s</a>
+      <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="%(thl)s" title="%(thl)s" hidden><svg class="only-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="only-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
       <a class="lang" href="%(other)s" hreflang="%(olang)s" lang="%(olang)s" data-lang="%(olang)s">%(olabel)s</a>
       <a class="btn btn--dark" href="#contact">%(n7)s</a>
     </nav>
   </div>
 </header>
 <main id="main">''' % dict(skip=t("Skip to content", "Aller au contenu"), home=t("R&amp;S, back to top", "R&amp;S, retour en haut"),
-                           wm=WORDMARK, p=p, navl=t("Main", "Principale"),
+                           wm=WORDMARK, p=p, navl=t("Main", "Principale"), thl=t("Dark mode", "Mode sombre"),
                            n1=t("The stakes", "L'enjeu"), n2=t("Sobriety", "Sobriété"), n3=t("Security", "Sécurité"),
                            n4=t("Sovereignty", "Souveraineté"), n5=t("Ecosystem", "Écosystème"), n6=t("The software", "Le logiciel"),
                            n7=t("Contact us", "Nous contacter"), other=other,
@@ -258,7 +271,7 @@ def page():
     # Hero
     h.append('''
 <section class="hero wrap" id="top">
-  <div class="hero-top"><h1 class="h1">%s</h1><div class="lockup"><img class="emblem" src="%sassets/emblem.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div></div>
+  <div class="hero-top"><h1 class="h1">%s</h1><div class="lockup"><img class="emblem only-light" src="%sassets/emblem.svg" alt="" width="216" height="228"><img class="emblem only-dark" src="%sassets/emblem-dark.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div></div>
   <div class="hero-row">
     <p class="lead">%s</p>
     <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
@@ -271,6 +284,7 @@ def page():
 </section>''' % (
         t("Mastering AI rather than being subject to it, and keeping our research sovereign.",
           "Maîtriser l'IA plutôt que la subir, et garder notre recherche souveraine."),
+        p,
         p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
           "L'IA transforme la recherche, qu'on le veuille ou non. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
