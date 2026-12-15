@@ -108,7 +108,10 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 
 /* Hero */
 .hero { padding-top: 96px; padding-bottom: 80px; }
-.hero-top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center; }
+.hero-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 48px; align-items: center; }
+/* The title may run under the right column; the logo sits centred on the column of the buttons below. */
+.hero-top .h1 { grid-row: 1; grid-column: 1 / -1; }
+.hero-top .lockup { grid-row: 1; grid-column: 2; justify-self: center; }
 .lockup { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .emblem { width: clamp(150px, 15vw, 210px); height: auto; }
 .lockup-name { margin: 22px 0 0; font-family: var(--serif); font-size: clamp(34px, 3.4vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
