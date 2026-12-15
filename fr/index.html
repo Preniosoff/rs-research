@@ -34,7 +34,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../assets/logo-linkedin.png">
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=20261215-2">
+  <link rel="stylesheet" href="../styles.css?v=20261215-3">
   <script>
     document.documentElement.classList.add('js');
     (function () {
@@ -391,6 +391,75 @@
           </div>
         </section>
 
+        <section class="lean lean--jupyter reveal" id="jupyter" aria-labelledby="jupyter-title">
+          <div class="lean-head">
+            <p class="lean-badge"><span class="lean-dot" aria-hidden="true"></span>Disponible<span class="lean-badge-sep" aria-hidden="true">·</span><span class="lean-mark lean-mark--jupyter" aria-hidden="true"></span>Jupyter</p>
+            <h3 class="lean-title" id="jupyter-title">Jupyter est disponible.</h3>
+            <p class="lean-lead">Un notebook est enregistré en JSON, où les sorties et les compteurs d'exécution noient le changement qui compte. R&amp;S lit les notebooks cellule par cellule : chaque version montre ce qui a changé dans le code et le texte.</p>
+          </div>
+          <dl class="lean-outcomes" aria-label="Ce que fait R&amp;S avec un notebook">
+            <div class="lean-outcome"><dt>Cellules</dt><dd>Chaque version affichée cellule par cellule : type, compteur d'exécution, code coloré selon le langage du noyau. Les sorties sont comptées, jamais affichées.</dd></div>
+            <div class="lean-outcome"><dt>Comparer</dt><dd>Deux versions comparées sur leurs cellules. Le JSON tel qu'enregistré, sorties comprises, reste à un clic.</dd></div>
+            <div class="lean-outcome"><dt>Rechercher</dt><dd>La recherche dans le temps lit les cellules ; un résultat renvoie à la ligne de la source de la cellule.</dd></div>
+            <div class="lean-outcome"><dt>Assistance</dt><dd>L'assistant IA reçoit les cellules sans leurs sorties, après la vérification habituelle de la requête.</dd></div>
+          </dl>
+          <div class="lean-cols">
+            <div class="lean-col">
+              <h4 class="lean-col-title">Son rôle dans R&amp;S</h4>
+              <p>Les notebooks mêlent code, texte et résultats dans un même fichier. Lu par cellules, chaque changement peut être relu comme un script, quel qu'en soit l'auteur : le chercheur ou un assistant de code IA.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">Comment ça fonctionne</h4>
+              <p>Les notebooks (nbformat 4) sont suivis comme tout autre fichier et stockés à l'octet près : une restauration ou un export redonne le fichier exact. R&amp;S n'exécute jamais un notebook ni son noyau.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">Avec les résultats</h4>
+              <p>Une figure ou un tableau que le notebook enregistre dans un fichier est un résultat comme un autre : chaque écriture est liée au notebook et aux scripts tels qu'ils étaient à ce moment.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="tools reveal" id="tools">
+          <div class="tools-head">
+            <h3 class="sub-title">Vos outils, dans R&amp;S</h3>
+            <p class="muted-copy">Ce que fait R&amp;S aujourd'hui avec les fichiers des outils de recherche les plus utilisés. Chaque outil bénéficie aussi de l'historique automatique, de la comparaison, de la recherche dans le temps et de l'assistance IA contrôlée. R&amp;S n'exécute jamais leur code.</p>
+          </div>
+          <ul class="tool-list" aria-label="Outils de recherche">
+            <li class="tool format--tint" data-color="dark" style="--hc-d:#3776AB;--hc-l:#3776AB">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/python.svg')"></span><img class="format-color" src="../assets/formats/python.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Python</span><span class="format-ext">.py</span></div>
+              <p>Scripts suivis au fil des modifications. Une figure enregistrée avec Matplotlib (PNG, PDF, SVG) ou un tableau écrit en CSV, Parquet, HDF5 ou NumPy est un résultat, lié aux scripts tels qu'ils étaient au moment de l'écriture.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/r.svg')"></span><img class="format-color" src="../assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R</span><span class="format-ext">.r · .rmd</span></div>
+              <p>Scripts et R Markdown suivis, qu'ils soient modifiés dans RStudio ou ailleurs. Les graphiques enregistrés avec ggsave, les tableaux CSV et les objets .rds sont des résultats liés aux scripts de ce moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/matlab.svg')"></span><img class="format-color" src="../assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MATLAB</span><span class="format-ext">.m</span></div>
+              <p>Scripts et fonctions suivis. Les figures exportées en PNG, PDF ou EPS et les fichiers .mat sont des résultats : pour chaque écriture, R&amp;S montre les fichiers .m tels qu'ils étaient.</p>
+            </li>
+            <li class="tool format--tint" style="--hc-d:#1C659A;--hc-l:#1A5F91">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/stata.svg')"></span></span><span class="format-name">Stata</span><span class="format-ext">.do</span></div>
+              <p>Do-files suivis. Les graphiques exportés en PNG, PDF ou EPS et les tableaux écrits en CSV ou Excel sont des résultats liés aux do-files de ce moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/julia.svg')"></span><img class="format-color" src="../assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Julia</span><span class="format-ext">.jl</span></div>
+              <p>Scripts suivis. Les figures, et les données écrites en CSV, HDF5 ou NetCDF, sont des résultats liés aux scripts en vigueur au moment de l'écriture.</p>
+            </li>
+            <li class="tool format--tint" style="--hc-d:#008080;--hc-l:#008080">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/latex.svg')"></span></span><span class="format-name">LaTeX</span><span class="format-ext">.tex</span></div>
+              <p>Sources suivies ; comparaison et recherche ligne par ligne sur le texte. Le PDF produit par une compilation est un résultat lié aux sources de ce moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/quarto.svg')"></span><img class="format-color" src="../assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Quarto</span><span class="format-ext">.qmd</span></div>
+              <p>Documents suivis comme du texte, comme R Markdown. Un rendu PDF est un résultat lié aux documents et aux scripts de ce moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/cplusplus.svg')"></span><img class="format-color" src="../assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C, C++, Fortran</span><span class="format-ext">.c · .cpp · .f90</span></div>
+              <p>Sources et en-têtes suivis, pas les programmes compilés. Les fichiers de sortie écrits dans un format reconnu sont des résultats liés aux sources de ce moment.</p>
+            </li>
+          </ul>
+        </div>
+
         <div class="levels reveal">
           <div class="levels-head">
             <h3 class="sub-title">L'assistance IA, sous le contrôle du chercheur</h3>
@@ -703,6 +772,6 @@
     </div>
   </footer>
 
-  <script defer src="../script.js?v=20261215-2"></script>
+  <script defer src="../script.js?v=20261215-3"></script>
 </body>
 </html>
