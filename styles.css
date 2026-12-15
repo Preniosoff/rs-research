@@ -1721,6 +1721,18 @@ svg { display: block; }
 :root[data-theme-now="dark"] .theme-toggle .icon-moon { display: none; }
 @media (max-width: 820px) { .theme-toggle { margin-left: 0; margin-right: 0.75rem; order: -1; } }
 
+/* Language link (English / French pages) */
+.lang-switch {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; min-width: 36px; padding: 0 0.5rem; margin-left: 0.75rem;
+  border: 1px solid var(--line-strong); color: var(--text-2);
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.lang-switch:hover { color: var(--text); border-color: var(--text-3); }
+@media (max-width: 820px) { .lang-switch { margin-left: 0; margin-right: 0.5rem; order: -2; } }
+
 /* Lean is available (lot 21) */
 .lean {
   --lean-blue: #6F9AD0;

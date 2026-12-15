@@ -7,6 +7,9 @@
   'use strict';
 
   var root = document.documentElement;
+  // Texts drawn by the script follow the page language (lang="fr" on the French page).
+  var FR = root.lang === 'fr';
+  function tr(en, fr) { return FR ? fr : en; }
   var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reducedMotion = reducedMotionQuery.matches;
 
@@ -18,6 +21,7 @@
   initArchitecture();
   initFilm();
   initTheme();
+  initLangSwitch();
   initShowcase();
 
   window.requestAnimationFrame(function () { root.classList.add('is-ready'); });
@@ -47,7 +51,7 @@
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.querySelector('.nav-toggle-label').textContent = open ? 'Close' : 'Menu';
+      toggle.querySelector('.nav-toggle-label').textContent = open ? tr('Close', 'Fermer') : tr('Menu', 'Menu');
       header.classList.toggle('is-open', open);
     }
 
@@ -138,12 +142,12 @@
 
     btn.addEventListener('click', function () {
       var done = function () {
-        btn.textContent = 'Copied';
+        btn.textContent = tr('Copied', 'Copié');
         btn.classList.add('is-copied');
-        if (status) status.textContent = 'Email address copied to clipboard.';
+        if (status) status.textContent = tr('Email address copied to clipboard.', 'Adresse e-mail copiée dans le presse-papiers.');
         window.clearTimeout(timer);
         timer = window.setTimeout(function () {
-          btn.textContent = 'Copy';
+          btn.textContent = tr('Copy', 'Copier');
           btn.classList.remove('is-copied');
           if (status) status.textContent = '';
         }, 2000);
@@ -173,85 +177,85 @@
     /* Model ------------------------------------------------------------- */
     var NODES = {
       tools: {
-        title: 'Scientific tools',
-        sub: 'Solvers · Simulation · Data',
-        text: 'Numerical solvers, simulation codes, databases and analysis pipelines. Agents call them through controlled interfaces, and every run can be inspected.'
+        title: tr('Scientific tools', 'Outils scientifiques'),
+        sub: tr('Solvers · Simulation · Data', 'Solveurs · Simulation · Données'),
+        text: tr('Numerical solvers, simulation codes, databases and analysis pipelines. Agents call them through controlled interfaces, and every run can be inspected.', 'Solveurs numériques, codes de simulation, bases de données et chaînes d\'analyse. Les agents les appellent par des interfaces contrôlées, et chaque exécution peut être inspectée.')
       },
       agents: {
-        title: 'AI research agents',
-        sub: 'Literature · Hypotheses · Critique',
-        subShort: 'Multiple specialized agents',
+        title: tr('AI research agents', 'Agents de recherche IA'),
+        sub: tr('Literature · Hypotheses · Critique', 'Lecture · Hypothèses · Critique'),
+        subShort: tr('Multiple specialized agents', 'Plusieurs agents spécialisés'),
         cells: 4,
-        text: 'Specialized agents work in parallel on literature analysis, hypothesis formulation, computation and critique, within the objectives and limits set by researchers.'
+        text: tr('Specialized agents work in parallel on literature analysis, hypothesis formulation, computation and critique, within the objectives and limits set by researchers.', 'Des agents spécialisés travaillent en parallèle sur l\'analyse de la littérature, la formulation d\'hypothèses, le calcul et la critique, dans les objectifs et les limites fixés par les chercheurs.')
       },
       verify: {
-        title: 'Verification & traceability',
-        sub: 'Provenance · Reproduction',
-        text: 'Each finding is checked against its sources and recomputed where possible. Its provenance is attached: sources, code, parameters and environment.'
+        title: tr('Verification & traceability', 'Vérification et traçabilité'),
+        sub: tr('Provenance · Reproduction', 'Provenance · Reproduction'),
+        text: tr('Each finding is checked against its sources and recomputed where possible. Its provenance is attached: sources, code, parameters and environment.', 'Chaque résultat est confronté à ses sources et recalculé quand c\'est possible. Sa provenance y est attachée : sources, code, paramètres et environnement.')
       },
       memory: {
-        title: 'Persistent research memory',
-        sub: 'Sources · Runs · Decisions',
-        text: 'A durable record of sources consulted, computations run, intermediate results and decisions. Investigations can continue over time and remain auditable.'
+        title: tr('Persistent research memory', 'Mémoire persistante'),
+        sub: tr('Sources · Runs · Decisions', 'Sources · Calculs · Décisions'),
+        text: tr('A durable record of sources consulted, computations run, intermediate results and decisions. Investigations can continue over time and remain auditable.', 'Une trace durable des sources consultées, des calculs lancés, des résultats intermédiaires et des décisions. Les investigations peuvent se poursuivre dans le temps et restent vérifiables.')
       },
       outputs: {
-        title: 'Scientific outputs',
-        sub: 'Reviewed findings · Reports',
-        text: 'Findings approved by a researcher: reports, datasets and candidate results. Rejected findings stay in memory with the reason for rejection.'
+        title: tr('Scientific outputs', 'Livrables scientifiques'),
+        sub: tr('Reviewed findings · Reports', 'Résultats examinés · Rapports'),
+        text: tr('Findings approved by a researcher: reports, datasets and candidate results. Rejected findings stay in memory with the reason for rejection.', 'Résultats approuvés par un chercheur : rapports, jeux de données et résultats candidats. Les résultats rejetés restent en mémoire avec la raison du rejet.')
       }
     };
 
     var SUPERVISION = {
-      title: 'Human supervision',
-      text: 'Researchers supervise the whole system through one interface. Each control acts on a specific component, at any stage of the work, not only at the end.'
+      title: tr('Human supervision', 'Supervision humaine'),
+      text: tr('Researchers supervise the whole system through one interface. Each control acts on a specific component, at any stage of the work, not only at the end.', 'Les chercheurs supervisent tout le système depuis une seule interface. Chaque contrôle agit sur un composant précis, à toute étape du travail, pas seulement à la fin.')
     };
 
     var EDGES = [
-      { id: 'tools-agents', a: 'tools', b: 'agents', label: 'runs', bi: true },
-      { id: 'agents-verify', a: 'agents', b: 'verify', label: 'findings' },
-      { id: 'agents-memory', a: 'agents', b: 'memory', label: 'context', bi: true },
-      { id: 'verify-outputs', a: 'verify', b: 'outputs', label: 'approved only' },
-      { id: 'outputs-memory', a: 'outputs', b: 'memory', label: 'recorded' }
+      { id: 'tools-agents', a: 'tools', b: 'agents', label: tr('runs', 'calculs'), bi: true },
+      { id: 'agents-verify', a: 'agents', b: 'verify', label: tr('findings', 'résultats') },
+      { id: 'agents-memory', a: 'agents', b: 'memory', label: tr('context', 'contexte'), bi: true },
+      { id: 'verify-outputs', a: 'verify', b: 'outputs', label: tr('approved only', 'approuvés seulement') },
+      { id: 'outputs-memory', a: 'outputs', b: 'memory', label: tr('recorded', 'enregistrés') }
     ];
 
     var PORTS = [
-      { id: 'inspect-tools', target: 'tools', label: 'Inspect results', short: 'Inspect' },
-      { id: 'define', target: 'agents', label: 'Define objectives', short: 'Objectives' },
-      { id: 'redirect', target: 'agents', label: 'Redirect · stop', short: 'Redirect · stop' },
-      { id: 'review', target: 'verify', label: 'Review traces', short: 'Review' },
-      { id: 'approve', target: 'outputs', label: 'Approve · reject', short: 'Approve · reject', gate: true },
-      { id: 'inspect-memory', target: 'memory', label: 'Inspect sources', short: 'Inspect' }
+      { id: 'inspect-tools', target: 'tools', label: tr('Inspect results', 'Inspecter les résultats'), short: tr('Inspect', 'Inspecter') },
+      { id: 'define', target: 'agents', label: tr('Define objectives', 'Fixer les objectifs'), short: tr('Objectives', 'Objectifs') },
+      { id: 'redirect', target: 'agents', label: tr('Redirect · stop', 'Réorienter · arrêter'), short: tr('Redirect · stop', 'Réorienter') },
+      { id: 'review', target: 'verify', label: tr('Review traces', 'Examiner les traces'), short: tr('Review', 'Examiner') },
+      { id: 'approve', target: 'outputs', label: tr('Approve · reject', 'Approuver · rejeter'), short: tr('Approve · reject', 'Approuver · rejeter'), gate: true },
+      { id: 'inspect-memory', target: 'memory', label: tr('Inspect sources', 'Inspecter les sources'), short: tr('Inspect', 'Inspecter') }
     ];
 
     var STEPS = [
       {
-        title: 'Researchers define the objective',
-        text: 'A researcher sets the question, scope, constraints and compute budget. Agents do not start work without an objective.',
+        title: tr('Researchers define the objective', 'Les chercheurs fixent l\'objectif'),
+        text: tr('A researcher sets the question, scope, constraints and compute budget. Agents do not start work without an objective.', 'Un chercheur fixe la question, le périmètre, les contraintes et le budget de calcul. Les agents ne commencent pas sans objectif.'),
         nodes: ['agents'], edges: [], ports: ['define']
       },
       {
-        title: 'Agents investigate',
-        text: 'Agents read publications, formulate hypotheses and call scientific tools. Context and intermediate results are written to persistent memory.',
+        title: tr('Agents investigate', 'Les agents explorent'),
+        text: tr('Agents read publications, formulate hypotheses and call scientific tools. Context and intermediate results are written to persistent memory.', 'Les agents lisent des publications, formulent des hypothèses et appellent des outils scientifiques. Le contexte et les résultats intermédiaires sont écrits dans la mémoire persistante.'),
         nodes: ['agents', 'tools', 'memory'], edges: ['tools-agents', 'agents-memory'], ports: []
       },
       {
-        title: 'Researchers review work in progress',
-        text: 'Investigations can be followed while they run. The traces, sources and computational results behind each step are open to inspection.',
+        title: tr('Researchers review work in progress', 'Les chercheurs examinent le travail en cours'),
+        text: tr('Investigations can be followed while they run. The traces, sources and computational results behind each step are open to inspection.', 'Les investigations peuvent être suivies pendant leur déroulement. Les traces, sources et résultats de calcul de chaque étape sont ouverts à l\'inspection.'),
         nodes: ['tools', 'memory', 'verify'], edges: [], ports: ['inspect-tools', 'inspect-memory', 'review']
       },
       {
-        title: 'Researchers redirect or stop agents',
-        text: 'An investigation can be reoriented, narrowed or halted at any point. The intervention and its reason are recorded.',
+        title: tr('Researchers redirect or stop agents', 'Les chercheurs réorientent ou arrêtent les agents'),
+        text: tr('An investigation can be reoriented, narrowed or halted at any point. The intervention and its reason are recorded.', 'Une investigation peut être réorientée, restreinte ou arrêtée à tout moment. L\'intervention et sa raison sont enregistrées.'),
         nodes: ['agents', 'memory'], edges: ['agents-memory'], ports: ['redirect']
       },
       {
-        title: 'Findings are verified and traced',
-        text: 'Each finding goes to verification with its provenance: sources, code, parameters and environment. Results are reproduced where possible.',
+        title: tr('Findings are verified and traced', 'Les résultats sont vérifiés et tracés'),
+        text: tr('Each finding goes to verification with its provenance: sources, code, parameters and environment. Results are reproduced where possible.', 'Chaque résultat passe en vérification avec sa provenance : sources, code, paramètres et environnement. Les résultats sont reproduits quand c\'est possible.'),
         nodes: ['agents', 'verify'], edges: ['agents-verify'], ports: []
       },
       {
-        title: 'Researchers approve or reject',
-        text: 'Only findings approved by a named researcher become outputs. Every decision, including a rejection, is written back to memory.',
+        title: tr('Researchers approve or reject', 'Les chercheurs approuvent ou rejettent'),
+        text: tr('Only findings approved by a named researcher become outputs. Every decision, including a rejection, is written back to memory.', 'Seuls les résultats approuvés par un chercheur nommé deviennent des livrables. Chaque décision, rejet compris, est inscrite en retour dans la mémoire.'),
         nodes: ['verify', 'outputs', 'memory'], edges: ['verify-outputs', 'outputs-memory'], ports: ['approve']
       }
     ];
@@ -261,8 +265,8 @@
       wide: {
         viewBox: [0, 0, 1200, 612],
         frame: { x: 20, y: 36, w: 1160, h: 540 },
-        frameLabel: { x: 44, y: 40, tab: [32, 28, 172, 22] },
-        frameSub: { x: 44, y: 580, tab: [32, 570, 262, 20], text: 'Researchers · supervision interface' },
+        frameLabel: { x: 44, y: 40, tab: [32, 28, tr(172, 194), 22] },
+        frameSub: { x: 44, y: 580, tab: [32, 570, tr(262, 280), 20], text: tr('Researchers · supervision interface', 'Chercheurs · interface de supervision') },
         nodeH: 104,
         nodes: {
           tools: { x: 80, y: 176, w: 260 },
@@ -291,8 +295,8 @@
       tall: {
         viewBox: [0, 0, 360, 724],
         frame: { x: 10, y: 28, w: 340, h: 680 },
-        frameLabel: { x: 26, y: 32, tab: [18, 21, 150, 20] },
-        frameSub: { x: 26, y: 712, tab: [18, 702, 230, 18], text: 'Researchers · supervision interface' },
+        frameLabel: { x: 26, y: 32, tab: [18, 21, tr(150, 170), 20] },
+        frameSub: { x: 26, y: 712, tab: [18, 702, tr(230, 248), 18], text: tr('Researchers · supervision interface', 'Chercheurs · interface de supervision') },
         nodeH: 76,
         nodes: {
           tools: { x: 50, y: 70, w: 200 },
@@ -384,7 +388,7 @@
       // Nodes are keyboard focusable for exploration; the accessible description lives on the container.
       svg.removeAttribute('aria-hidden');
       svg.setAttribute('role', 'group');
-      svg.setAttribute('aria-label', 'Interactive architecture diagram');
+      svg.setAttribute('aria-label', tr('Interactive architecture diagram', 'Schéma interactif de l\'architecture'));
 
       /* Supervision frame */
       var frame = el('g', { class: 'a-frame' }, svg);
@@ -400,7 +404,7 @@
 
       var tab = L.frameLabel.tab;
       el('rect', { class: 'a-frame-tab', x: tab[0], y: tab[1], width: tab[2], height: tab[3] }, frame);
-      text('HUMAN SUPERVISION', { class: 'a-frame-label', x: L.frameLabel.x, y: L.frameLabel.y + 4 }, frame);
+      text(tr('HUMAN SUPERVISION', 'SUPERVISION HUMAINE'), { class: 'a-frame-label', x: L.frameLabel.x, y: L.frameLabel.y + 4 }, frame);
       var stab = L.frameSub.tab;
       el('rect', { class: 'a-frame-tab', x: stab[0], y: stab[1], width: stab[2], height: stab[3] }, frame);
       text(L.frameSub.text.toUpperCase(), { class: 'a-frame-sub', x: L.frameSub.x, y: L.frameSub.y + 3 }, frame);
@@ -533,7 +537,7 @@
         b.classList.toggle('is-active', on);
         if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      showDetail('Step ' + pad2(currentStep + 1) + ' of ' + pad2(STEPS.length), step.title, step.text);
+      showDetail(tr('Step ', 'Étape ') + pad2(currentStep + 1) + tr(' of ', ' sur ') + pad2(STEPS.length), step.title, step.text);
     }
 
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -545,10 +549,10 @@
       if (kind === 'frame') {
         setActive(selectionForFrame());
         els.frame.classList.add('is-active');
-        showDetail('Control layer', SUPERVISION.title, SUPERVISION.text);
+        showDetail(tr('Control layer', 'Couche de contrôle'), SUPERVISION.title, SUPERVISION.text);
       } else {
         setActive(selectionForNode(id));
-        showDetail('Component', NODES[id].title, NODES[id].text);
+        showDetail(tr('Component', 'Composant'), NODES[id].title, NODES[id].text);
       }
     }
 
@@ -608,8 +612,8 @@
       playing = on;
       if (playBtn) {
         playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        playBtn.querySelector('.arch-play-label').textContent = on ? 'Pause' : 'Play';
-        playBtn.setAttribute('aria-label', on ? 'Pause research cycle animation' : 'Play research cycle animation');
+        playBtn.querySelector('.arch-play-label').textContent = on ? tr('Pause', 'Pause') : tr('Play', 'Lecture');
+        playBtn.setAttribute('aria-label', on ? tr('Pause research cycle animation', 'Mettre en pause l\'animation du cycle de recherche') : tr('Play research cycle animation', 'Lancer l\'animation du cycle de recherche'));
       }
       if (on) scheduleNext(); else stopTimer();
     }
@@ -657,6 +661,15 @@
   /* ---------------------------------------------------------------------- */
   /* Film: how R&S works. Drawn on a canvas with the current theme's colours */
   /* ---------------------------------------------------------------------- */
+  function initLangSwitch() {
+    var link = document.getElementById('lang-switch');
+    if (!link) return;
+    link.addEventListener('click', function () {
+      try { localStorage.setItem('rs-site-lang', link.getAttribute('data-lang')); } catch (e) {}
+      if (window.location.hash) link.setAttribute('href', link.getAttribute('href').split('#')[0] + window.location.hash);
+    });
+  }
+
   function initFilm() {
     var stage = document.getElementById('film-stage');
     var canvas = document.getElementById('film-canvas');
@@ -673,11 +686,11 @@
     var segs = Array.prototype.slice.call(stage.querySelectorAll('.film-seg'));
 
     var SCENES = [
-      { d: 6000, kicker: '01 · Work', title: 'Researchers work in their own tools.', body: 'R&S watches the project folder. Editors, scripts and notebooks stay as they are; there is no command to learn.' },
-      { d: 6500, kicker: '02 · History', title: 'Every save is kept. Any version can be restored.', body: 'A new version about one second after each save. A file, or the whole project as it was at a given date, can be restored.' },
-      { d: 6000, kicker: '03 · Origin', title: 'Each figure stays linked to the code and data behind it.', body: 'Each write of a figure or table is dated. R&S shows the scripts and data as they were at that moment.' },
-      { d: 7500, kicker: '04 · Assistance', title: 'AI sees only what the researcher agrees to send.', body: 'Off by default. The exact request is shown before it leaves the computer, and nothing is sent without confirmation.' },
-      { d: 7500, kicker: '05 · Next', title: 'Supervised agents propose. Researchers decide.', body: 'In design: agents record what they do in the same history, and every finding waits for a researcher\'s decision.' },
+      { d: 6000, kicker: tr('01 · Work', '01 · Travail'), title: tr('Researchers work in their own tools.', 'Les chercheurs travaillent dans leurs propres outils.'), body: tr('R&S watches the project folder. Editors, scripts and notebooks stay as they are; there is no command to learn.', 'R&S surveille le dossier du projet. Éditeurs, scripts et notebooks restent tels quels ; aucune commande à apprendre.') },
+      { d: 6500, kicker: tr('02 · History', '02 · Historique'), title: tr('Every save is kept. Any version can be restored.', 'Chaque enregistrement est gardé. Toute version peut être restaurée.'), body: tr('A new version about one second after each save. A file, or the whole project as it was at a given date, can be restored.', 'Une nouvelle version environ une seconde après chaque enregistrement. Un fichier, ou tout le projet tel qu\'il était à une date donnée, peut être restauré.') },
+      { d: 6000, kicker: tr('03 · Origin', '03 · Origine'), title: tr('Each figure stays linked to the code and data behind it.', 'Chaque figure reste liée au code et aux données qui l\'ont produite.'), body: tr('Each write of a figure or table is dated. R&S shows the scripts and data as they were at that moment.', 'Chaque écriture d\'une figure ou d\'un tableau est datée. R&S montre les scripts et les données tels qu\'ils étaient à ce moment.') },
+      { d: 7500, kicker: tr('04 · Assistance', '04 · Assistance'), title: tr('AI sees only what the researcher agrees to send.', 'L\'IA ne voit que ce que le chercheur accepte d\'envoyer.'), body: tr('Off by default. The exact request is shown before it leaves the computer, and nothing is sent without confirmation.', 'Désactivée par défaut. La requête exacte est affichée avant de quitter l\'ordinateur, et rien n\'est envoyé sans confirmation.') },
+      { d: 7500, kicker: tr('05 · Next', '05 · La suite'), title: tr('Supervised agents propose. Researchers decide.', 'Les agents supervisés proposent. Les chercheurs décident.'), body: tr('In design: agents record what they do in the same history, and every finding waits for a researcher\'s decision.', 'En conception : les agents consignent ce qu\'ils font dans le même historique, et chaque résultat attend la décision d\'un chercheur.') },
       { d: 5000, end: true }
     ];
     var STARTS = [];
@@ -825,8 +838,8 @@
 
     /* Chapter overlays */
     function overWork(p) {
-      text(wide ? 'PROJECT FOLDER' : 'FILES', R.x, R.y - R.h * 0.04, col('text-3', seg(p, 0.05, 0.3)));
-      var w = text(wide ? 'SAVED VERSIONS →' : 'VERSIONS →', laneX0(), R.y - R.h * 0.04, col('text-3', seg(p, 0.35, 0.6)));
+      text(wide ? tr('PROJECT FOLDER', 'DOSSIER DU PROJET') : tr('FILES', 'FICHIERS'), R.x, R.y - R.h * 0.04, col('text-3', seg(p, 0.05, 0.3)));
+      var w = text(wide ? tr('SAVED VERSIONS →', 'VERSIONS ENREGISTRÉES →') : tr('VERSIONS →', 'VERSIONS →'), laneX0(), R.y - R.h * 0.04, col('text-3', seg(p, 0.35, 0.6)));
       return w;
     }
 
@@ -839,14 +852,14 @@
     function overHistory(p) {
       var y = laneY(4) + R.h * 0.13;
       var e1 = easeOut(seg(p, 0.0, 0.3));
-      bracket(xAt(900) - 6, lerp(xAt(900) - 6, xAt(5600) + 6, e1), y, wide ? 'SESSION 1 · 14:02' : 'SESSION 1', e1);
+      bracket(xAt(900) - 6, lerp(xAt(900) - 6, xAt(5600) + 6, e1), y, wide ? tr('SESSION 1 · 14:02', 'SÉANCE 1 · 14:02') : tr('SESSION 1', 'SÉANCE 1'), e1);
       var right = xAt(Math.min(elapsed, SAVES[SAVES.length - 1][1])) + 6;
-      if (elapsed > SAVES[7][1]) bracket(xAt(6700) - 6, right, y, wide ? 'SESSION 2 · 15:10' : 'SESSION 2', easeOut(seg(p, 0.1, 0.3)));
+      if (elapsed > SAVES[7][1]) bracket(xAt(6700) - 6, right, y, wide ? tr('SESSION 2 · 15:10', 'SÉANCE 2 · 15:10') : tr('SESSION 2', 'SÉANCE 2'), easeOut(seg(p, 0.1, 0.3)));
       if (elapsed > 10600) {
         var fa = easeOut(clamp((elapsed - 10600) / 600));
         var fx = xAt(10400), fy = laneY(0) - R.h * 0.1;
         dashed(fx, fy + 6, fx, laneY(3) - 5, col('ice', fa));
-        text(wide ? 'MILESTONE · FIGURE 3' : 'MILESTONE', fx + 6, fy, col('ice', fa), { align: 'right' });
+        text(wide ? tr('MILESTONE · FIGURE 3', 'REPÈRE · FIGURE 3') : tr('MILESTONE', 'REPÈRE'), fx + 6, fy, col('ice', fa), { align: 'right' });
       }
     }
 
@@ -871,8 +884,8 @@
         if (kk >= 1) ring(src.x, src.y, 6, col('ice', 0.9), 1.2);
       });
       var ta = easeOut(seg(p, 0.6, 0.8));
-      text('ORIGIN', f.x, f.y + 18, col('ice', ta), { align: 'center' });
-      text(wide ? 'FIG3.PNG ← 3 VERSIONS, 15:22–15:31' : '3 SOURCE VERSIONS', R.x, laneY(4) + R.h * 0.15, col('text-2', ta));
+      text(tr('ORIGIN', 'ORIGINE'), f.x, f.y + 18, col('ice', ta), { align: 'center' });
+      text(wide ? tr('FIG3.PNG ← 3 VERSIONS, 15:22–15:31', 'FIG3.PNG ← 3 VERSIONS, 15:22–15:31') : tr('3 SOURCE VERSIONS', '3 VERSIONS SOURCES'), R.x, laneY(4) + R.h * 0.15, col('text-2', ta));
     }
 
     function overAssist(p) {
@@ -881,9 +894,9 @@
       var ca = easeOut(seg(p, 0, 0.12));
       box(cx, cy, cw, ch, col('bg', ca), col('line-strong', ca));
       var pad = Math.max(12, cw * 0.06);
-      text(wide ? 'REQUEST · EXPLAIN A CHANGE' : 'REQUEST', cx + pad, cy + ch * 0.13, col('text-3', ca));
+      text(wide ? tr('REQUEST · EXPLAIN A CHANGE', 'REQUÊTE · EXPLIQUER UN CHANGEMENT') : tr('REQUEST', 'REQUÊTE'), cx + pad, cy + ch * 0.13, col('text-3', ca));
       var answered = seg(p, 0.86, 0.92);
-      if (answered > 0) text('ANSWER RECEIVED', cx + cw - pad, cy + ch * 0.13, col('ice', answered), { align: 'right', size: 9 });
+      if (answered > 0) text(tr('ANSWER RECEIVED', 'RÉPONSE REÇUE'), cx + cw - pad, cy + ch * 0.13, col('ice', answered), { align: 'right', size: 9 });
       var items = [
         ['analysis.py · diff', true, 0.1],
         ['notes.md · note', true, 0.18]
@@ -895,21 +908,21 @@
         box(cx + pad, y - 5, 10, 10, it[1] ? col('ice', ia) : null, it[1] ? null : col('text-3', ia));
         text(it[0], cx + pad + 18, y, col(it[1] ? 'text' : 'text-3', ia), { caps: false, size: wide ? 12 : 11 });
       });
-      text(wide ? 'EXACT REQUEST SHOWN BEFORE SENDING' : 'SHOWN BEFORE SENDING', cx + pad, cy + ch * 0.66, col('text-3', easeOut(seg(p, 0.26, 0.36))), { size: 9 });
+      text(wide ? tr('EXACT REQUEST SHOWN BEFORE SENDING', 'REQUÊTE EXACTE AFFICHÉE AVANT L\'ENVOI') : tr('SHOWN BEFORE SENDING', 'AFFICHÉE AVANT L\'ENVOI'), cx + pad, cy + ch * 0.66, col('text-3', easeOut(seg(p, 0.26, 0.36))), { size: 9 });
       var fy = cy + ch * 0.84;
       var la = easeOut(seg(p, 0.3, 0.4));
-      text('LEVEL · EUROPE', cx + pad, fy, col('text-3', la), { size: 9 });
+      text(tr('LEVEL · EUROPE', 'NIVEAU · EUROPE'), cx + pad, fy, col('text-3', la), { size: 9 });
       var sw = wide ? 58 : 50, sx = cx + cw - pad - sw, pressed = seg(p, 0.48, 0.52);
       box(sx, fy - 10, sw, 20, pressed > 0 ? col('text', pressed) : null, col('text-2', la));
-      text('SEND', sx + sw / 2, fy, pressed > 0.5 ? col('bg', 1) : col('text', la), { align: 'center', size: 9 });
+      text(tr('SEND', 'ENVOYER'), sx + sw / 2, fy, pressed > 0.5 ? col('bg', 1) : col('text', la), { align: 'center', size: 9 });
       // Boundary between the computer and the provider
       var ba = easeOut(seg(p, 0.05, 0.2));
       dashed(bx, R.y, bx, R.y + R.h, col('line-strong', ba * 1.6));
-      text('COMPUTER', bx - 8, R.y, col('text-3', ba), { align: 'right', size: 9 });
-      text('PROVIDER', bx + 8, R.y, col('text-3', ba), { size: 9 });
+      text(tr('COMPUTER', 'ORDINATEUR'), bx - 8, R.y, col('text-3', ba), { align: 'right', size: 9 });
+      text(tr('PROVIDER', 'FOURNISSEUR'), bx + 8, R.y, col('text-3', ba), { size: 9 });
       box(px - 7, py - 7, 14, 14, col('bg', ba), col('text-2', ba));
       dot(px, py, 2, col('ice', ba));
-      text('AI MODEL', px, py + 20, col('text-3', ba), { align: 'center', size: 9 });
+      text(tr('AI MODEL', 'MODÈLE D\'IA'), px, py + 20, col('text-3', ba), { align: 'center', size: 9 });
       // Request out, answer back
       var go = ease(seg(p, 0.54, 0.7));
       if (go > 0 && go < 1) {
@@ -922,8 +935,8 @@
 
     function overNext(p) {
       var na = easeOut(seg(p, 0, 0.1));
-      text('IN DESIGN', R.x + R.w, R.y - R.h * 0.06, col('text-3', na), { align: 'right', size: 9 });
-      var AG = wide ? ['LITERATURE', 'COMPUTATION', 'CRITIQUE'] : ['LIT.', 'COMPUTE', 'CRITIQUE'];
+      text(tr('IN DESIGN', 'EN CONCEPTION'), R.x + R.w, R.y - R.h * 0.06, col('text-3', na), { align: 'right', size: 9 });
+      var AG = wide ? [tr('LITERATURE', 'LITTÉRATURE'), tr('COMPUTATION', 'CALCUL'), tr('CRITIQUE', 'CRITIQUE')] : [tr('LIT.', 'LITT.'), tr('COMPUTE', 'CALCUL'), tr('CRITIQUE', 'CRITIQUE')];
       var ax = [0.14, 0.5, 0.86].map(function (f) { return R.x + R.w * f; });
       var ay = R.y + R.h * 0.08;
       AG.forEach(function (n, j) {
@@ -933,10 +946,10 @@
       });
       var rx = R.x + R.w * 0.5, ry = R.y + R.h * 0.5, rw = R.w * (wide ? 0.34 : 0.46), rh = R.h * 0.2;
       box(rx - rw / 2, ry - rh / 2, rw, rh, col('bg', na), col('line-strong', na));
-      text('RESEARCHER REVIEW', rx, ry - rh / 2 - 10, col('text-2', na), { align: 'center', size: 9 });
+      text(tr('RESEARCHER REVIEW', 'REVUE DU CHERCHEUR'), rx, ry - rh / 2 - 10, col('text-2', na), { align: 'center', size: 9 });
       var by = R.y + R.h * 0.92;
       line(R.x, by, R.x + R.w, by, col('line-strong', na));
-      text('RESEARCH RECORD', R.x, by + 13, col('text-3', na), { size: 9 });
+      text(tr('RESEARCH RECORD', 'DOSSIER DE RECHERCHE'), R.x, by + 13, col('text-3', na), { size: 9 });
       var decisions = [true, false, true];
       var slots = [0.36, 0.6, 0.84];
       decisions.forEach(function (ok, j) {
@@ -956,7 +969,7 @@
         }
         if (done) {
           if (!ok) cross(x, y, 3, col('text-3'));
-          if (!ok && wide) text('REJECTED, KEPT', x, by - 14, col('text-3', seg(p, t0 + 0.26, t0 + 0.32)), { align: 'center', size: 9 });
+          if (!ok && wide) text(tr('REJECTED, KEPT', 'REJETÉ, CONSERVÉ'), x, by - 14, col('text-3', seg(p, t0 + 0.26, t0 + 0.32)), { align: 'center', size: 9 });
         }
       });
     }
@@ -1044,7 +1057,7 @@
       playing = on;
       if (playBtn) {
         playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        playBtn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
+        playBtn.setAttribute('aria-label', on ? tr('Pause animation', 'Mettre l\'animation en pause') : tr('Play animation', 'Lancer l\'animation'));
       }
       if (on) start(); else { stop(); draw(); }
     }
@@ -1105,7 +1118,7 @@
     function apply() {
       var now = current();
       root.setAttribute('data-theme-now', now);
-      if (btn) btn.setAttribute('aria-label', now === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      if (btn) btn.setAttribute('aria-label', now === 'dark' ? tr('Switch to light theme', 'Passer au thème clair') : tr('Switch to dark theme', 'Passer au thème sombre'));
       // The software screens follow the site's theme until a theme is picked for them.
       var showcase = document.getElementById('showcase');
       if (showcase && showcase.getAttribute('data-mode-auto') === 'true') {
