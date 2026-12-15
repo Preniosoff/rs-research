@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-14"
+V = "20261215-15"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -295,8 +295,8 @@ def page():
     <a class="pillar" href="#sovereignty"><b>%s</b><span>%s</span></a>
   </div>
 </section>''' % (
-        t("Master AI, master research.",
-          "Maîtriser l'IA, maîtriser la recherche."),
+        t("Master AI,<br> master research.",
+          "Maîtriser l'IA,<br> maîtriser la recherche."),
         p,
         p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
