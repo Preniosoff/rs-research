@@ -269,10 +269,10 @@ def page():
     <a class="pillar" href="#sovereignty"><b>%s</b><span>%s</span></a>
   </div>
 </section>''' % (
-        t("Bringing AI into research labs without letting research slip away.",
-          "Faire entrer l'IA dans les laboratoires sans que la recherche lui échappe."),
-        t("R&amp;S builds, in France, the tools that let research teams work with AI while keeping control: of their data, of their methods and of the results they sign.",
-          "R&amp;S construit en France les outils qui permettent aux équipes de recherche de travailler avec l'IA en gardant la main : sur leurs données, sur leurs méthodes et sur les résultats qu'elles signent."),
+        t("Mastering AI rather than being subject to it, and keeping our research sovereign.",
+          "Maîtriser l'IA plutôt que la subir, et garder notre recherche souveraine."),
+        t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
+          "L'IA transforme la recherche, qu'on le veuille ou non. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
         t("Sobriety", "Sobriété"), t("AI where it helps, with the lightest means.", "L'IA quand elle sert, avec les moyens les plus légers."),
         t("Security", "Sécurité"), t("Nothing leaves the lab without being seen.", "Rien ne sort du laboratoire sans avoir été vu."),
