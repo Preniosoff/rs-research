@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-10"
+V = "20261215-11"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -151,8 +151,15 @@ def pts(items):
 def fl(items):
     return '<ul class="fl">' + "".join('<li><h4>%s</h4><p>%s</p></li>' % (t(*h), t(*p)) for h, p in items) + '</ul>'
 
+# Pixel size of each screenshot pair in assets/software (light and dark are the same size).
+SHOT_SIZES = {"assist-settings": (1280, 1416), "assist-preview": (1280, 944)}
+
 def shot(img, alt, cap=None):
-    s = '<figure><img class="shot" src="%sassets/software/%s.webp" alt="%s" width="1800" height="884" loading="lazy">' % (P(), img, t(*alt))
+    base = img[:-len("-light")]
+    w, h = SHOT_SIZES.get(base, (1800, 884))
+    s = '<figure>'
+    for mode in ("light", "dark"):
+        s += '<img class="shot only-%s" src="%sassets/software/%s-%s.webp" alt="%s" width="%d" height="%d" loading="lazy">' % (mode, P(), base, mode, t(*alt), w, h)
     if cap:
         s += '<figcaption class="shot-cap">%s</figcaption>' % t(*cap)
     return s + '</figure>'
