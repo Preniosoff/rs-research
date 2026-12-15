@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R&amp;S — Research &amp; Supervision · La recherche par IA sous supervision humaine</title>
+  <meta name="description" content="R&amp;S développe une infrastructure de recherche scientifique qui permet aux chercheurs de travailler avec des agents de recherche IA tout en gardant le contrôle du processus de recherche.">
+  <meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://preniosoff.github.io/rs-research/fr/">
+  <link rel="alternate" hreflang="en" href="https://preniosoff.github.io/rs-research/">
+  <link rel="alternate" hreflang="fr" href="https://preniosoff.github.io/rs-research/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://preniosoff.github.io/rs-research/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="R&amp;S — Research &amp; Supervision">
+  <meta property="og:title" content="R&amp;S — La recherche par IA sous supervision humaine">
+  <meta property="og:description" content="Une infrastructure de recherche scientifique qui permet aux chercheurs de travailler avec l'IA tout en gardant le contrôle du processus de recherche.">
+  <meta property="og:url" content="https://preniosoff.github.io/rs-research/fr/">
+  <meta property="og:image" content="https://preniosoff.github.io/rs-research/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="R&amp;S — Research &amp; Supervision. La recherche par IA sous supervision humaine.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="R&amp;S — La recherche par IA sous supervision humaine">
+  <meta name="twitter:description" content="Une infrastructure de recherche scientifique qui permet aux chercheurs de travailler avec l'IA tout en gardant le contrôle du processus de recherche.">
+  <meta name="twitter:image" content="https://preniosoff.github.io/rs-research/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logo-linkedin.png">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=20261215-2">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('rs-site-theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var now = t || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme-now', now);
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "R&S — Research & Supervision",
+    "alternateName": "R&S",
+    "url": "https://preniosoff.github.io/rs-research/",
+    "logo": "https://preniosoff.github.io/rs-research/assets/logo-linkedin.png",
+    "description": "Scientific research infrastructure for human-supervised AI research.",
+    "foundingDate": "2026",
+    "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressCountry": "FR" } },
+    "email": "aboulkerjoseph@gmail.com"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark" aria-label="R&amp;S — Research &amp; Supervision, retour en haut">
+        <span class="wordmark-letter">R</span><svg class="wordmark-amp" viewBox="0 0 18 22" width="16" height="19" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
+            <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
+            <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" />
+          </g>
+        </svg><span class="wordmark-letter">S</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="#software">Logiciel</a></li>
+          <li><a class="nav-link" href="#infrastructure">Infrastructure</a></li>
+          <li><a class="nav-link" href="#integration">Intégration</a></li>
+          <li><a class="nav-link" href="#supervision">Supervision</a></li>
+          <li><a class="nav-link" href="#vision">Vision</a></li>
+          <li><a class="nav-link nav-link--contact" href="#contact">Contact</a></li>
+        </ul>
+        <a class="lang-switch" id="lang-switch" href="../" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au thème clair">
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow" data-intro="1">R&amp;S — Research &amp; Supervision</p>
+        <h1 id="hero-title" class="hero-title" data-intro="2">La recherche par IA,<br> sous supervision humaine.</h1>
+        <p class="hero-lead" data-intro="3">
+          Nous développons une infrastructure de recherche scientifique qui permet aux chercheurs de travailler avec l'IA tout en gardant le contrôle du processus de recherche.
+        </p>
+        <div class="hero-actions" data-intro="4">
+          <a class="btn btn--primary" href="#infrastructure">
+            Découvrir notre approche
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#software">Voir le logiciel</a>
+          <a class="btn btn--ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero-facts" data-intro="5">
+          <div class="hero-fact">
+            <dt>Ce que nous construisons</dt>
+            <dd>Une architecture de recherche hybride, et le logiciel qui sert à la superviser.</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Pour qui</dt>
+            <dd>Laboratoires, instituts de recherche, cabinets de conseil scientifique et départements de R&amp;D.</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Comment l'adopter</dt>
+            <dd>Déployée à côté de l'infrastructure existante, avec un accompagnement à l'intégration.</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>État</dt>
+            <dd><span class="status-dot" aria-hidden="true"></span>Logiciel de bureau fonctionnel, en essai privé. Infrastructure de recherche en conception.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Film -->
+    <section class="film" id="film" aria-labelledby="film-heading">
+      <div class="container">
+        <div class="film-head reveal">
+          <h2 id="film-heading" class="eyebrow">Comment ça marche</h2>
+          <p class="film-head-note">Ce que fait le logiciel aujourd'hui, et ce qui vient ensuite.</p>
+        </div>
+
+        <figure class="film-figure reveal">
+          <div class="film-stage" id="film-stage">
+            <canvas class="film-canvas" id="film-canvas" aria-hidden="true"></canvas>
+
+            <div class="film-hud" aria-hidden="true">
+              <span>R&amp;S · Comment ça marche</span>
+              <span class="film-time" id="film-time">00:00 / 00:00</span>
+            </div>
+
+            <div class="film-caption" id="film-caption" aria-hidden="true">
+              <p class="film-kicker" id="film-kicker"></p>
+              <p class="film-title" id="film-title"></p>
+              <p class="film-body" id="film-body"></p>
+            </div>
+
+            <div class="film-end" aria-hidden="true">
+              <p class="film-end-mark">
+                <span>R</span><svg viewBox="0 0 18 22" width="70" height="84" focusable="false">
+                  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
+                    <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
+                    <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" />
+                  </g>
+                </svg><span>S</span>
+              </p>
+              <p class="film-end-title">La recherche par IA sous supervision humaine.</p>
+              <p class="film-end-sub">Logiciel de bureau fonctionnel · Infrastructure de recherche en conception</p>
+            </div>
+
+            <div class="film-controls">
+              <button type="button" class="film-play" id="film-play" aria-pressed="true" aria-label="Mettre l'animation en pause">
+                <span class="film-play-icon" aria-hidden="true"></span>
+              </button>
+              <ol class="film-segs" id="film-segs" aria-label="Chapitres de l'animation">
+                <li><button type="button" class="film-seg" data-scene="0" aria-label="Chapitre 1 : Travail"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="1" aria-label="Chapitre 2 : Historique"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="2" aria-label="Chapitre 3 : Origine"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="3" aria-label="Chapitre 4 : Assistance"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="4" aria-label="Chapitre 5 : La suite"><span></span></button></li>
+                <li><button type="button" class="film-seg" data-scene="5" aria-label="Chapitre 6 : R&amp;S"><span></span></button></li>
+              </ol>
+            </div>
+          </div>
+
+          <ol class="visually-hidden">
+            <li>Travail. Les chercheurs continuent de travailler dans leurs outils et leur dossier de projet.</li>
+            <li>Historique. Chaque enregistrement est gardé comme une version sur l'ordinateur du chercheur, regroupé en séances de travail et en repères ; toute version peut être restaurée.</li>
+            <li>Origine. Chaque figure reste liée aux versions du code et des données qui l'ont produite.</li>
+            <li>Assistance. Le chercheur voit la requête exacte avant son envoi à un modèle d'IA, et doit confirmer les lignes qui ressemblent à des secrets.</li>
+            <li>La suite. Des agents de recherche supervisés proposent des résultats ; les chercheurs les approuvent ou les rejettent, et les résultats rejetés sont conservés.</li>
+            <li>R&amp;S. La recherche par IA sous supervision humaine.</li>
+          </ol>
+
+          <figcaption class="arch-note">Animation illustrative. Les chapitres 1 à 4 montrent des fonctions du logiciel actuel ; le chapitre 5 montre un travail en conception.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 Software available today -->
+    <section class="section" id="software" aria-labelledby="software-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">01</span>Logiciel</p>
+          <h2 id="software-title" class="section-title">Le premier instrument fonctionne déjà.</h2>
+          <p class="section-lead">
+            Le logiciel de bureau de R&amp;S garde tout l'historique du travail de recherche sur l'ordinateur du chercheur, relie chaque figure et chaque tableau au code qui l'a produit, et permet de consulter des modèles d'IA sans perdre le contrôle de ce qui est envoyé.
+          </p>
+        </header>
+
+        <div class="guarantees reveal" aria-label="Ce que garantit le logiciel">
+          <article class="guarantee">
+            <p class="guarantee-index">01 · Réversible</p>
+            <h3 class="guarantee-title">Chaque changement peut être annulé.</h3>
+            <p>Chaque version enregistrée de chaque fichier suivi est conservée. Un fichier peut être restauré à n'importe quelle version, tout le projet à son état à une date donnée, et un fichier supprimé peut être recréé. Une restauration est elle-même enregistrée comme une nouvelle version ; elle peut donc aussi être annulée.</p>
+            <p class="guarantee-note">Un contenu n'est supprimé que par un effacement explicite ou une règle de conservation, après un aperçu et une confirmation.</p>
+          </article>
+          <article class="guarantee">
+            <p class="guarantee-index">02 · Continuité</p>
+            <h3 class="guarantee-title">Rien ne se perd quand le travail change de mains.</h3>
+            <p>R&amp;S surveille le dossier du projet, pas un éditeur. Les changements faits par le chercheur, par un script ou par un assistant de code IA entrent dans le même historique daté. Quand un outil ou un agent prend le relais d'un autre, tous les états précédents sont toujours là, avec leurs notes et leurs repères.</p>
+            <p class="guarantee-note">Ensuite : des agents de recherche partageant une même mémoire persistante des sources, des calculs et des décisions (en conception).</p>
+          </article>
+          <article class="guarantee">
+            <p class="guarantee-index">03 · Traçabilité</p>
+            <h3 class="guarantee-title">Chaque résultat garde son origine.</h3>
+            <p>Chaque écriture d'une figure ou d'un tableau est datée et reçoit une empreinte. Pour chaque écriture, R&amp;S montre les scripts modifiés depuis la précédente et chaque fichier suivi tel qu'il était à ce moment, et peut exporter cet état exact.</p>
+          </article>
+          <article class="guarantee">
+            <p class="guarantee-index">04 · Contrôle</p>
+            <h3 class="guarantee-title">Le chercheur voit ce que reçoit l'IA.</h3>
+            <p>L'assistance IA est désactivée par défaut. Avant tout envoi, la requête exacte est affichée : destination, modèle, fichiers et texte complet. Les lignes qui ressemblent à des secrets doivent être confirmées explicitement. Chaque échange est consigné (date, destination, taille, fichiers) sans son contenu.</p>
+          </article>
+        </div>
+
+        <dl class="sw-stats reveal">
+          <div class="sw-stat"><dt>Livrés</dt><dd><span class="sw-num">22</span> lots de développement, chacun testé et documenté</dd></div>
+          <div class="sw-stat"><dt>Vérifié</dt><dd><span class="sw-num">180</span> tests automatiques à chaque changement</dd></div>
+          <div class="sw-stat"><dt>Systèmes</dt><dd><span class="sw-num">3</span> Linux, Windows et macOS, compilé et testé en intégration continue</dd></div>
+          <div class="sw-stat"><dt>Réseau</dt><dd><span class="sw-num">0</span> connexion depuis le cœur ; rien ne quitte l'ordinateur sans être vu</dd></div>
+        </dl>
+
+        <div class="showcase-mode reveal" role="group" aria-label="Thème des écrans">
+          <span class="showcase-mode-label">Thème</span>
+          <button type="button" class="showcase-mode-btn" data-mode="dark" aria-pressed="true">Sombre</button>
+          <button type="button" class="showcase-mode-btn" data-mode="light" aria-pressed="false">Clair</button>
+        </div>
+        <div class="showcase reveal" id="showcase" data-mode="dark" data-mode-auto="true">
+          <div class="showcase-tabs" role="tablist" aria-label="Écrans du logiciel">
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-1" aria-controls="sc-panel-1" aria-selected="true" tabindex="0"><span class="showcase-n">01</span><span>Journal du projet</span></button>
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-2" aria-controls="sc-panel-2" aria-selected="false" tabindex="-1"><span class="showcase-n">02</span><span>Comparer des versions</span></button>
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-3" aria-controls="sc-panel-3" aria-selected="false" tabindex="-1"><span class="showcase-n">03</span><span>Origine d'une figure</span></button>
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-4" aria-controls="sc-panel-4" aria-selected="false" tabindex="-1"><span class="showcase-n">04</span><span>Notebooks Jupyter</span></button>
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-5" aria-controls="sc-panel-5" aria-selected="false" tabindex="-1"><span class="showcase-n">05</span><span>Choisir le fournisseur d'IA</span></button>
+            <button type="button" class="showcase-tab" role="tab" id="sc-tab-6" aria-controls="sc-panel-6" aria-selected="false" tabindex="-1"><span class="showcase-n">06</span><span>Vérifier avant l'envoi</span></button>
+          </div>
+          <div class="showcase-panels">
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-1" aria-labelledby="sc-tab-1">
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/journal-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Journal du projet : versions regroupées en deux séances de travail, avec un repère nommé, Figure 3 validée, entre les deux."><img class="shot-light" src="../assets/software/journal-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Journal du projet : versions regroupées en deux séances de travail, avec un repère nommé, Figure 3 validée, entre les deux."></div>
+              <figcaption><strong>Chaque changement, regroupé en séances de travail.</strong> Chaque séance peut être restaurée, résumée ou transformée en rapport ; les repères marquent les moments importants.</figcaption>
+            </figure>
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-2" aria-labelledby="sc-tab-2" hidden>
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/compare-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Comparaison côte à côte de deux versions de simulation.py, avec les lignes modifiées en évidence."><img class="shot-light" src="../assets/software/compare-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Comparaison côte à côte de deux versions de simulation.py, avec les lignes modifiées en évidence."></div>
+              <figcaption><strong>Avant et après, ligne par ligne.</strong> Deux versions quelconques, ou tout le projet à deux dates. Restaurer une version ne fait jamais perdre la version actuelle.</figcaption>
+            </figure>
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-3" aria-labelledby="sc-tab-3" hidden>
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/origin-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Origine de figures/courbe.png : les scripts modifiés depuis son écriture précédente et les fichiers suivis à ce moment."><img class="shot-light" src="../assets/software/origin-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Origine de figures/courbe.png : les scripts modifiés depuis son écriture précédente et les fichiers suivis à ce moment."></div>
+              <figcaption><strong>Quel code a produit cette figure ?</strong> Pour chaque écriture d'une figure ou d'un tableau, l'état des scripts à ce moment et ce qui a changé depuis l'écriture précédente. Les résultats reçoivent une empreinte, ils ne sont jamais copiés.</figcaption>
+            </figure>
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-4" aria-labelledby="sc-tab-4" hidden>
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/notebook-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Un notebook Jupyter affiché cellule par cellule, sans ses sorties."><img class="shot-light" src="../assets/software/notebook-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Un notebook Jupyter affiché cellule par cellule, sans ses sorties."></div>
+              <figcaption><strong>Les notebooks, cellule par cellule.</strong> Affichés, comparés et parcourus par cellules, sans les sorties : les différences portent sur le code et le texte.</figcaption>
+            </figure>
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-5" aria-labelledby="sc-tab-5" hidden>
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/assist-settings-dark.webp" width="1280" height="1416" loading="lazy" decoding="async" alt="Réglages de l'assistance : le niveau de sensibilité du projet et six fournisseurs, d'un modèle local à Mistral AI, ChatGPT, Claude et Gemini."><img class="shot-light" src="../assets/software/assist-settings-light.webp" width="1280" height="1416" loading="lazy" decoding="async" alt="Réglages de l'assistance : le niveau de sensibilité du projet et six fournisseurs, d'un modèle local à Mistral AI, ChatGPT, Claude et Gemini."></div>
+              <figcaption><strong>Un niveau de sensibilité par projet.</strong> Désactivée par défaut. Modèle local uniquement, fournisseur européen ou tout fournisseur : le projet décide où son contenu peut aller.</figcaption>
+            </figure>
+            <figure class="showcase-panel" role="tabpanel" id="sc-panel-6" aria-labelledby="sc-tab-6" hidden>
+              <div class="showcase-frame"><img class="shot-dark" src="../assets/software/assist-preview-dark.webp" width="1280" height="944" loading="lazy" decoding="async" alt="Vérifier avant l'envoi : destination, fichiers concernés, taille et contenu exact de la requête."><img class="shot-light" src="../assets/software/assist-preview-light.webp" width="1280" height="944" loading="lazy" decoding="async" alt="Vérifier avant l'envoi : destination, fichiers concernés, taille et contenu exact de la requête."></div>
+              <figcaption><strong>La requête exacte, avant son départ.</strong> Destination, fichiers, taille et contenu complet sont affichés ; seul ce qui a été affiché peut être envoyé. Une trace est gardée, sans le contenu.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="showcase-note">Interface en français, thèmes sombre et clair. Tous les écrans utilisent des données fictives.</p>
+
+        <div class="capabilities reveal">
+          <div class="capabilities-head">
+            <h3 class="sub-title">Disponible aujourd'hui</h3>
+            <p class="muted-copy">Dans le logiciel de bureau, en essai privé. Pas encore distribué.</p>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Historique automatique</dt><dd>Une nouvelle version environ une seconde après chaque enregistrement, sans commande à apprendre. Les contenus identiques sont stockés une seule fois.</dd></div>
+            <div class="spec-row"><dt>Comparer et restaurer</dt><dd>Lire, comparer et restaurer n'importe quelle version, ou tout le projet tel qu'il était à une date donnée.</dd></div>
+            <div class="spec-row"><dt>Journal et repères</dt><dd>Séances de travail, repères nommés et notes sur les versions.</dd></div>
+            <div class="spec-row"><dt>Recherche dans le temps</dt><dd>Quand un passage de texte est apparu, a changé ou a disparu, dans toutes les versions.</dd></div>
+            <div class="spec-row"><dt>Origine des résultats</dt><dd>Figures et tableaux liés à l'état des scripts au moment de leur écriture ; les écritures tardives sont signalées.</dd></div>
+            <div class="spec-row"><dt>Rapport de séance</dt><dd>Une page autonome par séance ou par période : changements, notes, repères et résultats. Imprimable en PDF.</dd></div>
+            <div class="spec-row"><dt>Chiffrement au repos</dt><dd>Facultatif : XChaCha20-Poly1305 avec une clé dérivée d'une phrase secrète (Argon2id), et un code de récupération.</dd></div>
+            <div class="spec-row"><dt>Effacement et conservation</dt><dd>Effacer un secret de toutes les versions ; alléger les anciennes versions par règle, seulement sur demande et après un aperçu.</dd></div>
+            <div class="spec-row"><dt>Vérification des preuves Lean</dt><dd>Vérifier un fichier Lean 4 avec le Lean du chercheur, sur demande ; le résultat est gardé avec la version vérifiée.</dd></div>
+            <div class="spec-row"><dt>Assistance IA contrôlée</dt><dd>Poser une question sur une version, expliquer une comparaison, résumer une séance, proposer un nom de repère.</dd></div>
+            <div class="spec-row"><dt>Export ouvert</dt><dd>Tout l'historique en fichiers ordinaires et en JSON, lisible sans R&amp;S.</dd></div>
+          </dl>
+        </div>
+
+        <div class="formats reveal">
+          <div class="formats-head">
+            <h3 class="sub-title">Fonctionne avec les outils que les chercheurs utilisent déjà</h3>
+            <p class="muted-copy">26 formats de code et de texte suivis, 20 formats de résultats reconnus. Les chercheurs gardent leurs éditeurs : RStudio, Spyder, VS Code, Jupyter, le terminal.</p>
+          </div>
+          <div class="formats-body">
+            <p class="formats-label">Suivis</p>
+            <ul class="format-list">
+              <li class="format format--tint" data-color="dark" style="--hc-d:#3776AB;--hc-l:#3776AB" title="Python · .py"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/python.svg')"></span><img class="format-color" src="../assets/formats/python.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Python</span><span class="format-ext">.py</span></li>
+              <li class="format" title="R · .r"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/r.svg')"></span><img class="format-color" src="../assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R</span><span class="format-ext">.r</span></li>
+              <li class="format" title="Julia · .jl"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/julia.svg')"></span><img class="format-color" src="../assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Julia</span><span class="format-ext">.jl</span></li>
+              <li class="format" title="MATLAB · .m"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/matlab.svg')"></span><img class="format-color" src="../assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MATLAB</span><span class="format-ext">.m</span></li>
+              <li class="format format--tint" style="--hc-d:#1C659A;--hc-l:#1A5F91" title="Stata · .do"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/stata.svg')"></span></span><span class="format-name">Stata</span><span class="format-ext">.do</span></li>
+              <li class="format format--tint" style="--hc-d:#0766D1;--hc-l:#0766D1" title="SAS · .sas"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/sas.svg')"></span></span><span class="format-name">SAS</span><span class="format-ext">.sas</span></li>
+              <li class="format format--tint" data-color="dark" style="--hc-d:#659AD2;--hc-l:#5992CF" title="C · .c .h"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/c.svg')"></span><img class="format-color" src="../assets/formats/c.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C</span><span class="format-ext">.c .h</span></li>
+              <li class="format" title="C++ · .cpp .hpp"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/cplusplus.svg')"></span><img class="format-color" src="../assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C++</span><span class="format-ext">.cpp .hpp</span></li>
+              <li class="format" title="Fortran · .f90"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/fortran.svg')"></span><img class="format-color" src="../assets/formats/fortran.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Fortran</span><span class="format-ext">.f90</span></li>
+              <li class="format format--tint" style="--hc-d:#3D6AA2;--hc-l:#3D6AA2" title="Lean 4 · .lean"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/lean.svg')"></span></span><span class="format-name">Lean 4</span><span class="format-ext">.lean</span></li>
+              <li class="format format--tint" style="--hc-d:#4EAA25;--hc-l:#4AA223" title="Shell · .sh"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/bash.svg')"></span></span><span class="format-name">Shell</span><span class="format-ext">.sh</span></li>
+              <li class="format format--tint" style="--hc-d:#00758F;--hc-l:#00758F" title="SQL · .sql"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/sql.svg')"></span></span><span class="format-name">SQL</span><span class="format-ext">.sql</span></li>
+              <li class="format" title="Jupyter · .ipynb"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/jupyter.svg')"></span><img class="format-color" src="../assets/formats/jupyter.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Jupyter</span><span class="format-ext">.ipynb</span></li>
+              <li class="format" title="R Markdown · .rmd"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/rstudio.svg')"></span><img class="format-color" src="../assets/formats/rstudio.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R Markdown</span><span class="format-ext">.rmd</span></li>
+              <li class="format" title="Quarto · .qmd"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/quarto.svg')"></span><img class="format-color" src="../assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Quarto</span><span class="format-ext">.qmd</span></li>
+              <li class="format format--tint" style="--hc-d:#519ABA;--hc-l:#4D98B9" title="Markdown · .md"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/markdown.svg')"></span></span><span class="format-name">Markdown</span><span class="format-ext">.md</span></li>
+              <li class="format format--tint" style="--hc-d:#008080;--hc-l:#008080" title="LaTeX · .tex"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/latex.svg')"></span></span><span class="format-name">LaTeX</span><span class="format-ext">.tex</span></li>
+              <li class="format format--tint" style="--hc-d:#6C8EBF;--hc-l:#6C8EBF" title="Texte · .txt"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/txt.svg')"></span></span><span class="format-name">Texte</span><span class="format-ext">.txt</span></li>
+              <li class="format format--tint" style="--hc-d:#E0B000;--hc-l:#AD8800" title="JSON · .json"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/json.svg')"></span></span><span class="format-name">JSON</span><span class="format-ext">.json</span></li>
+              <li class="format format--tint" data-color="light" style="--hc-d:#CB171E;--hc-l:#CB171E" title="YAML · .yaml .yml"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/yaml.svg')"></span><img class="format-color" src="../assets/formats/yaml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">YAML</span><span class="format-ext">.yaml .yml</span></li>
+              <li class="format format--tint" data-color="light" style="--hc-d:#A44523;--hc-l:#9C4121" title="TOML · .toml"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/toml.svg')"></span><img class="format-color" src="../assets/formats/toml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">TOML</span><span class="format-ext">.toml</span></li>
+              <li class="format format--tint" style="--hc-d:#8E6CC0;--hc-l:#8E6CC0" title="INI · .ini .cfg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/ini.svg')"></span></span><span class="format-name">INI</span><span class="format-ext">.ini .cfg</span></li>
+            </ul>
+            <p class="formats-label">Résultats</p>
+            <ul class="format-list">
+              <li class="format format--tint" style="--hc-d:#2E9E6B;--hc-l:#2E9E6B" title="PNG · .png"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/png.svg')"></span></span><span class="format-name">PNG</span><span class="format-ext">.png</span></li>
+              <li class="format format--tint" style="--hc-d:#D9622B;--hc-l:#D9622B" title="JPEG · .jpg .jpeg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/jpeg.svg')"></span></span><span class="format-name">JPEG</span><span class="format-ext">.jpg .jpeg</span></li>
+              <li class="format format--tint" data-color="dark" style="--hc-d:#FFB13B;--hc-l:#CA7900" title="SVG · .svg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/svg.svg')"></span><img class="format-color" src="../assets/formats/svg.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">SVG</span><span class="format-ext">.svg</span></li>
+              <li class="format format--tint" style="--hc-d:#E5252A;--hc-l:#E5252A" title="PDF · .pdf"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/pdf.svg')"></span></span><span class="format-name">PDF</span><span class="format-ext">.pdf</span></li>
+              <li class="format format--tint" style="--hc-d:#E8A33D;--hc-l:#C68017" title="EPS · .eps"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/eps.svg')"></span></span><span class="format-name">EPS</span><span class="format-ext">.eps</span></li>
+              <li class="format format--tint" style="--hc-d:#4F86C6;--hc-l:#4F86C6" title="TIFF · .tif .tiff"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/tiff.svg')"></span></span><span class="format-name">TIFF</span><span class="format-ext">.tif .tiff</span></li>
+              <li class="format format--tint" style="--hc-d:#9C4FD6;--hc-l:#9C4FD6" title="GIF · .gif"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/gif.svg')"></span></span><span class="format-name">GIF</span><span class="format-ext">.gif</span></li>
+              <li class="format format--tint" style="--hc-d:#1FA67A;--hc-l:#1EA277" title="CSV · .csv .tsv"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/csv.svg')"></span></span><span class="format-name">CSV</span><span class="format-ext">.csv .tsv</span></li>
+              <li class="format format--tint" style="--hc-d:#217346;--hc-l:#217346" title="Excel · .xlsx"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/xlsx.svg')"></span></span><span class="format-name">Excel</span><span class="format-ext">.xlsx</span></li>
+              <li class="format" title="Parquet · .parquet"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/apacheparquet.svg')"></span><img class="format-color" src="../assets/formats/apacheparquet.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Parquet</span><span class="format-ext">.parquet</span></li>
+              <li class="format format--tint" style="--hc-d:#2B6CB0;--hc-l:#2B6CB0" title="HDF5 · .h5 .hdf5"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/hdf5.svg')"></span></span><span class="format-name">HDF5</span><span class="format-ext">.h5 .hdf5</span></li>
+              <li class="format format--tint" style="--hc-d:#2A9D9A;--hc-l:#2A9D9A" title="NetCDF · .nc"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/netcdf.svg')"></span></span><span class="format-name">NetCDF</span><span class="format-ext">.nc</span></li>
+              <li class="format" title="NumPy · .npy .npz"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/numpy.svg')"></span><img class="format-color" src="../assets/formats/numpy.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">NumPy</span><span class="format-ext">.npy .npz</span></li>
+              <li class="format" title="RDS · .rds"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/r.svg')"></span><img class="format-color" src="../assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">RDS</span><span class="format-ext">.rds</span></li>
+              <li class="format" title="MAT · .mat"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('../assets/formats/mono/matlab.svg')"></span><img class="format-color" src="../assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MAT</span><span class="format-ext">.mat</span></li>
+            </ul>
+            <p class="formats-legal">Les logos sont des marques de leurs propriétaires, affichés seulement pour indiquer les formats pris en charge. Icônes de devicon (MIT) et Simple Icons (CC0) ; marque Lean redessinée d'après l'extension Lean 4 pour VS Code (Apache 2.0). Les formats sans logo libre sont représentés par des pictogrammes dessinés pour R&amp;S.</p>
+          </div>
+        </div>
+
+        <section class="lean reveal" id="lean" aria-labelledby="lean-title">
+          <div class="lean-head">
+            <p class="lean-badge"><span class="lean-dot" aria-hidden="true"></span>Disponible<span class="lean-badge-sep" aria-hidden="true">·</span><span class="lean-mark" aria-hidden="true"></span>Lean 4</p>
+            <h3 class="lean-title" id="lean-title">Lean est disponible.</h3>
+            <p class="lean-lead">L'IA sait maintenant écrire des preuves. Une preuve ne compte qu'une fois acceptée par Lean. R&amp;S vérifie un fichier de preuves Lean 4 en un clic et garde le résultat avec la version exacte vérifiée.</p>
+          </div>
+          <dl class="lean-outcomes" aria-label="Résultats d'une vérification">
+            <div class="lean-outcome lean-outcome--ok"><dt>Vérifié</dt><dd>Aucune erreur, aucun <code>sorry</code>, aucun axiome ajouté : Lean a accepté toutes les preuves du fichier.</dd></div>
+            <div class="lean-outcome lean-outcome--part"><dt>Incomplet</dt><dd>Aucune erreur, mais une étape reste admise : un <code>sorry</code>, ou un axiome ajouté dans le projet, nommé avec les énoncés qui l'utilisent.</dd></div>
+            <div class="lean-outcome lean-outcome--ko"><dt>Erreurs</dt><dd>Lean a rejeté le fichier ; ses messages sont affichés avec leur ligne.</dd></div>
+            <div class="lean-outcome"><dt>Arrêté</dt><dd>La vérification a dépassé la limite de temps du projet (120 s par défaut).</dd></div>
+          </dl>
+          <div class="lean-cols">
+            <div class="lean-col">
+              <h4 class="lean-col-title">Son rôle dans R&amp;S</h4>
+              <p>La vérification qui transforme une preuve écrite par une IA en preuve vérifiée. Quel que soit l'auteur du fichier, le chercheur ou un assistant de code IA, la même vérification s'applique, et son résultat rejoint l'historique du fichier. Une preuve qui repose sur un axiome ajouté dans le projet, ou sur <code>native_decide</code>, n'est jamais déclarée vérifiée.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">Comment elle s'exécute</h4>
+              <p>Désactivée par défaut, autorisée projet par projet. Elle utilise l'installation de Lean du chercheur et ne lance jamais Lake : un projet Mathlib est compilé une fois par le chercheur. Limitée dans le temps. Les messages de Lean sont affichés, jamais stockés. C'est le seul cas où R&amp;S lance un programme sur un fichier du projet ; ses risques sont documentés.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">Ensuite <span class="lean-col-tag">en conception</span></h4>
+              <p>Vérifier une preuve proposée par l'assistant IA avant qu'elle soit écrite dans le projet, et signaler les théorèmes dont l'énoncé a changé entre deux versions.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="levels reveal">
+          <div class="levels-head">
+            <h3 class="sub-title">L'assistance IA, sous le contrôle du chercheur</h3>
+            <p class="muted-copy">Facultative et désactivée par défaut. Le cœur vérifie chaque requête au regard du niveau du projet avant de pouvoir l'afficher, et rien n'est envoyé sans confirmation.</p>
+          </div>
+          <ol class="level-list">
+            <li class="level"><span class="level-name">Désactivée</span><span class="level-text">Par défaut. Rien n'est préparé ni envoyé.</span></li>
+            <li class="level"><span class="level-name">Locale</span><span class="level-text">Un modèle qui tourne sur cet ordinateur uniquement.</span></li>
+            <li class="level"><span class="level-name">Europe</span><span class="level-text">Locale, ou Mistral AI (France).</span></li>
+            <li class="level"><span class="level-name">Tout fournisseur</span><span class="level-text">Aussi ChatGPT, Claude, Gemini ou un autre service HTTPS compatible, chacun à une adresse fixe.</span></li>
+          </ol>
+        </div>
+
+        <div class="principles reveal">
+          <div class="principle">
+            <h3 class="principle-title">Local par conception</h3>
+            <p>L'historique reste sur l'ordinateur du chercheur, hors du dossier du projet. Pas de compte, pas de serveur, pas de télémétrie.</p>
+          </div>
+          <div class="principle">
+            <h3 class="principle-title">Rien n'est modifié sans accord</h3>
+            <p>R&amp;S ne modifie ni ne supprime jamais un fichier de travail sans confirmation explicite, et n'exécute aucun code du projet. La seule exception, la vérification des preuves Lean, ne s'exécute que si le chercheur l'autorise pour le projet et la demande.</p>
+          </div>
+          <div class="principle">
+            <h3 class="principle-title">Limites déclarées</h3>
+            <p>Pas encore audité par un tiers ; pas encore distribué ; pas encore testé avec de vrais fournisseurs d'IA. Chaque limite est documentée.</p>
+          </div>
+        </div>
+
+        <div class="sw-links reveal">
+          <a class="btn btn--primary" href="../docs/presentation/RS-dossier.pdf">
+            Présentation (PDF)
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Research infrastructure -->
+    <section class="section" id="infrastructure" aria-labelledby="infrastructure-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">02</span>Infrastructure de recherche</p>
+          <h2 id="infrastructure-title" class="section-title">La supervision intégrée à l'architecture, pas ajoutée à la fin.</h2>
+          <p class="section-lead">
+            Des agents de recherche IA lisent la littérature, formulent des hypothèses et lancent des calculs. Chaque action est cadrée par les chercheurs, enregistrée dans une mémoire persistante et ouverte à l'inspection. Un résultat ne devient un livrable qu'après une revue humaine.
+          </p>
+        </header>
+
+        <div class="arch reveal" id="arch">
+          <div class="arch-stage">
+            <div class="arch-canvas" id="arch-canvas" role="img" aria-label="Schéma de l'architecture de recherche de R&amp;S. Une couche de supervision humaine entoure le système de recherche et se relie à chaque composant : les chercheurs fixent les objectifs des agents de recherche IA et peuvent les réorienter ou les arrêter, inspectent les résultats des outils scientifiques et les sources de la mémoire persistante, examinent le travail à l'étape de vérification, et approuvent ou rejettent les résultats avant qu'ils deviennent des livrables scientifiques. À l'intérieur, les agents échangent requêtes et résultats avec les outils scientifiques, lisent et écrivent le contexte dans la mémoire persistante, et envoient leurs résultats avec leur provenance à la vérification et à la traçabilité. Les livrables approuvés sont enregistrés en retour dans la mémoire."></div>
+            <div class="arch-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch legend-swatch--control"></span>Contrôle humain</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--data"></span>Flux de recherche</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--gate"></span>Point de validation</span>
+            </div>
+          </div>
+
+          <aside class="arch-panel" aria-label="Cycle de recherche">
+            <div class="arch-panel-head">
+              <p class="eyebrow">Cycle de recherche</p>
+              <button type="button" class="arch-play" id="arch-play" aria-pressed="true">
+                <span class="arch-play-icon" aria-hidden="true"></span><span class="arch-play-label">Pause</span>
+              </button>
+            </div>
+            <ol class="arch-steps" id="arch-steps">
+              <li><button type="button" class="arch-step" data-step="0"><span class="arch-step-n">01</span><span class="arch-step-t">Définir</span></button></li>
+              <li><button type="button" class="arch-step" data-step="1"><span class="arch-step-n">02</span><span class="arch-step-t">Explorer</span></button></li>
+              <li><button type="button" class="arch-step" data-step="2"><span class="arch-step-n">03</span><span class="arch-step-t">Examiner</span></button></li>
+              <li><button type="button" class="arch-step" data-step="3"><span class="arch-step-n">04</span><span class="arch-step-t">Réorienter</span></button></li>
+              <li><button type="button" class="arch-step" data-step="4"><span class="arch-step-n">05</span><span class="arch-step-t">Vérifier</span></button></li>
+              <li><button type="button" class="arch-step" data-step="5"><span class="arch-step-n">06</span><span class="arch-step-t">Valider</span></button></li>
+            </ol>
+            <div class="arch-detail" id="arch-detail" aria-live="polite">
+              <p class="arch-detail-kicker" id="arch-detail-kicker">Étape 01</p>
+              <h3 class="arch-detail-title" id="arch-detail-title">Les chercheurs fixent l'objectif</h3>
+              <p class="arch-detail-body" id="arch-detail-body">Un chercheur fixe la question, le périmètre, les contraintes et le budget de calcul. Les agents ne commencent pas sans objectif.</p>
+            </div>
+          </aside>
+        </div>
+        <p class="arch-note reveal">Schéma de l'architecture visée. Les composants sont en conception et en développement.</p>
+
+        <div class="capabilities reveal">
+          <div class="capabilities-head">
+            <h3 class="sub-title">Capacités visées</h3>
+            <p class="muted-copy">Ce que l'infrastructure est conçue pour permettre. Aucune de ces capacités n'est proposée en production aujourd'hui.</p>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Orchestration multi-agents</dt><dd>Coordination d'agents spécialisés pour la littérature, les hypothèses, le calcul et la critique.</dd></div>
+            <div class="spec-row"><dt>Recherche continue</dt><dd>Des investigations qui se poursuivent entre les séances de travail, dans les limites fixées par les chercheurs.</dd></div>
+            <div class="spec-row"><dt>Analyse de la littérature</dt><dd>Lecture systématique, extraction et recoupement des publications scientifiques.</dd></div>
+            <div class="spec-row"><dt>Exploration d'hypothèses</dt><dd>Formuler des hypothèses candidates et les confronter aux sources et aux modèles.</dd></div>
+            <div class="spec-row"><dt>Calcul scientifique</dt><dd>Calcul numérique et simulation avec des logiciels scientifiques éprouvés.</dd></div>
+            <div class="spec-row"><dt>Mémoire persistante</dt><dd>Une trace durable des sources, des calculs, des résultats intermédiaires et des décisions.</dd></div>
+            <div class="spec-row"><dt>Supervision centralisée</dt><dd>Une seule interface pour fixer les objectifs, suivre le travail en cours et intervenir.</dd></div>
+            <div class="spec-row"><dt>Traçabilité</dt><dd>La provenance de chaque résultat : sources, code, paramètres et environnement d'exécution.</dd></div>
+            <div class="spec-row"><dt>Validation humaine</dt><dd>Approbation ou rejet explicite des résultats par un chercheur responsable.</dd></div>
+            <div class="spec-row"><dt>Intégration progressive</dt><dd>Connexion progressive aux outils et aux données qu'une organisation utilise déjà.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Integration -->
+    <section class="section" id="integration" aria-labelledby="integration-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">03</span>Intégration</p>
+          <h2 id="integration-title" class="section-title">Intégration aux environnements de recherche existants.</h2>
+          <p class="section-lead">
+            R&amp;S ajoute une capacité de recherche à une organisation. Elle est conçue pour fonctionner à côté des moyens de calcul, des données et des logiciels dont une équipe dispose déjà, sans exiger de les migrer.
+          </p>
+        </header>
+
+        <div class="pillars reveal">
+          <article class="pillar">
+            <p class="pillar-index">2.1</p>
+            <h3 class="pillar-title">Architecture de recherche</h3>
+            <p class="pillar-body">Nous travaillons avec les équipes de recherche pour décider où les agents interviennent, sur quelles questions, et où une revue humaine est requise.</p>
+            <ul class="pillar-list">
+              <li>Cartographie des processus de recherche</li>
+              <li>Rôles et limites des agents</li>
+              <li>Règles de supervision et de validation</li>
+            </ul>
+          </article>
+          <article class="pillar">
+            <p class="pillar-index">2.2</p>
+            <h3 class="pillar-title">Déploiement du logiciel</h3>
+            <p class="pillar-body">Le logiciel de supervision est installé dans l'environnement de l'organisation et relié aux outils et aux données existants par des interfaces définies.</p>
+            <ul class="pillar-list">
+              <li>Déploiement dans l'environnement de l'institution</li>
+              <li>Connecteurs vers les outils et sources de données existants</li>
+              <li>Contrôle d'accès conforme à la politique interne</li>
+            </ul>
+          </article>
+          <article class="pillar">
+            <p class="pillar-index">2.3</p>
+            <h3 class="pillar-title">Adoption scientifique</h3>
+            <p class="pillar-body">Les chercheurs apprennent à superviser des agents, à lire les traces de recherche et à valider les résultats. L'adoption se fait un projet à la fois.</p>
+            <ul class="pillar-list">
+              <li>Formation des chercheurs superviseurs</li>
+              <li>Projets pilotes avant un usage plus large</li>
+              <li>Accompagnement continu après le déploiement</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="layers reveal" aria-label="Ce qui reste en place et ce qu'ajoute R&amp;S">
+          <div class="layer layer--existing">
+            <p class="layer-label">Reste en place</p>
+            <ul>
+              <li>Clusters de calcul et allocations HPC</li>
+              <li>Entrepôts de données et systèmes d'information de laboratoire</li>
+              <li>Logiciels scientifiques et code interne</li>
+              <li>Procédures de relecture et de publication</li>
+            </ul>
+          </div>
+          <div class="layer-join" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="layer layer--added">
+            <p class="layer-label">Ajouté par R&amp;S</p>
+            <ul>
+              <li>Agents de recherche IA orchestrés</li>
+              <li>Interface de supervision</li>
+              <li>Mémoire de recherche persistante</li>
+              <li>Couche de vérification et de traçabilité</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Human supervision -->
+    <section class="section" id="supervision" aria-labelledby="supervision-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">04</span>Supervision humaine</p>
+          <h2 id="supervision-title" class="section-title">Les chercheurs gardent la direction du travail.</h2>
+          <p class="section-lead">
+            La supervision est l'interface principale du système. Les chercheurs décident de ce qui est étudié, voient comment c'est fait et décident de ce qui est gardé.
+          </p>
+        </header>
+
+        <ol class="controls reveal">
+          <li class="control">
+            <span class="control-n">01</span>
+            <h3 class="control-title">Fixer les objectifs de recherche</h3>
+            <p class="control-body">Fixer la question, le périmètre, les contraintes et les ressources des agents avant tout travail.</p>
+          </li>
+          <li class="control">
+            <span class="control-n">02</span>
+            <h3 class="control-title">Suivre les investigations en cours</h3>
+            <p class="control-body">Suivre chaque piste au fil de son avancement : étapes franchies, hypothèses en cours, questions ouvertes.</p>
+          </li>
+          <li class="control">
+            <span class="control-n">03</span>
+            <h3 class="control-title">Inspecter les sources et les résultats de calcul</h3>
+            <p class="control-body">Ouvrir les publications, données, code et paramètres derrière tout résultat intermédiaire.</p>
+          </li>
+          <li class="control">
+            <span class="control-n">04</span>
+            <h3 class="control-title">Réorienter ou arrêter les agents IA</h3>
+            <p class="control-body">Changer la direction d'une investigation, restreindre son périmètre ou l'arrêter à tout moment.</p>
+          </li>
+          <li class="control">
+            <span class="control-n">05</span>
+            <h3 class="control-title">Approuver ou rejeter les résultats scientifiques</h3>
+            <p class="control-body">Un résultat n'entre dans le dossier de recherche qu'après une décision explicite d'un chercheur nommé.</p>
+          </li>
+        </ol>
+
+        <div class="principles reveal">
+          <div class="principle">
+            <h3 class="principle-title">Responsabilité</h3>
+            <p>La responsabilité scientifique reste aux chercheurs. Les agents proposent ; les personnes décident.</p>
+          </div>
+          <div class="principle">
+            <h3 class="principle-title">Transparence</h3>
+            <p>Chaque étape d'un agent est enregistrée et lisible, y compris les tentatives échouées et les hypothèses écartées.</p>
+          </div>
+          <div class="principle">
+            <h3 class="principle-title">Reproductibilité</h3>
+            <p>Les résultats sont stockés avec ce qu'il faut pour les relancer : sources, code, paramètres et environnement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Research vision -->
+    <section class="section" id="vision" aria-labelledby="vision-title">
+      <div class="container vision">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">05</span>Vision de recherche</p>
+          <h2 id="vision-title" class="section-title">Vers un laboratoire de recherche indépendant.</h2>
+        </header>
+        <div class="vision-body reveal">
+          <p class="section-lead">
+            À long terme, R&amp;S entend créer son propre laboratoire de recherche fondamentale mené avec des systèmes d'IA supervisés. L'infrastructure construite pour les institutions partenaires en serait le premier instrument.
+          </p>
+          <p class="muted-copy">
+            Le laboratoire appliquerait à son propre travail les exigences que l'infrastructure est conçue pour faire respecter : méthodes documentées, résultats traçables et revue humaine avant publication.
+          </p>
+          <p class="muted-copy">
+            Le logiciel disponible aujourd'hui est la première couche de cette infrastructure : une mémoire persistante et vérifiable du travail de recherche, et un contrôle explicite de ce qui est partagé avec les modèles d'IA.
+          </p>
+        </div>
+
+        <ol class="phases phases--four reveal" aria-label="Phases de développement">
+          <li class="phase is-done">
+            <span class="phase-label">Fait · 2026</span>
+            <span class="phase-text">Logiciel de bureau pour l'historique de la recherche, l'origine des résultats et une assistance IA contrôlée. Compilé et testé sous Linux, Windows et macOS.</span>
+          </li>
+          <li class="phase is-current">
+            <span class="phase-label">Ensuite</span>
+            <span class="phase-text">Installateurs et signature du code, essais avec des chercheurs sur leurs propres projets, modèles d'IA locaux, revue de sécurité indépendante.</span>
+          </li>
+          <li class="phase">
+            <span class="phase-label">Puis</span>
+            <span class="phase-text">Des agents de recherche supervisés construits sur cet historique et cette traçabilité ; premiers déploiements avec des institutions de recherche.</span>
+          </li>
+          <li class="phase">
+            <span class="phase-label">À long terme</span>
+            <span class="phase-text">Un laboratoire indépendant de recherche fondamentale.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 Contact -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">06</span>Contact</p>
+          <h2 id="contact-title" class="section-title">Engageons la conversation.</h2>
+          <p class="section-lead">R&amp;S en est à ses débuts. Nous aimerions échanger avec :</p>
+        </header>
+
+        <div class="audiences reveal">
+          <div class="audience">
+            <h3 class="audience-title">Chercheurs</h3>
+            <p>Qui travaillent sur des problèmes où une investigation continue et traçable serait utile.</p>
+          </div>
+          <div class="audience">
+            <h3 class="audience-title">Institutions de recherche</h3>
+            <p>Laboratoires, instituts et départements de R&amp;D qui envisagent l'IA supervisée dans leur recherche.</p>
+          </div>
+          <div class="audience">
+            <h3 class="audience-title">Partenaires techniques</h3>
+            <p>Équipes qui travaillent sur le calcul scientifique, le logiciel de recherche ou l'infrastructure d'IA.</p>
+          </div>
+        </div>
+
+        <div class="contact-line reveal">
+          <a class="contact-email" href="mailto:aboulkerjoseph@gmail.com">aboulkerjoseph@gmail.com</a>
+          <button type="button" class="copy-btn" id="copy-email" data-email="aboulkerjoseph@gmail.com" aria-label="Copier l'adresse e-mail">Copier</button>
+          <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">R&amp;S — Research &amp; Supervision</p>
+        <p class="footer-meta">France · Fondée en 2026</p>
+      </div>
+      <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>Infrastructure de recherche en développement.</p>
+    </div>
+  </footer>
+
+  <script defer src="../script.js?v=20261215-2"></script>
+</body>
+</html>
