@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-8"
+V = "20261215-9"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -258,7 +258,7 @@ def page():
     # Hero
     h.append('''
 <section class="hero wrap" id="top">
-  <div class="hero-top"><h1 class="h1">%s</h1><img class="emblem" src="%sassets/emblem.svg" alt="" width="216" height="228"></div>
+  <div class="hero-top"><h1 class="h1">%s</h1><div class="lockup"><img class="emblem" src="%sassets/emblem.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div></div>
   <div class="hero-row">
     <p class="lead">%s</p>
     <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
