@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-13"
+V = "20261215-14"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -201,6 +201,7 @@ def page():
   <meta name="color-scheme" content="light dark">
   <script>
     // Dark theme chosen with the header button: apply it before the page paints.
+    document.documentElement.className += ' js';
     try { if (localStorage.getItem('rs-site-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   </script>
   <meta name="robots" content="index, follow">
@@ -255,18 +256,21 @@ def page():
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark only-light" src="%(p)sassets/emblem.svg" alt="" width="36" height="38"><img class="brand-mark only-dark" src="%(p)sassets/emblem-dark.svg" alt="" width="36" height="38"><span class="brand-text"><span class="brand-name">R&amp;S</span><span class="brand-sub">Research &amp; Supervision</span></span></a>
-    <nav class="nav" aria-label="%(navl)s">
+    <nav class="nav" id="site-nav" aria-label="%(navl)s">
       <a href="#stakes">%(n1)s</a>
       <a href="#sobriety">%(n2)s</a>
       <a href="#security">%(n3)s</a>
       <a href="#sovereignty">%(n4)s</a>
       <a href="#ecosystem">%(n5)s</a>
       <a href="#software">%(n6)s</a>
+      <a class="nav-extra" href="%(other)s" hreflang="%(olang)s" lang="%(olang)s" data-lang="%(olang)s">%(olabel)s</a>
+      <a class="nav-extra btn btn--dark" href="#contact">%(n7)s</a>
     </nav>
     <div class="top-tools">
       <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="%(thl)s" title="%(thl)s" hidden><svg class="only-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="only-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
       <a class="lang" href="%(other)s" hreflang="%(olang)s" lang="%(olang)s" data-lang="%(olang)s">%(olabel)s</a>
       <a class="btn btn--dark" href="#contact">%(n7)s</a>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="menu-open" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="menu-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
     </div>
   </div>
 </header>
@@ -291,8 +295,8 @@ def page():
     <a class="pillar" href="#sovereignty"><b>%s</b><span>%s</span></a>
   </div>
 </section>''' % (
-        t("Master AI, keep our research sovereign.",
-          "Maîtriser l'IA, garder notre recherche souveraine."),
+        t("Master AI, master research.",
+          "Maîtriser l'IA, maîtriser la recherche."),
         p,
         p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",

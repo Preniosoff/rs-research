@@ -1,4 +1,4 @@
-// R&S website: remembers the chosen language and theme, and copies the contact address.
+// R&S website: language and theme memory, phone menu, and copying the contact address.
 (function () {
   var sw = document.querySelectorAll('[data-lang]');
   for (var i = 0; i < sw.length; i++) {
@@ -17,6 +17,21 @@
       tb.setAttribute('aria-pressed', dark ? 'true' : 'false');
       try { localStorage.setItem('rs-site-theme', dark ? 'dark' : 'light'); } catch (e) {}
     });
+  }
+  var mb = document.getElementById('menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (mb && nav) {
+    mb.hidden = false;
+    var setOpen = function (open) {
+      nav.classList.toggle('open', open);
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    mb.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); mb.focus(); }
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1060) setOpen(false); });
   }
   var b = document.getElementById('copy-mail');
   var out = document.getElementById('copy-done');
