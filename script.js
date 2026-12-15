@@ -667,16 +667,17 @@
     var captionEl = document.getElementById('film-caption');
     var kickerEl = document.getElementById('film-kicker');
     var titleEl = document.getElementById('film-title');
+    var bodyEl = document.getElementById('film-body');
     var timeEl = document.getElementById('film-time');
     var playBtn = document.getElementById('film-play');
     var segs = Array.prototype.slice.call(stage.querySelectorAll('.film-seg'));
 
     var SCENES = [
-      { d: 6000, kicker: '01 · Work', title: 'Researchers work in their own tools.' },
-      { d: 6500, kicker: '02 · History', title: 'Every save is kept. Any version can be restored.' },
-      { d: 6000, kicker: '03 · Origin', title: 'Each figure stays linked to the code and data behind it.' },
-      { d: 7500, kicker: '04 · Assistance', title: 'AI sees only what the researcher agrees to send.' },
-      { d: 7500, kicker: '05 · Next', title: 'Supervised agents propose. Researchers decide.' },
+      { d: 6000, kicker: '01 · Work', title: 'Researchers work in their own tools.', body: 'R&S watches the project folder. Editors, scripts and notebooks stay as they are; there is no command to learn.' },
+      { d: 6500, kicker: '02 · History', title: 'Every save is kept. Any version can be restored.', body: 'A new version about one second after each save. A file, or the whole project as it was at a given date, can be restored.' },
+      { d: 6000, kicker: '03 · Origin', title: 'Each figure stays linked to the code and data behind it.', body: 'Each write of a figure or table is dated. R&S shows the scripts and data as they were at that moment.' },
+      { d: 7500, kicker: '04 · Assistance', title: 'AI sees only what the researcher agrees to send.', body: 'Off by default. The exact request is shown before it leaves the computer, and nothing is sent without confirmation.' },
+      { d: 7500, kicker: '05 · Next', title: 'Supervised agents propose. Researchers decide.', body: 'In design: agents record what they do in the same history, and every finding waits for a researcher\'s decision.' },
       { d: 5000, end: true }
     ];
     var STARTS = [];
@@ -984,6 +985,7 @@
       var apply = function () {
         kickerEl.textContent = sc.kicker;
         titleEl.textContent = sc.title;
+        if (bodyEl) bodyEl.textContent = sc.body || '';
         captionEl.classList.remove('is-swapping');
       };
       if (reducedMotion || !kickerEl.textContent) { apply(); return; }
