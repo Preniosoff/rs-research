@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-11"
+V = "20261215-13"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -262,10 +262,12 @@ def page():
       <a href="#sovereignty">%(n4)s</a>
       <a href="#ecosystem">%(n5)s</a>
       <a href="#software">%(n6)s</a>
+    </nav>
+    <div class="top-tools">
       <button class="theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="%(thl)s" title="%(thl)s" hidden><svg class="only-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="only-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
       <a class="lang" href="%(other)s" hreflang="%(olang)s" lang="%(olang)s" data-lang="%(olang)s">%(olabel)s</a>
       <a class="btn btn--dark" href="#contact">%(n7)s</a>
-    </nav>
+    </div>
   </div>
 </header>
 <main id="main">''' % dict(skip=t("Skip to content", "Aller au contenu"), home=t("R&amp;S, back to top", "R&amp;S, retour en haut"),
@@ -289,8 +291,8 @@ def page():
     <a class="pillar" href="#sovereignty"><b>%s</b><span>%s</span></a>
   </div>
 </section>''' % (
-        t("Mastering AI rather than being subject to it, and keeping our research sovereign.",
-          "Maîtriser l'IA plutôt que la subir, et garder notre recherche souveraine."),
+        t("Master AI, keep our research sovereign.",
+          "Maîtriser l'IA, garder notre recherche souveraine."),
         p,
         p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
