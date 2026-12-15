@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-20"
+V = "20261216-1"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -169,7 +169,9 @@ def chapter(cid, title, intro, image, items, extra=""):
         head = '<div class="chap-head"><div><h3 class="h3">%s</h3><p class="body">%s</p></div>%s</div>' % (t(*title), t(*intro), image)
     else:
         head = '<div class="measure"><h3 class="h3">%s</h3><p class="body" style="margin-top:14px">%s</p></div>' % (t(*title), t(*intro))
-    return '<section class="chap wrap" id="%s" aria-labelledby="%s-h">%s%s%s</section>' % (cid, cid, head.replace('<h3 class="h3">', '<h3 class="h3" id="%s-h">' % cid, 1), fl(items), extra)
+    more = '<details class="more"><summary>%s</summary>%s%s</details>' % (
+        t("See the details (%d)" % len(items), "Voir le détail (%d)" % len(items)), fl(items), extra)
+    return '<section class="chap wrap" id="%s" aria-labelledby="%s-h">%s%s</section>' % (cid, cid, head.replace('<h3 class="h3">', '<h3 class="h3" id="%s-h">' % cid, 1), more)
 
 # ---------------------------------------------------------------- page
 def page():
@@ -300,19 +302,19 @@ def page():
 </section>''' % (
         t("Master AI,<br> master research.",
           "Maîtriser l'IA,<br> maîtriser la recherche."),
-        t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
-          "L'IA transforme la recherche, qu'on le veuille ou non. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
+        t("AI is already entering research labs. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
+          "L'IA entre déjà dans les laboratoires. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
         p,
         p,
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
         t("Sobriety", "Sobriété"), t("AI where it helps, with the lightest means.", "L'IA quand elle sert, avec les moyens les plus légers."),
-        t("Security", "Sécurité"), t("Nothing leaves the lab without being seen.", "Rien ne sort du laboratoire sans avoir été vu."),
+        t("Security", "Sécurité"), t("What goes to an AI is first shown to the researcher.", "Ce qui part vers une IA est d'abord montré au chercheur."),
         t("Sovereignty", "Souveraineté"), t("Data, choices and results stay here.", "Les données, les choix et les résultats restent ici.")))
 
     # Figures
     figs = [
         ("26", ("code and text formats tracked, version by version", "formats de code et de texte suivis, version par version")),
-        ("20", ("result formats linked to the code that wrote them", "formats de résultats reliés au code qui les a écrits")),
+        ("20", ("result formats dated and linked to the state of the scripts when written", "formats de résultats datés et reliés à l'état des scripts au moment de leur écriture")),
         ("6", ("AI providers to choose from, including a model on the computer itself", "fournisseurs d'IA au choix, dont un modèle sur l'ordinateur même")),
         ("4", ("sensitivity levels, chosen project by project", "niveaux de sensibilité, choisis projet par projet")),
         ("3", ("operating systems: Linux, Windows and macOS", "systèmes : Linux, Windows et macOS")),
@@ -345,10 +347,10 @@ def page():
         t("Why AI worries researchers", "Pourquoi l'IA inquiète les chercheurs"),
         t("AI models read papers, write code and suggest proofs. Many researchers already use them, often alone, with no shared rules and no record of what was done.",
           "Les modèles d'IA lisent des articles, écrivent du code et proposent des démonstrations. Beaucoup de chercheurs s'en servent déjà, souvent seuls, sans règle commune et sans trace de ce qui a été fait."),
-        t("This arrival worries people, and the reasons are serious. A result produced by a model is hard to check. A lab's data goes to servers about which almost nothing is known. The most capable models belong to a few companies, most of them outside Europe. By delegating more and more, a team can lose sight of how its own results were obtained, and end up depending on tools it does not control.",
-          "Cette arrivée inquiète, et les raisons sont sérieuses. Un résultat produit par un modèle se vérifie mal. Les données d'un laboratoire partent sur des serveurs dont on ignore presque tout. Les modèles les plus puissants appartiennent à quelques entreprises, pour la plupart hors d'Europe. À force de déléguer, une équipe peut perdre de vue comment ses propres résultats ont été obtenus, et finir par dépendre d'outils qu'elle ne contrôle pas."),
-        t("Staying away has a cost too. Teams that do without these tools will fall behind those that use them.",
-          "Se tenir à l'écart a aussi un coût. Les équipes qui n'utiliseront pas ces outils prendront du retard sur celles qui le font."),
+        t("This arrival worries people, and the reasons are serious. A result produced by a model is often hard to check. A lab's data can end up on servers about which it knows very little. The most capable models belong to a few companies, most of them outside Europe. By delegating more and more, a team can lose sight of how its own results were obtained, and end up depending on tools it does not control.",
+          "Cette arrivée inquiète, et les raisons sont sérieuses. Un résultat produit par un modèle est souvent difficile à vérifier. Les données d'un laboratoire peuvent partir sur des serveurs dont il sait très peu de chose. Les modèles les plus puissants appartiennent à quelques entreprises, pour la plupart hors d'Europe. À force de déléguer, une équipe peut perdre de vue comment ses propres résultats ont été obtenus, et finir par dépendre d'outils qu'elle ne contrôle pas."),
+        t("Staying away has a cost too. Teams that do without these tools risk falling behind those that use them well.",
+          "Se tenir à l'écart a aussi un coût. Les équipes qui s'en passent risquent de prendre du retard sur celles qui s'en servent bien."),
         t("We believe in a gentle transition: drawing on the power of AI without changing the nature of research work, under rules that labs set for themselves.",
           "Nous pensons qu'il faut une transition douce : profiter de la puissance de l'IA, sans changer la nature du travail de recherche, et avec des règles que les laboratoires fixent eux-mêmes.")))
 
@@ -358,9 +360,9 @@ def page():
   <h2 class="h2 measure" id="approach-h">%s</h2>
   <p class="body measure" style="margin-top:18px">%s</p>
   <ol class="steps3">
-    <li><h3>%s</h3><p>%s</p></li>
-    <li><h3>%s</h3><p>%s</p></li>
-    <li><h3>%s</h3><p>%s</p></li>
+    <li><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
+    <li><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
+    <li class="next"><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
   </ol>
   <figure class="mock">
     <div class="mock-win" role="img" aria-label="%s">
@@ -396,12 +398,15 @@ def page():
         t("A step-by-step transition, led by the lab", "Une transition par étapes, que le laboratoire conduit"),
         t("Each step builds on the previous one. A team can stop at the one that suits it.",
           "Chaque étape s'appuie sur la précédente. Une équipe peut s'arrêter à celle qui lui convient."),
+        t("In the software", "Dans le logiciel"),
         t("Keep the memory", "Garder la mémoire"),
-        t("Every version of the work is kept, with the origin of every figure. Everything else rests on this: you cannot supervise what you cannot see.",
-          "Toutes les versions du travail sont conservées, avec l'origine de chaque figure. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas."),
+        t("Every version of the work is kept, with the state of the scripts when each figure was written. Everything else rests on this: you cannot supervise what you cannot see.",
+          "Toutes les versions du travail sont conservées, avec l'état des scripts au moment où chaque figure est écrite. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas."),
+        t("In the software", "Dans le logiciel"),
         t("Frame the assistance", "Encadrer l'assistance"),
         t("Researchers ask questions to an AI model chosen by the lab, and see every request before it leaves.",
           "Le chercheur pose des questions à un modèle d'IA choisi par le laboratoire, et voit chaque requête avant son départ."),
+        t("In preparation", "En préparation"),
         t("Supervise agents", "Superviser des agents"),
         t("Agents carry out long investigations. The researcher sets the goal, follows their work and decides what is kept.",
           "Des agents mènent des investigations longues. Le chercheur fixe l'objectif, suit leur travail et décide de ce qui est gardé."),
@@ -423,10 +428,10 @@ def page():
         t("Sources: 3 papers, simulation.py v003, params.json v002", "Sources : 3 articles, simulation.py v003, params.json v002"),
         t("Reject", "Rejeter"), t("Redirect", "Réorienter"), t("Approve", "Approuver"),
         t("Rejected results remain available.", "Les résultats rejetés restent consultables."),
-        t("Mock-up of the agent supervision interface. Fictitious data.", "Maquette de l'interface de supervision des agents. Données fictives."),
-        t("How an investigation unfolds", "Comment une investigation se déroule"),
-        t("Agents never start on their own. The researcher can step in at every stage.",
-          "Les agents ne démarrent jamais seuls. Le chercheur peut intervenir à chaque étape."),
+        t("Mock-up of agent supervision, a feature in preparation. Fictitious data.", "Maquette de la supervision des agents, fonction en préparation. Données fictives."),
+        t("How an investigation will unfold", "Comment une investigation se déroulera"),
+        t("In preparation. Agents will never start on their own, and the researcher will be able to step in at every stage.",
+          "En préparation. Les agents ne démarreront jamais seuls, et le chercheur pourra intervenir à chaque étape."),
         "".join('<li><h3>%s</h3><p>%s</p></li>' % (t(*a), t(*b)) for a, b in [
             (("Define", "Définir"), ("The researcher sets the question, the scope and the compute budget.", "Le chercheur fixe la question, le périmètre et le budget de calcul.")),
             (("Explore", "Explorer"), ("Agents read sources, form hypotheses and run computations.", "Les agents lisent les sources, posent des hypothèses, lancent des calculs.")),
@@ -452,7 +457,7 @@ def page():
                       (("Send only what is needed", "Envoyer le strict nécessaire"), ("To explain a change, only the changed lines and two lines around them are sent, not whole files. Notebooks are sent without their outputs. Files above 200 KiB are left out and counted.", "Pour expliquer une modification, seules les lignes changées et deux lignes autour partent, pas les fichiers entiers. Les notebooks sont envoyés sans leurs sorties. Les fichiers de plus de 200 Kio sont laissés de côté et comptés.")),
                       (("Thrifty storage", "Un stockage économe"), ("Identical content is stored once, however many versions share it. Result files are never copied: only their date, size and fingerprint are noted. Older versions can be thinned by a retention rule, after a preview.", "Un contenu identique n'est stocké qu'une fois, quel que soit le nombre de versions. Les fichiers de résultats ne sont jamais copiés : seuls leur date, leur taille et leur empreinte sont notées. Les anciennes versions peuvent être allégées par une règle de conservation, après un aperçu.")),
                       (("No server to run", "Aucun serveur à faire tourner"), ("The software runs on the researcher's computer, with no account and no remote service. It works offline.", "Le logiciel fonctionne sur l'ordinateur du chercheur, sans compte ni service distant. Il fonctionne hors ligne.")),
-                      (("A budget set by the researcher", "Un budget fixé par le chercheur"), ("Every investigation entrusted to agents has a compute budget. Agents stop when it is reached.", "Chaque investigation confiée à des agents a un budget de calcul. Les agents s'arrêtent quand il est atteint.")),
+                      (("A budget set by the researcher", "Un budget fixé par le chercheur"), ("Planned with agent supervision: every investigation will have a compute budget, and agents will stop when it is reached.", "Prévu avec la supervision des agents : chaque investigation aura un budget de calcul, et les agents s'arrêteront quand il sera atteint.")),
                   ])))
 
     # Security
@@ -463,8 +468,8 @@ def page():
     %s
   </div>
 </section>''' % (t("2 · Security", "2 · Sécurité"), t("Nothing leaves without being seen", "Rien ne part sans avoir été vu"),
-                  t("A lab handles unpublished data, sometimes personal, sometimes under contract. R&amp;S starts from one rule: nothing leaves the computer unless the researcher has read it and agreed.",
-                    "Un laboratoire manipule des données non publiées, parfois personnelles, parfois sous contrat. R&amp;S part d'une règle : rien ne quitte l'ordinateur sans que le chercheur l'ait lu et accepté."),
+                  t("A lab handles unpublished data, sometimes personal, sometimes under contract. R&amp;S starts from one rule: nothing leaves the computer unless the researcher has read it and agreed. An independent security audit is planned; it has not taken place yet.",
+                    "Un laboratoire manipule des données non publiées, parfois personnelles, parfois sous contrat. R&amp;S part d'une règle : rien ne quitte l'ordinateur sans que le chercheur l'ait lu et accepté. Un audit de sécurité indépendant est prévu ; il n'a pas encore eu lieu."),
                   pts([
                       (("The exact request, before sending", "La requête exacte, avant l'envoi"), ("Destination, model, files, size and full text are shown. Only what has been shown can leave.", "Destination, modèle, fichiers, taille et texte complet s'affichent. Seul ce qui a été affiché peut partir.")),
                       (("Secrets spotted", "Les secrets repérés"), ("Lines that look like a password or a key are listed. To send them anyway, the researcher must type SEND.", "Les lignes qui ressemblent à un mot de passe ou à une clé sont listées. Pour les envoyer quand même, il faut taper ENVOYER.")),
@@ -475,7 +480,7 @@ def page():
                       (("A record of every sending", "Une trace de chaque envoi"), ("Date, destination, size and files are logged, without the content sent.", "Date, destination, taille et fichiers concernés sont consignés, sans le contenu envoyé.")),
                       (("Keys locked to their provider", "Des clés liées à leur fournisseur"), ("An access key entered for a named provider can only go to that provider. It is encrypted with the history, or forgotten when R&amp;S closes.", "Une clé d'accès saisie pour un fournisseur nommé ne peut partir que chez lui. Elle est chiffrée avec l'historique, ou oubliée à la fermeture de R&amp;S.")),
                       (("Secrets never tracked", "Des secrets jamais suivis"), ("Hidden files, files named like a secret (<code>.env</code>, keys, <code>password</code>…) and symbolic links are never recorded, whatever the settings.", "Les fichiers cachés, ceux dont le nom évoque un secret (<code>.env</code>, clés, <code>password</code>…) et les liens symboliques ne sont jamais enregistrés, quel que soit le réglage.")),
-                      (("Built to be checked", "Conçu pour être vérifié"), ("Written in Rust with no <code>unsafe</code> code, tested on every change on three systems, with an integrity check of the history. An independent security review is planned.", "Écrit en Rust sans code <code>unsafe</code>, testé à chaque modification sur trois systèmes, avec une vérification d'intégrité de l'historique. Un audit de sécurité indépendant est prévu.")),
+                      (("Built to be checked", "Conçu pour être vérifié"), ("Written in Rust with no <code>unsafe</code> code, tested on every change on three systems, with an integrity check of the history.", "Écrit en Rust sans code <code>unsafe</code>, testé à chaque modification sur trois systèmes, avec une vérification d'intégrité de l'historique.")),
                   ])))
 
     # Sovereignty
@@ -486,14 +491,14 @@ def page():
     %s
   </div>
 </section>''' % (t("3 · Sovereignty", "3 · Souveraineté"), t("French research keeps its means", "La recherche française garde ses moyens"),
-                  t("Public research rests on data, methods and know-how built over decades. Handing them without control to foreign services means accepting dependence. R&amp;S lets each lab decide where its work goes.",
-                    "La recherche publique repose sur des données, des méthodes et un savoir-faire construits pendant des décennies. Les confier sans contrôle à des services étrangers, c'est accepter d'en dépendre. R&amp;S laisse chaque laboratoire décider où va son travail."),
+                  t("Public research rests on data, methods and know-how built over decades. Handing them without control to foreign services risks creating a dependence. R&amp;S lets each lab decide where its work goes.",
+                    "La recherche publique repose sur des données, des méthodes et un savoir-faire construits pendant des décennies. Les confier sans contrôle à des services étrangers, c'est risquer d'en dépendre. R&amp;S laisse chaque laboratoire décider où va son travail."),
                   pts([
                       (("Data stays where it is", "Les données restent sur place"), ("The history is stored on the researcher's computer, or within the institution's environment. R&amp;S keeps no copy.", "L'historique est stocké sur l'ordinateur du chercheur, ou dans l'environnement de l'institution. R&amp;S n'en garde aucune copie.")),
                       (("Each project chooses where its content may go", "Chaque projet choisit où va son contenu"), ("Four levels: nothing is sent; local model only; local or Mistral AI, a French company; any provider.", "Quatre niveaux : aucun envoi ; modèle local seulement ; local ou Mistral AI, entreprise française ; tout fournisseur.")),
                       (("No lock-in", "Pas d'enfermement"), ("The whole history exports to ordinary files with a CSV and JSON index, readable without R&amp;S. A lab can leave whenever it wants, with all its work.", "Tout l'historique s'exporte en fichiers ordinaires, avec un index CSV et JSON, lisibles sans R&amp;S. Un laboratoire peut partir quand il veut avec tout son travail.")),
                       (("The lab's tools stay in place", "Les outils du laboratoire restent en place"), ("Compute clusters, data warehouses, scientific software and publication procedures do not change. R&amp;S sits alongside them.", "Clusters de calcul, entrepôts de données, logiciels scientifiques et procédures de publication ne changent pas. R&amp;S s'ajoute à côté.")),
-                      (("Decisions stay human", "La décision reste humaine"), ("A result proposed by an agent enters the record only after a named researcher approves it, and that researcher remains responsible for it.", "Un résultat proposé par un agent n'entre dans le dossier qu'après l'accord d'un chercheur nommé, qui en reste responsable.")),
+                      (("Decisions stay human", "La décision reste humaine"), ("The software proposes, the researcher decides: nothing is restored, erased or sent without confirmation. With agents, a result will enter the record only after a named researcher approves it.", "Le logiciel propose, le chercheur décide : rien n'est restauré, effacé ou envoyé sans confirmation. Avec les agents, un résultat n'entrera dans le dossier qu'après l'accord d'un chercheur nommé.")),
                       (("Designed in France", "Conçu en France"), ("R&amp;S is a French company, founded in 2026, which aims in time to carry out its own fundamental research with these tools.", "R&amp;S est une entreprise française, fondée en 2026, qui veut à terme mener sa propre recherche fondamentale avec ces outils.")),
                   ])))
 
@@ -531,12 +536,13 @@ def page():
            ("f-protect", ("Protection", "Protection")), ("f-keep", ("Space and export", "Place et export")), ("f-daily", ("Daily use", "Au quotidien"))]
     h.append('''
 <section class="wrap" id="software" aria-labelledby="sw-h" style="padding-top:112px;padding-bottom:24px">
+  <p class="kicker">%s</p>
   <h2 class="h2 measure" id="sw-h">%s</h2>
   <p class="lead measure" style="margin-top:20px">%s</p>
   <nav class="toc" aria-label="%s">%s</nav>
-</section>''' % (t("The R&amp;S software, feature by feature", "Le logiciel R&amp;S, fonction par fonction"),
-                  t("A desktop application for Linux, Windows and macOS. It watches a research project's folder and keeps its whole history, without changing how anyone works. Here is everything it does.",
-                    "Un logiciel de bureau pour Linux, Windows et macOS. Il surveille le dossier d'un projet de recherche et en garde toute l'histoire, sans changer la façon de travailler. Voici tout ce qu'il fait."),
+</section>''' % (t("The software", "Le logiciel"), t("The R&amp;S software, feature by feature", "Le logiciel R&amp;S, fonction par fonction"),
+                  t("A desktop application for Linux, Windows and macOS. It watches a research project's folder and keeps its whole history, without changing how anyone works. Every feature below is built and tested; agent supervision is in preparation.",
+                    "Un logiciel de bureau pour Linux, Windows et macOS. Il surveille le dossier d'un projet de recherche et en garde toute l'histoire, sans changer la façon de travailler. Toutes les fonctions ci-dessous sont réalisées et testées ; la supervision des agents est en préparation."),
                   t("Features", "Fonctions"),
                   "".join('<a href="#%s">%s</a>' % (i, t(*n)) for i, n in toc)))
 
@@ -585,8 +591,8 @@ def page():
         ]))
 
     h.append(chapter("f-results", ("Origin of results", "Origine des résultats"),
-        ("For each figure or table, R&amp;S answers the question every reviewer asks: which code produced this?",
-         "Pour chaque figure ou tableau, R&amp;S répond à la question que pose tout relecteur : quel code a produit ceci ?"),
+        ("For each figure or table, R&amp;S shows the state of the scripts when it was written, and what had just changed. It is a strong clue to the code that produced it, not a proof: R&amp;S does not run the code.",
+         "Pour chaque figure ou tableau, R&amp;S montre l'état des scripts au moment de son écriture, et ce qui venait de changer. C'est un indice solide sur le code qui l'a produit, pas une preuve : R&amp;S n'exécute pas le code."),
         shot("origin-light", ("Origin of a figure: scripts at the time it was written", "Origine d'une figure : les scripts au moment de son écriture"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
         [
             (("20 result formats", "20 formats de résultats"), ("Images, PDF, tables and scientific data files: PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT and more.", "Images, PDF, tableaux et fichiers de données scientifiques : PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT et d'autres.")),
@@ -618,8 +624,8 @@ def page():
             ("#686D75", ("Stopped", "Arrêté"), ("The check exceeded the project's time limit (120 s by default).", "La vérification a dépassé la limite de temps du projet (120 s par défaut).")),
         ])
     h.append(chapter("f-lean", ("Lean 4 proofs", "Preuves Lean 4"),
-        ("AI can now write proofs. A proof only counts once Lean accepts it. R&amp;S checks a Lean file in one click and keeps the result with the exact version checked, whoever wrote it, the researcher or an AI.",
-         "L'IA sait maintenant écrire des preuves. Une preuve ne compte qu'une fois acceptée par Lean. R&amp;S vérifie un fichier Lean en un clic et garde le résultat avec la version exacte vérifiée, quel que soit son auteur, chercheur ou IA."),
+        ("AI can now write proofs. A proof written in Lean is settled only once Lean accepts it. R&amp;S checks a Lean file in one click and keeps the result with the exact version checked, whoever wrote it, the researcher or an AI.",
+         "L'IA sait maintenant écrire des preuves. Une preuve écrite en Lean n'est acquise qu'une fois acceptée par Lean. R&amp;S vérifie un fichier Lean en un clic et garde le résultat avec la version exacte vérifiée, quel que soit son auteur, chercheur ou IA."),
         '<div><span class="lean-mark" aria-hidden="true" style="display:block;-webkit-mask-image:url(\'%s\');mask-image:url(\'%s\')"></span><p class="body">%s</p></div>' % (lean_src, lean_src,
             t("Lean is a proof assistant used in mathematics and computer science. When a proof relies on an axiom added in the project, or on <code>native_decide</code>, R&amp;S says so.",
               "Lean est un assistant de preuve utilisé en mathématiques et en informatique. Quand une preuve repose sur un axiome ajouté dans le projet, ou sur <code>native_decide</code>, R&amp;S le signale.")),
@@ -690,6 +696,7 @@ def page():
     h.append('''
 <section class="band" style="background:var(--mist)" id="deployment" aria-labelledby="dep-h">
   <div class="wrap">
+    <p class="kicker">%s</p>
     <h2 class="h2 measure" id="dep-h">%s</h2>
     <p class="body measure" style="margin-top:18px">%s</p>
     <ol class="deploy">%s</ol>
@@ -699,6 +706,7 @@ def page():
     </div>
   </div>
 </section>''' % (
+        t("Our project", "Notre projet"),
         t("Deployment in an institution", "Le déploiement en institution"),
         t("No migration is required. We work with the team to decide where agents act and where human review is mandatory; adoption then proceeds one project at a time.",
           "Aucune migration n'est demandée. Nous définissons avec l'équipe où les agents interviennent et où une validation humaine est obligatoire ; l'adoption se fait ensuite un projet à la fois."),
@@ -719,13 +727,13 @@ def page():
     h.append('''
 <section class="band wrap" id="vision" aria-labelledby="vis-h">
   <div class="side">
-    <h2 class="h2" id="vis-h">%s</h2>
+    <div><p class="kicker">%s</p><h2 class="h2" id="vis-h">%s</h2></div>
     <div class="prose body" style="color:var(--ink-2)">
       <p>%s</p>
       <p>%s</p>
     </div>
   </div>
-</section>''' % (t("Towards an independent research lab", "Vers un laboratoire de recherche indépendant"),
+</section>''' % (t("In the long run", "À long terme"), t("Towards an independent research lab", "Vers un laboratoire de recherche indépendant"),
                   t("In the long run, R&amp;S intends to found its own laboratory of fundamental research, carried out with supervised AI systems. The infrastructure built for partner institutions would be its first instrument.",
                     "À long terme, R&amp;S entend créer son propre laboratoire de recherche fondamentale, mené avec des systèmes d'IA supervisés. L'infrastructure construite pour les institutions partenaires en serait le premier instrument."),
                   t("The lab would apply to its own work the standards the infrastructure is built to enforce: documented methods, traceable results and human review before publication.",
