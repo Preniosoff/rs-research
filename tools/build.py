@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-7"
+V = "20261215-8"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -235,7 +235,7 @@ def page():
 <a class="skip" href="#main">%(skip)s</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark" src="%(p)sassets/emblem.svg" alt="" width="26" height="28">%(wm)s<span class="brand-sub">Research &amp; Supervision</span></a>
+    <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark" src="%(p)sassets/emblem.svg" alt="" width="36" height="38"><span class="brand-text"><span class="brand-name">R&amp;S</span><span class="brand-sub">Research &amp; Supervision</span></span></a>
     <nav class="nav" aria-label="%(navl)s">
       <a href="#stakes">%(n1)s</a>
       <a href="#sobriety">%(n2)s</a>
