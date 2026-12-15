@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-6"
+V = "20261215-7"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -235,7 +235,7 @@ def page():
 <a class="skip" href="#main">%(skip)s</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="%(home)s">%(wm)s<span class="brand-sub">Research &amp; Supervision</span></a>
+    <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark" src="%(p)sassets/emblem.svg" alt="" width="26" height="28">%(wm)s<span class="brand-sub">Research &amp; Supervision</span></a>
     <nav class="nav" aria-label="%(navl)s">
       <a href="#stakes">%(n1)s</a>
       <a href="#sobriety">%(n2)s</a>
@@ -249,7 +249,7 @@ def page():
   </div>
 </header>
 <main id="main">''' % dict(skip=t("Skip to content", "Aller au contenu"), home=t("R&amp;S, back to top", "R&amp;S, retour en haut"),
-                           wm=WORDMARK, navl=t("Main", "Principale"),
+                           wm=WORDMARK, p=p, navl=t("Main", "Principale"),
                            n1=t("The stakes", "L'enjeu"), n2=t("Sobriety", "Sobriété"), n3=t("Security", "Sécurité"),
                            n4=t("Sovereignty", "Souveraineté"), n5=t("Ecosystem", "Écosystème"), n6=t("The software", "Le logiciel"),
                            n7=t("Contact us", "Nous contacter"), other=other,
@@ -258,7 +258,7 @@ def page():
     # Hero
     h.append('''
 <section class="hero wrap" id="top">
-  <h1 class="h1">%s</h1>
+  <div class="hero-top"><h1 class="h1">%s</h1><img class="emblem" src="%sassets/emblem.svg" alt="" width="216" height="228"></div>
   <div class="hero-row">
     <p class="lead">%s</p>
     <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
@@ -271,6 +271,7 @@ def page():
 </section>''' % (
         t("Mastering AI rather than being subject to it, and keeping our research sovereign.",
           "Maîtriser l'IA plutôt que la subir, et garder notre recherche souveraine."),
+        p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
           "L'IA transforme la recherche, qu'on le veuille ou non. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
