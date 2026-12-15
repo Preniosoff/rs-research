@@ -1630,8 +1630,11 @@ svg { display: block; }
 .format-mask {
   position: absolute; inset: 0;
   background: var(--metal);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-          mask: var(--logo) center / contain no-repeat;
+  /* The image is set on each element (mask-image in its style attribute), so
+     its address is read from the page and works from fr/ as well. */
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   transition: opacity var(--t-fast), background-color var(--t-fast);
 }
 .format-color {
