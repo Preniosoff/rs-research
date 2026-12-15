@@ -3,40 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>R&amp;S — Research &amp; Supervision · Human-supervised AI research</title>
-  <meta name="description" content="R&amp;S develops scientific research infrastructure that lets researchers work with AI research agents while retaining control over the research process.">
-  <meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
+  <title>R&amp;S — Research &amp; Supervision · AI in research, under control</title>
+  <meta name="description" content="R&amp;S builds, in France, the tools that let research teams work with AI while keeping control of their data, their methods and their results. Sobriety, security, sovereignty.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://preniosoff.github.io/rs-research/">
   <link rel="alternate" hreflang="en" href="https://preniosoff.github.io/rs-research/">
   <link rel="alternate" hreflang="fr" href="https://preniosoff.github.io/rs-research/fr/">
   <link rel="alternate" hreflang="x-default" href="https://preniosoff.github.io/rs-research/">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="R&amp;S — Research &amp; Supervision">
-  <meta property="og:title" content="R&amp;S — Human-supervised AI research">
-  <meta property="og:description" content="Scientific research infrastructure that lets researchers work with AI while retaining control over the research process.">
+  <meta property="og:title" content="R&amp;S — AI in research, under control">
+  <meta property="og:description" content="R&amp;S builds, in France, the tools that let research teams work with AI while keeping control of their data, their methods and their results. Sobriety, security, sovereignty.">
   <meta property="og:url" content="https://preniosoff.github.io/rs-research/">
   <meta property="og:image" content="https://preniosoff.github.io/rs-research/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="R&amp;S — Research &amp; Supervision. Human-supervised AI research.">
+  <meta property="og:image:alt" content="R&amp;S — Research &amp; Supervision">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
-
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="R&amp;S — Human-supervised AI research">
-  <meta name="twitter:description" content="Scientific research infrastructure that lets researchers work with AI while retaining control over the research process.">
+  <meta name="twitter:title" content="R&amp;S — AI in research, under control">
+  <meta name="twitter:description" content="R&amp;S builds, in France, the tools that let research teams work with AI while keeping control of their data, their methods and their results. Sobriety, security, sovereignty.">
   <meta name="twitter:image" content="https://preniosoff.github.io/rs-research/assets/og-image.png">
-
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./assets/logo-linkedin.png">
+  <link rel="preload" href="./assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261215-5">
+  <link rel="stylesheet" href="./site.css?v=20261215-6">
   <script>
-    document.documentElement.classList.add('js');
     (function () {
       // First visit from a browser set to French: open the French page. A language chosen with the EN/FR link is kept.
       var l = null;
@@ -44,15 +40,7 @@
       var pref = (navigator.languages && navigator.languages[0]) || navigator.language || '';
       if (!l && /^fr\b/i.test(pref)) location.replace('./fr/' + location.hash);
     })();
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('rs-site-theme'); } catch (e) {}
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      var now = t || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme-now', now);
-    })();
   </script>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,7 +49,7 @@
     "alternateName": "R&S",
     "url": "https://preniosoff.github.io/rs-research/",
     "logo": "https://preniosoff.github.io/rs-research/assets/logo-linkedin.png",
-    "description": "Scientific research infrastructure for human-supervised AI research.",
+    "description": "Tools for using AI in scientific research under human control: sobriety, security, sovereignty.",
     "foundingDate": "2026",
     "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressCountry": "FR" } },
     "email": "aboulkerjoseph@gmail.com"
@@ -69,716 +57,170 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="wordmark" aria-label="R&amp;S — Research &amp; Supervision, back to top">
-        <span class="wordmark-letter">R</span><svg class="wordmark-amp" viewBox="0 0 18 22" width="16" height="19" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
-            <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
-            <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" />
-          </g>
-        </svg><span class="wordmark-letter">S</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-list" id="nav-list">
-          <li><a class="nav-link" href="#software">Software</a></li>
-          <li><a class="nav-link" href="#infrastructure">Infrastructure</a></li>
-          <li><a class="nav-link" href="#integration">Integration</a></li>
-          <li><a class="nav-link" href="#supervision">Supervision</a></li>
-          <li><a class="nav-link" href="#vision">Vision</a></li>
-          <li><a class="nav-link nav-link--contact" href="#contact">Contact</a></li>
-        </ul>
-        <a class="lang-switch" id="lang-switch" href="./fr/" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">
-          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        </button>
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-          <span class="nav-toggle-label">Menu</span>
-          <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
-        </button>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="R&amp;S, back to top"><span class="wordmark"><span>R</span><svg viewBox="0 0 18 22" width="16" height="19" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)"><path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" /><path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" /></g></svg><span>S</span></span><span class="brand-sub">Research &amp; Supervision</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#stakes">The stakes</a>
+      <a href="#sobriety">Sobriety</a>
+      <a href="#security">Security</a>
+      <a href="#sovereignty">Sovereignty</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#software">The software</a>
+      <a class="lang" href="./fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+      <a class="btn btn--dark" href="#contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero wrap" id="top">
+  <h1 class="h1">Bringing AI into research labs without letting research slip away.</h1>
+  <div class="hero-row">
+    <p class="lead">R&amp;S builds, in France, the tools that let research teams work with AI while keeping control: of their data, of their methods and of the results they sign.</p>
+    <div class="btns"><a class="btn btn--dark" href="#stakes">Read our approach</a><a class="btn btn--line" href="#software">Explore the software</a></div>
+  </div>
+  <div class="pillars">
+    <a class="pillar" href="#sobriety"><b>Sobriety</b><span>AI where it helps, with the lightest means.</span></a>
+    <a class="pillar" href="#security"><b>Security</b><span>Nothing leaves the lab without being seen.</span></a>
+    <a class="pillar" href="#sovereignty"><b>Sovereignty</b><span>Data, choices and results stay here.</span></a>
+  </div>
+</section>
+<section class="figs band" aria-labelledby="figs-h">
+  <div class="wrap">
+    <h2 class="h2" id="figs-h">R&amp;S in figures</h2>
+    <div class="figs-grid"><div class="fig"><b>26</b><span>code and text formats tracked, version by version</span></div><div class="fig"><b>20</b><span>result formats linked to the code that wrote them</span></div><div class="fig"><b>6</b><span>AI providers to choose from, including a model on the computer itself</span></div><div class="fig"><b>4</b><span>sensitivity levels, chosen project by project</span></div><div class="fig"><b>3</b><span>operating systems: Linux, Windows and macOS</span></div><div class="fig"><b>180</b><span>automated tests run on every change</span></div><div class="fig"><b>0</b><span>network connections made by the core on its own</span></div><div class="fig"><b>1 s</b><span>between a save and the new version, adjustable</span></div></div>
+  </div>
+</section>
+<section class="dark band" id="stakes" aria-labelledby="stakes-h">
+  <div class="wrap side">
+    <h2 class="h2" id="stakes-h">Why AI worries researchers</h2>
+    <div class="prose body">
+      <p>AI models read papers, write code and suggest proofs. Many researchers already use them, often alone, with no shared rules and no record of what was done.</p>
+      <p>This arrival worries people, and the reasons are serious. A result produced by a model is hard to check. A lab's data goes to servers about which almost nothing is known. The most capable models belong to a few companies, most of them outside Europe. By delegating more and more, a team can lose sight of how its own results were obtained, and end up depending on tools it does not control.</p>
+      <p>Staying away has a cost too. Teams that do without these tools will fall behind those that use them.</p>
+      <p class="strong">We believe in a gentle transition: drawing on the power of AI without changing the nature of research work, under rules that labs set for themselves.</p>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="eyebrow hero-eyebrow" data-intro="1">R&amp;S — Research &amp; Supervision</p>
-        <h1 id="hero-title" class="hero-title" data-intro="2">Human-supervised<br> AI research.</h1>
-        <p class="hero-lead" data-intro="3">
-          We develop scientific research infrastructure that enables researchers to work with AI while retaining control over the research process.
-        </p>
-        <div class="hero-actions" data-intro="4">
-          <a class="btn btn--primary" href="#infrastructure">
-            Explore our approach
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="#software">See the software</a>
-          <a class="btn btn--ghost" href="#contact">Contact</a>
+  </div>
+</section>
+<section class="band wrap" id="approach" aria-labelledby="approach-h">
+  <h2 class="h2 measure" id="approach-h">A step-by-step transition, led by the lab</h2>
+  <p class="body measure" style="margin-top:18px">Each step builds on the previous one. A team can stop at the one that suits it.</p>
+  <ol class="steps3">
+    <li><h3>Keep the memory</h3><p>Every version of the work is kept, with the origin of every figure. Everything else rests on this: you cannot supervise what you cannot see.</p></li>
+    <li><h3>Frame the assistance</h3><p>Researchers ask questions to an AI model chosen by the lab, and see every request before it leaves.</p></li>
+    <li><h3>Supervise agents</h3><p>Agents carry out long investigations. The researcher sets the goal, follows their work and decides what is kept.</p></li>
+  </ol>
+  <figure class="mock">
+    <div class="mock-win" role="img" aria-label="Mock-up of the agent supervision interface">
+      <div class="mock-bar"><b>R&amp;S · Supervision</b><span class="muted">Demonstration lab</span><span class="live">3 agents active</span></div>
+      <div class="mock-app">
+        <div class="mock-col">
+          <p class="mock-h">Investigations</p>
+          <div class="mock-item on"><p>Scheme stability</p><small class="ok">Running</small></div>
+          <div class="mock-item"><p>Implicit methods</p><small class="muted">Paused</small></div>
+          <div class="mock-item"><p>Model calibration</p><small class="wait">2 results to review</small></div>
+        </div>
+        <div class="mock-main">
+          <div><p style="font-weight:600;font-size:17px">Scheme stability</p><p class="goal">Goal set by C. Martin: find the largest stable time step of simulation.py. Budget: 4 hours of compute.</p></div>
+          <div class="mock-step"><b>Literature agent</b><span>Read 14 papers, kept 3 on CFL conditions.</span></div>
+          <div class="mock-step"><b>Compute agent</b><span>Re-ran the simulation with dt = 0.002: stable over 2,000 steps.</span></div>
+          <div class="mock-step"><b>Critic agent</b><span>Notes that the non-linear case was not tested.</span></div>
+          <p class="mock-note">Every step is kept in the project's memory.</p>
+        </div>
+        <div class="mock-col">
+          <p class="mock-h">To review</p>
+          <div class="mock-card"><b>dt ≤ 0.002 is stable in the linear case</b><p class="src">Sources: 3 papers, simulation.py v003, params.json v002</p>
+            <div class="mock-btns"><span>Reject</span><span>Redirect</span><span class="go">Approve</span></div></div>
+          <p class="muted">Rejected results remain available.</p>
         </div>
       </div>
-
-      <div class="container">
-        <dl class="hero-facts" data-intro="5">
-          <div class="hero-fact">
-            <dt>What we build</dt>
-            <dd>A hybrid research architecture, and the software used to supervise it.</dd>
-          </div>
-          <div class="hero-fact">
-            <dt>Who it is for</dt>
-            <dd>Laboratories, research institutes, scientific consultancies and R&amp;D departments.</dd>
-          </div>
-          <div class="hero-fact">
-            <dt>How it is adopted</dt>
-            <dd>Deployed alongside existing infrastructure, with integration support.</dd>
-          </div>
-          <div class="hero-fact">
-            <dt>Status</dt>
-            <dd><span class="status-dot" aria-hidden="true"></span>Desktop software working, in private testing. Research infrastructure in design.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Film -->
-    <section class="film" id="film" aria-labelledby="film-heading">
-      <div class="container">
-        <div class="film-head reveal">
-          <h2 id="film-heading" class="eyebrow">How it works</h2>
-          <p class="film-head-note">What the software does today, and what comes next.</p>
-        </div>
-
-        <figure class="film-figure reveal">
-          <div class="film-stage" id="film-stage">
-            <canvas class="film-canvas" id="film-canvas" aria-hidden="true"></canvas>
-
-            <div class="film-hud" aria-hidden="true">
-              <span>R&amp;S · How it works</span>
-              <span class="film-time" id="film-time">00:00 / 00:00</span>
-            </div>
-
-            <div class="film-caption" id="film-caption" aria-hidden="true">
-              <p class="film-kicker" id="film-kicker"></p>
-              <p class="film-title" id="film-title"></p>
-              <p class="film-body" id="film-body"></p>
-            </div>
-
-            <div class="film-end" aria-hidden="true">
-              <p class="film-end-mark">
-                <span>R</span><svg viewBox="0 0 18 22" width="70" height="84" focusable="false">
-                  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" transform="skewX(-4) translate(0.8, 0)">
-                    <path d="M 13.2 5.6 C 12.5 2.7, 10.0 1.4, 7.6 2.0 C 4.7 2.8, 4.2 5.9, 6.3 8.5 L 15.0 20.6" />
-                    <path d="M 6.5 10.8 C 3.9 12.8, 3.5 16.4, 5.8 18.8 C 8.0 21.3, 11.6 20.9, 14.0 18.0 L 15.9 15.0" />
-                  </g>
-                </svg><span>S</span>
-              </p>
-              <p class="film-end-title">Human-supervised AI research.</p>
-              <p class="film-end-sub">Desktop software working · Research infrastructure in design</p>
-            </div>
-
-            <div class="film-controls">
-              <button type="button" class="film-play" id="film-play" aria-pressed="true" aria-label="Pause animation">
-                <span class="film-play-icon" aria-hidden="true"></span>
-              </button>
-              <ol class="film-segs" id="film-segs" aria-label="Animation chapters">
-                <li><button type="button" class="film-seg" data-scene="0" aria-label="Chapter 1: Work"><span></span></button></li>
-                <li><button type="button" class="film-seg" data-scene="1" aria-label="Chapter 2: History"><span></span></button></li>
-                <li><button type="button" class="film-seg" data-scene="2" aria-label="Chapter 3: Origin"><span></span></button></li>
-                <li><button type="button" class="film-seg" data-scene="3" aria-label="Chapter 4: Assistance"><span></span></button></li>
-                <li><button type="button" class="film-seg" data-scene="4" aria-label="Chapter 5: Next"><span></span></button></li>
-                <li><button type="button" class="film-seg" data-scene="5" aria-label="Chapter 6: R&amp;S"><span></span></button></li>
-              </ol>
-            </div>
-          </div>
-
-          <ol class="visually-hidden">
-            <li>Work. Researchers keep working in their own tools and project folder.</li>
-            <li>History. Every save is kept as a version on the researcher's computer, grouped into work sessions and milestones; any version can be restored.</li>
-            <li>Origin. Each figure stays linked to the versions of the code and data that produced it.</li>
-            <li>Assistance. The researcher sees the exact request before it is sent to an AI model, and must confirm lines that look like secrets.</li>
-            <li>Next. Supervised research agents propose findings; researchers approve or reject them, and rejected findings are kept.</li>
-            <li>R&amp;S. Human-supervised AI research.</li>
-          </ol>
-
-          <figcaption class="arch-note">Illustrative animation. Chapters 1 to 4 show features of the current software; chapter 5 shows work in design.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 01 Software available today -->
-    <section class="section" id="software" aria-labelledby="software-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">01</span>Software</p>
-          <h2 id="software-title" class="section-title">The first instrument is already working.</h2>
-          <p class="section-lead">
-            R&amp;S's desktop software keeps the full history of research work on the researcher's own computer, links every figure and table to the code that produced it, and lets researchers consult AI models without losing control of what is sent.
-          </p>
-        </header>
-
-        <div class="guarantees reveal" aria-label="What the software guarantees">
-          <article class="guarantee">
-            <p class="guarantee-index">01 · Reversible</p>
-            <h3 class="guarantee-title">Every change can be undone.</h3>
-            <p>Every saved version of every tracked file is kept. A file can be restored to any version, the whole project to its state at a given date, and a deleted file recreated. A restore is itself recorded as a new version, so it can be undone too.</p>
-            <p class="guarantee-note">Content is removed only by an explicit erasure or a retention rule, after a preview and a confirmation.</p>
-          </article>
-          <article class="guarantee">
-            <p class="guarantee-index">02 · Continuity</p>
-            <h3 class="guarantee-title">Nothing is lost when work changes hands.</h3>
-            <p>R&amp;S watches the project folder, not one editor. Changes made by the researcher, by a script or by an AI coding assistant enter the same dated history. When one tool or agent takes over from another, every earlier state is still there, with its notes and milestones.</p>
-            <p class="guarantee-note">Next: research agents sharing one persistent memory of sources, runs and decisions (in design).</p>
-          </article>
-          <article class="guarantee">
-            <p class="guarantee-index">03 · Traceability</p>
-            <h3 class="guarantee-title">Every result keeps its origin.</h3>
-            <p>Each write of a figure or table is dated and fingerprinted. For any write, R&amp;S shows the scripts changed since the previous one and every tracked file as it was at that moment, and can export that exact state.</p>
-          </article>
-          <article class="guarantee">
-            <p class="guarantee-index">04 · Control</p>
-            <h3 class="guarantee-title">The researcher sees what AI receives.</h3>
-            <p>AI assistance is off by default. Before anything is sent, the exact request is shown: destination, model, files and full text. Lines that look like secrets must be confirmed explicitly. Each exchange is logged (date, destination, size, files) without its content.</p>
-          </article>
-        </div>
-
-        <dl class="sw-stats reveal">
-          <div class="sw-stat"><dt>Delivered</dt><dd><span class="sw-num">22</span> development lots, each tested and documented</dd></div>
-          <div class="sw-stat"><dt>Verified</dt><dd><span class="sw-num">180</span> automated tests on every change</dd></div>
-          <div class="sw-stat"><dt>Systems</dt><dd><span class="sw-num">3</span> Linux, Windows and macOS, built and tested by continuous integration</dd></div>
-          <div class="sw-stat"><dt>Network</dt><dd><span class="sw-num">0</span> connections from the core; nothing leaves the computer unseen</dd></div>
-        </dl>
-
-        <div class="showcase-mode reveal" role="group" aria-label="Theme of the screens">
-          <span class="showcase-mode-label">Theme</span>
-          <button type="button" class="showcase-mode-btn" data-mode="dark" aria-pressed="true">Dark</button>
-          <button type="button" class="showcase-mode-btn" data-mode="light" aria-pressed="false">Light</button>
-        </div>
-        <div class="showcase reveal" id="showcase" data-mode="dark" data-mode-auto="true">
-          <div class="showcase-tabs" role="tablist" aria-label="Software screens">
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-1" aria-controls="sc-panel-1" aria-selected="true" tabindex="0"><span class="showcase-n">01</span><span>Project journal</span></button>
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-2" aria-controls="sc-panel-2" aria-selected="false" tabindex="-1"><span class="showcase-n">02</span><span>Compare versions</span></button>
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-3" aria-controls="sc-panel-3" aria-selected="false" tabindex="-1"><span class="showcase-n">03</span><span>Origin of a figure</span></button>
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-4" aria-controls="sc-panel-4" aria-selected="false" tabindex="-1"><span class="showcase-n">04</span><span>Jupyter notebooks</span></button>
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-5" aria-controls="sc-panel-5" aria-selected="false" tabindex="-1"><span class="showcase-n">05</span><span>Choose the AI provider</span></button>
-            <button type="button" class="showcase-tab" role="tab" id="sc-tab-6" aria-controls="sc-panel-6" aria-selected="false" tabindex="-1"><span class="showcase-n">06</span><span>Check before sending</span></button>
-          </div>
-          <div class="showcase-panels">
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-1" aria-labelledby="sc-tab-1">
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/journal-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Project journal: versions grouped into two work sessions, with a named milestone, Figure 3 validée, between them."><img class="shot-light" src="./assets/software/journal-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Project journal: versions grouped into two work sessions, with a named milestone, Figure 3 validée, between them."></div>
-              <figcaption><strong>Every change, grouped into work sessions.</strong> Each session can be restored, summarised or turned into a report; milestones mark the moments that matter.</figcaption>
-            </figure>
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-2" aria-labelledby="sc-tab-2" hidden>
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/compare-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Side-by-side comparison of two versions of simulation.py, with the changed lines highlighted."><img class="shot-light" src="./assets/software/compare-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Side-by-side comparison of two versions of simulation.py, with the changed lines highlighted."></div>
-              <figcaption><strong>Before and after, line by line.</strong> Any two versions, or the whole project at two dates. Restoring a version never loses the current one.</figcaption>
-            </figure>
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-3" aria-labelledby="sc-tab-3" hidden>
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/origin-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Origin of figures/courbe.png: the scripts changed since its previous write and the files tracked at that moment."><img class="shot-light" src="./assets/software/origin-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="Origin of figures/courbe.png: the scripts changed since its previous write and the files tracked at that moment."></div>
-              <figcaption><strong>Which code produced this figure?</strong> For each write of a figure or table, the state of the scripts at that moment and what changed since the previous write. Results are fingerprinted, never copied.</figcaption>
-            </figure>
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-4" aria-labelledby="sc-tab-4" hidden>
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/notebook-dark.webp" width="1800" height="884" loading="lazy" decoding="async" alt="A Jupyter notebook shown cell by cell, without its outputs."><img class="shot-light" src="./assets/software/notebook-light.webp" width="1800" height="884" loading="lazy" decoding="async" alt="A Jupyter notebook shown cell by cell, without its outputs."></div>
-              <figcaption><strong>Notebooks, cell by cell.</strong> Shown, compared and searched by cells, without outputs, so differences are about code and text.</figcaption>
-            </figure>
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-5" aria-labelledby="sc-tab-5" hidden>
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/assist-settings-dark.webp" width="1280" height="1416" loading="lazy" decoding="async" alt="Assistance settings: the project's sensitivity level and six provider cards, from a local model to Mistral AI, ChatGPT, Claude and Gemini."><img class="shot-light" src="./assets/software/assist-settings-light.webp" width="1280" height="1416" loading="lazy" decoding="async" alt="Assistance settings: the project's sensitivity level and six provider cards, from a local model to Mistral AI, ChatGPT, Claude and Gemini."></div>
-              <figcaption><strong>A sensitivity level per project.</strong> Off by default. Local model only, European provider, or any provider: the project decides where its content may go.</figcaption>
-            </figure>
-            <figure class="showcase-panel" role="tabpanel" id="sc-panel-6" aria-labelledby="sc-tab-6" hidden>
-              <div class="showcase-frame"><img class="shot-dark" src="./assets/software/assist-preview-dark.webp" width="1280" height="944" loading="lazy" decoding="async" alt="Check before sending: destination, files concerned, size and the exact request body."><img class="shot-light" src="./assets/software/assist-preview-light.webp" width="1280" height="944" loading="lazy" decoding="async" alt="Check before sending: destination, files concerned, size and the exact request body."></div>
-              <figcaption><strong>The exact request, before it leaves.</strong> Destination, files, size and full content are shown; only what was shown can be sent. A record is kept, without the content.</figcaption>
-            </figure>
-          </div>
-        </div>
-        <p class="showcase-note">Interface in French, dark and light themes. All screens use fictitious data.</p>
-
-        <div class="capabilities reveal">
-          <div class="capabilities-head">
-            <h3 class="sub-title">Available today</h3>
-            <p class="muted-copy">In the desktop software, in private testing. Not yet distributed.</p>
-          </div>
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Automatic history</dt><dd>A new version about one second after each save, with no command to learn. Identical contents are stored once.</dd></div>
-            <div class="spec-row"><dt>Compare and restore</dt><dd>Read, compare and restore any version, or the whole project as it was at a given date.</dd></div>
-            <div class="spec-row"><dt>Journal and milestones</dt><dd>Work sessions, named milestones and notes on versions.</dd></div>
-            <div class="spec-row"><dt>Search through time</dt><dd>When a piece of text appeared, changed or disappeared, across every version.</dd></div>
-            <div class="spec-row"><dt>Origin of results</dt><dd>Figures and tables linked to the state of the scripts when they were written; late writes flagged.</dd></div>
-            <div class="spec-row"><dt>Session report</dt><dd>One self-contained page per session or period: changes, notes, milestones and results. Printable to PDF.</dd></div>
-            <div class="spec-row"><dt>Encryption at rest</dt><dd>Optional: XChaCha20-Poly1305 with a key derived from a passphrase (Argon2id), plus a recovery code.</dd></div>
-            <div class="spec-row"><dt>Erasure and retention</dt><dd>Erase a secret from every version; lighten old versions by rule, only on request and after a preview.</dd></div>
-            <div class="spec-row"><dt>Lean proof check</dt><dd>Check a Lean 4 file with the researcher's own Lean, on request; the outcome is kept with the version checked.</dd></div>
-            <div class="spec-row"><dt>Controlled AI assistance</dt><dd>Ask about a version, explain a comparison, summarise a session, suggest a milestone name.</dd></div>
-            <div class="spec-row"><dt>Open export</dt><dd>The full history as ordinary files and JSON, readable without R&amp;S.</dd></div>
-          </dl>
-        </div>
-
-        <div class="formats reveal">
-          <div class="formats-head">
-            <h3 class="sub-title">Works with the tools researchers already use</h3>
-            <p class="muted-copy">26 code and text formats tracked, 20 result formats recognised. Researchers keep their editors: RStudio, Spyder, VS Code, Jupyter, the terminal.</p>
-          </div>
-          <div class="formats-body">
-            <p class="formats-label">Tracked</p>
-            <ul class="format-list">
-              <li class="format format--tint" data-color="dark" style="--hc-d:#3776AB;--hc-l:#3776AB" title="Python · .py"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/python.svg');mask-image:url('./assets/formats/mono/python.svg')"></span><img class="format-color" src="./assets/formats/python.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Python</span><span class="format-ext">.py</span></li>
-              <li class="format" title="R · .r"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/r.svg');mask-image:url('./assets/formats/mono/r.svg')"></span><img class="format-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R</span><span class="format-ext">.r</span></li>
-              <li class="format" title="Julia · .jl"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/julia.svg');mask-image:url('./assets/formats/mono/julia.svg')"></span><img class="format-color" src="./assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Julia</span><span class="format-ext">.jl</span></li>
-              <li class="format" title="MATLAB · .m"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="format-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MATLAB</span><span class="format-ext">.m</span></li>
-              <li class="format format--tint" style="--hc-d:#1C659A;--hc-l:#1A5F91" title="Stata · .do"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/stata.svg');mask-image:url('./assets/formats/mono/stata.svg')"></span></span><span class="format-name">Stata</span><span class="format-ext">.do</span></li>
-              <li class="format format--tint" style="--hc-d:#0766D1;--hc-l:#0766D1" title="SAS · .sas"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/sas.svg');mask-image:url('./assets/formats/mono/sas.svg')"></span></span><span class="format-name">SAS</span><span class="format-ext">.sas</span></li>
-              <li class="format format--tint" data-color="dark" style="--hc-d:#659AD2;--hc-l:#5992CF" title="C · .c .h"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/c.svg');mask-image:url('./assets/formats/mono/c.svg')"></span><img class="format-color" src="./assets/formats/c.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C</span><span class="format-ext">.c .h</span></li>
-              <li class="format" title="C++ · .cpp .hpp"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/cplusplus.svg');mask-image:url('./assets/formats/mono/cplusplus.svg')"></span><img class="format-color" src="./assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C++</span><span class="format-ext">.cpp .hpp</span></li>
-              <li class="format" title="Fortran · .f90"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/fortran.svg');mask-image:url('./assets/formats/mono/fortran.svg')"></span><img class="format-color" src="./assets/formats/fortran.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Fortran</span><span class="format-ext">.f90</span></li>
-              <li class="format format--tint" style="--hc-d:#3D6AA2;--hc-l:#3D6AA2" title="Lean 4 · .lean"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/lean.svg');mask-image:url('./assets/formats/mono/lean.svg')"></span></span><span class="format-name">Lean 4</span><span class="format-ext">.lean</span></li>
-              <li class="format format--tint" style="--hc-d:#4EAA25;--hc-l:#4AA223" title="Shell · .sh"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/bash.svg');mask-image:url('./assets/formats/mono/bash.svg')"></span></span><span class="format-name">Shell</span><span class="format-ext">.sh</span></li>
-              <li class="format format--tint" style="--hc-d:#00758F;--hc-l:#00758F" title="SQL · .sql"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/sql.svg');mask-image:url('./assets/formats/mono/sql.svg')"></span></span><span class="format-name">SQL</span><span class="format-ext">.sql</span></li>
-              <li class="format" title="Jupyter · .ipynb"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/jupyter.svg');mask-image:url('./assets/formats/mono/jupyter.svg')"></span><img class="format-color" src="./assets/formats/jupyter.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Jupyter</span><span class="format-ext">.ipynb</span></li>
-              <li class="format format--tint" data-color="dark" style="--hc-d:#75AADB;--hc-l:#2F6FA8" title="R Markdown · .rmd"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/rstudio.svg');mask-image:url('./assets/formats/mono/rstudio.svg')"></span><img class="format-color" src="./assets/formats/rstudio.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R Markdown</span><span class="format-ext">.rmd</span></li>
-              <li class="format" title="Quarto · .qmd"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/quarto.svg');mask-image:url('./assets/formats/mono/quarto.svg')"></span><img class="format-color" src="./assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Quarto</span><span class="format-ext">.qmd</span></li>
-              <li class="format format--tint" style="--hc-d:#519ABA;--hc-l:#4D98B9" title="Markdown · .md"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/markdown.svg');mask-image:url('./assets/formats/mono/markdown.svg')"></span></span><span class="format-name">Markdown</span><span class="format-ext">.md</span></li>
-              <li class="format format--tint" style="--hc-d:#008080;--hc-l:#008080" title="LaTeX · .tex"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/latex.svg');mask-image:url('./assets/formats/mono/latex.svg')"></span></span><span class="format-name">LaTeX</span><span class="format-ext">.tex</span></li>
-              <li class="format format--tint" style="--hc-d:#6C8EBF;--hc-l:#6C8EBF" title="Text · .txt"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/txt.svg');mask-image:url('./assets/formats/mono/txt.svg')"></span></span><span class="format-name">Text</span><span class="format-ext">.txt</span></li>
-              <li class="format format--tint" style="--hc-d:#E0B000;--hc-l:#AD8800" title="JSON · .json"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/json.svg');mask-image:url('./assets/formats/mono/json.svg')"></span></span><span class="format-name">JSON</span><span class="format-ext">.json</span></li>
-              <li class="format format--tint" data-color="light" style="--hc-d:#CB171E;--hc-l:#CB171E" title="YAML · .yaml .yml"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/yaml.svg');mask-image:url('./assets/formats/mono/yaml.svg')"></span><img class="format-color" src="./assets/formats/yaml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">YAML</span><span class="format-ext">.yaml .yml</span></li>
-              <li class="format format--tint" data-color="light" style="--hc-d:#A44523;--hc-l:#9C4121" title="TOML · .toml"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/toml.svg');mask-image:url('./assets/formats/mono/toml.svg')"></span><img class="format-color" src="./assets/formats/toml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">TOML</span><span class="format-ext">.toml</span></li>
-              <li class="format format--tint" style="--hc-d:#8E6CC0;--hc-l:#8E6CC0" title="INI · .ini .cfg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/ini.svg');mask-image:url('./assets/formats/mono/ini.svg')"></span></span><span class="format-name">INI</span><span class="format-ext">.ini .cfg</span></li>
-            </ul>
-            <p class="formats-label">Results</p>
-            <ul class="format-list">
-              <li class="format format--tint" style="--hc-d:#2E9E6B;--hc-l:#2E9E6B" title="PNG · .png"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/png.svg');mask-image:url('./assets/formats/mono/png.svg')"></span></span><span class="format-name">PNG</span><span class="format-ext">.png</span></li>
-              <li class="format format--tint" style="--hc-d:#D9622B;--hc-l:#D9622B" title="JPEG · .jpg .jpeg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/jpeg.svg');mask-image:url('./assets/formats/mono/jpeg.svg')"></span></span><span class="format-name">JPEG</span><span class="format-ext">.jpg .jpeg</span></li>
-              <li class="format format--tint" data-color="dark" style="--hc-d:#FFB13B;--hc-l:#CA7900" title="SVG · .svg"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/svg.svg');mask-image:url('./assets/formats/mono/svg.svg')"></span><img class="format-color" src="./assets/formats/svg.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">SVG</span><span class="format-ext">.svg</span></li>
-              <li class="format format--tint" style="--hc-d:#E5252A;--hc-l:#E5252A" title="PDF · .pdf"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/pdf.svg');mask-image:url('./assets/formats/mono/pdf.svg')"></span></span><span class="format-name">PDF</span><span class="format-ext">.pdf</span></li>
-              <li class="format format--tint" style="--hc-d:#E8A33D;--hc-l:#C68017" title="EPS · .eps"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/eps.svg');mask-image:url('./assets/formats/mono/eps.svg')"></span></span><span class="format-name">EPS</span><span class="format-ext">.eps</span></li>
-              <li class="format format--tint" style="--hc-d:#4F86C6;--hc-l:#4F86C6" title="TIFF · .tif .tiff"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/tiff.svg');mask-image:url('./assets/formats/mono/tiff.svg')"></span></span><span class="format-name">TIFF</span><span class="format-ext">.tif .tiff</span></li>
-              <li class="format format--tint" style="--hc-d:#9C4FD6;--hc-l:#9C4FD6" title="GIF · .gif"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/gif.svg');mask-image:url('./assets/formats/mono/gif.svg')"></span></span><span class="format-name">GIF</span><span class="format-ext">.gif</span></li>
-              <li class="format format--tint" style="--hc-d:#1FA67A;--hc-l:#1EA277" title="CSV · .csv .tsv"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/csv.svg');mask-image:url('./assets/formats/mono/csv.svg')"></span></span><span class="format-name">CSV</span><span class="format-ext">.csv .tsv</span></li>
-              <li class="format format--tint" style="--hc-d:#217346;--hc-l:#217346" title="Excel · .xlsx"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/xlsx.svg');mask-image:url('./assets/formats/mono/xlsx.svg')"></span></span><span class="format-name">Excel</span><span class="format-ext">.xlsx</span></li>
-              <li class="format format--tint" data-color="dark" style="--hc-d:#50ABF1;--hc-l:#1F78C1" title="Parquet · .parquet"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/apacheparquet.svg');mask-image:url('./assets/formats/mono/apacheparquet.svg')"></span><img class="format-color" src="./assets/formats/apacheparquet.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Parquet</span><span class="format-ext">.parquet</span></li>
-              <li class="format format--tint" style="--hc-d:#2B6CB0;--hc-l:#2B6CB0" title="HDF5 · .h5 .hdf5"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/hdf5.svg');mask-image:url('./assets/formats/mono/hdf5.svg')"></span></span><span class="format-name">HDF5</span><span class="format-ext">.h5 .hdf5</span></li>
-              <li class="format format--tint" style="--hc-d:#2A9D9A;--hc-l:#2A9D9A" title="NetCDF · .nc"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/netcdf.svg');mask-image:url('./assets/formats/mono/netcdf.svg')"></span></span><span class="format-name">NetCDF</span><span class="format-ext">.nc</span></li>
-              <li class="format" title="NumPy · .npy .npz"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/numpy.svg');mask-image:url('./assets/formats/mono/numpy.svg')"></span><img class="format-color" src="./assets/formats/numpy.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">NumPy</span><span class="format-ext">.npy .npz</span></li>
-              <li class="format" title="RDS · .rds"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/r.svg');mask-image:url('./assets/formats/mono/r.svg')"></span><img class="format-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">RDS</span><span class="format-ext">.rds</span></li>
-              <li class="format" title="MAT · .mat"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="format-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MAT</span><span class="format-ext">.mat</span></li>
-            </ul>
-            <p class="formats-legal">Logos are trademarks of their owners, shown only to indicate supported formats. Icons from devicon (MIT) and Simple Icons (CC0); Lean mark redrawn from the Lean 4 VS Code extension (Apache 2.0). Formats with no free logo are shown with pictograms drawn for R&amp;S.</p>
-          </div>
-        </div>
-
-        <section class="lean reveal" id="lean" aria-labelledby="lean-title">
-          <div class="lean-head">
-            <p class="lean-badge"><span class="lean-dot" aria-hidden="true"></span>Available<span class="lean-badge-sep" aria-hidden="true">·</span><span class="lean-mark" aria-hidden="true"></span>Lean 4</p>
-            <h3 class="lean-title" id="lean-title">Lean is available.</h3>
-            <p class="lean-lead">AI can now write proofs. A proof counts only once Lean accepts it. R&amp;S checks any Lean 4 proof file with one click and keeps the outcome with the exact version that was checked.</p>
-          </div>
-          <dl class="lean-outcomes" aria-label="Outcomes of a check">
-            <div class="lean-outcome lean-outcome--ok"><dt>Verified</dt><dd>No error, no <code>sorry</code>, no added axiom: Lean accepted every proof in the file.</dd></div>
-            <div class="lean-outcome lean-outcome--part"><dt>Incomplete</dt><dd>No error, but a step is still assumed: a <code>sorry</code>, or an axiom added in the project, named with the statements that use it.</dd></div>
-            <div class="lean-outcome lean-outcome--ko"><dt>Errors</dt><dd>Lean rejected the file; its messages are shown with their line.</dd></div>
-            <div class="lean-outcome"><dt>Stopped</dt><dd>The check exceeded the project's time limit (120&nbsp;s by default).</dd></div>
-          </dl>
-          <div class="lean-cols">
-            <div class="lean-col">
-              <h4 class="lean-col-title">Its role in R&amp;S</h4>
-              <p>The check that turns an AI-written proof into a verified one. Whoever wrote the file, the researcher or an AI coding assistant, the same check applies, and its outcome joins the file's history. A proof that relies on an axiom added in the project, or on <code>native_decide</code>, is never reported as verified.</p>
-            </div>
-            <div class="lean-col">
-              <h4 class="lean-col-title">How it runs</h4>
-              <p>Off by default, allowed project by project. It uses the researcher's own Lean installation and never runs Lake: a Mathlib project is built once by the researcher. Time-limited. Lean's messages are shown, never stored. It is the only case where R&amp;S runs a program on a project file; its risks are documented.</p>
-            </div>
-            <div class="lean-col">
-              <h4 class="lean-col-title">Next <span class="lean-col-tag">in design</span></h4>
-              <p>Checking a proof proposed by the AI assistant before it is written into the project, and flagging theorems whose statement changed between two versions.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="lean lean--jupyter reveal" id="jupyter" aria-labelledby="jupyter-title">
-          <div class="lean-head">
-            <p class="lean-badge"><span class="lean-dot" aria-hidden="true"></span>Available<span class="lean-badge-sep" aria-hidden="true">·</span><span class="lean-mark lean-mark--jupyter" aria-hidden="true"></span>Jupyter</p>
-            <h3 class="lean-title" id="jupyter-title">Jupyter is available.</h3>
-            <p class="lean-lead">A notebook is saved as JSON, where outputs and execution counters bury the change that matters. R&amp;S reads notebooks cell by cell, so each version shows what changed in the code and the text.</p>
-          </div>
-          <dl class="lean-outcomes" aria-label="What R&amp;S does with a notebook">
-            <div class="lean-outcome"><dt>Cells</dt><dd>Each version shown cell by cell: kind, execution counter, code coloured by the kernel language. Outputs are counted, never shown.</dd></div>
-            <div class="lean-outcome"><dt>Compare</dt><dd>Two versions compared on their cells. The JSON as recorded, outputs included, stays one click away.</dd></div>
-            <div class="lean-outcome"><dt>Search</dt><dd>Search through time reads the cells; a match points to the line of the cell source.</dd></div>
-            <div class="lean-outcome"><dt>Assistance</dt><dd>The AI assistant receives the cells without their outputs, after the usual check of the request.</dd></div>
-          </dl>
-          <div class="lean-cols">
-            <div class="lean-col">
-              <h4 class="lean-col-title">Its role in R&amp;S</h4>
-              <p>Notebooks mix code, text and results in one file. Read by cells, each change can be reviewed like a script, whoever made it: the researcher or an AI coding assistant.</p>
-            </div>
-            <div class="lean-col">
-              <h4 class="lean-col-title">How it runs</h4>
-              <p>Notebooks (nbformat 4) are tracked like any other file and stored byte for byte: a restore or an export gives back the exact file. R&amp;S never runs a notebook or its kernel.</p>
-            </div>
-            <div class="lean-col">
-              <h4 class="lean-col-title">With results</h4>
-              <p>A figure or table that the notebook saves to a file is a result like any other: each write is linked to the notebook and the scripts as they were at that moment.</p>
-            </div>
-          </div>
-        </section>
-
-        <div class="tools reveal" id="tools">
-          <div class="tools-head">
-            <h3 class="sub-title">Your tools, in R&amp;S</h3>
-            <p class="muted-copy">What R&amp;S does today with the files of the most used research tools. Every tool also gets the automatic history, comparison, search through time and controlled AI assistance. R&amp;S never runs their code.</p>
-          </div>
-          <ul class="tool-list" aria-label="Research tools">
-            <li class="tool format--tint" data-color="dark" style="--hc-d:#3776AB;--hc-l:#3776AB">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/python.svg');mask-image:url('./assets/formats/mono/python.svg')"></span><img class="format-color" src="./assets/formats/python.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Python</span><span class="format-ext">.py</span></div>
-              <p>Scripts tracked as they are edited. A figure saved with Matplotlib (PNG, PDF, SVG) or a table written as CSV, Parquet, HDF5 or NumPy is a result, linked to the scripts as they were when it was written.</p>
-            </li>
-            <li class="tool">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/r.svg');mask-image:url('./assets/formats/mono/r.svg')"></span><img class="format-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R</span><span class="format-ext">.r · .rmd</span></div>
-              <p>Scripts and R Markdown tracked, whether edited in RStudio or elsewhere. Plots saved with ggsave, CSV tables and .rds objects are results linked to the scripts of that moment.</p>
-            </li>
-            <li class="tool">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="format-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MATLAB</span><span class="format-ext">.m</span></div>
-              <p>Scripts and functions tracked. Figures exported as PNG, PDF or EPS and .mat files are results: for each write, R&amp;S shows the .m files as they were.</p>
-            </li>
-            <li class="tool format--tint" style="--hc-d:#1C659A;--hc-l:#1A5F91">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/stata.svg');mask-image:url('./assets/formats/mono/stata.svg')"></span></span><span class="format-name">Stata</span><span class="format-ext">.do</span></div>
-              <p>Do-files tracked. Graphs exported as PNG, PDF or EPS and tables written as CSV or Excel are results linked to the do-files of that moment.</p>
-            </li>
-            <li class="tool">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/julia.svg');mask-image:url('./assets/formats/mono/julia.svg')"></span><img class="format-color" src="./assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Julia</span><span class="format-ext">.jl</span></div>
-              <p>Scripts tracked. Figures, and data written as CSV, HDF5 or NetCDF, are results linked to the scripts that were current when they were written.</p>
-            </li>
-            <li class="tool format--tint" style="--hc-d:#008080;--hc-l:#008080">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/latex.svg');mask-image:url('./assets/formats/mono/latex.svg')"></span></span><span class="format-name">LaTeX</span><span class="format-ext">.tex</span></div>
-              <p>Sources tracked; comparison and search work line by line on the text. The PDF produced by a compilation is a result linked to the sources of that moment.</p>
-            </li>
-            <li class="tool">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/quarto.svg');mask-image:url('./assets/formats/mono/quarto.svg')"></span><img class="format-color" src="./assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Quarto</span><span class="format-ext">.qmd</span></div>
-              <p>Documents tracked as text, like R Markdown. A PDF render is a result linked to the documents and scripts of that moment.</p>
-            </li>
-            <li class="tool">
-              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="-webkit-mask-image:url('./assets/formats/mono/cplusplus.svg');mask-image:url('./assets/formats/mono/cplusplus.svg')"></span><img class="format-color" src="./assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C, C++, Fortran</span><span class="format-ext">.c · .cpp · .f90</span></div>
-              <p>Sources and headers tracked, not compiled programs. Output files written in a recognised format are results linked to the sources of that moment.</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="levels reveal">
-          <div class="levels-head">
-            <h3 class="sub-title">AI assistance, under the researcher's control</h3>
-            <p class="muted-copy">Optional and off by default. The core checks every request against the project's level before it can be shown, and nothing is sent without confirmation.</p>
-          </div>
-          <ol class="level-list">
-            <li class="level"><span class="level-name">Off</span><span class="level-text">Default. Nothing is prepared or sent.</span></li>
-            <li class="level"><span class="level-name">Local</span><span class="level-text">A model running on this computer only.</span></li>
-            <li class="level"><span class="level-name">Europe</span><span class="level-text">Local, or Mistral AI (France).</span></li>
-            <li class="level"><span class="level-name">Any provider</span><span class="level-text">Also ChatGPT, Claude, Gemini or another compatible HTTPS service, each at a fixed address.</span></li>
-          </ol>
-        </div>
-
-        <div class="principles reveal">
-          <div class="principle">
-            <h3 class="principle-title">Local by design</h3>
-            <p>History stays on the researcher's computer, outside the project folder. No account, no server, no telemetry.</p>
-          </div>
-          <div class="principle">
-            <h3 class="principle-title">Nothing changed without consent</h3>
-            <p>R&amp;S never modifies or deletes working files without an explicit confirmation, and runs no code from the project. The one exception, the Lean proof check, runs only when the researcher allows it for the project and asks for it.</p>
-          </div>
-          <div class="principle">
-            <h3 class="principle-title">Stated limits</h3>
-            <p>Not yet audited by a third party; not yet distributed; not yet tested against real AI providers. Every limit is documented.</p>
-          </div>
-        </div>
-
-        <div class="sw-links reveal">
-          <a class="btn btn--primary" href="./docs/presentation/RS-dossier.pdf">
-            Presentation (PDF, French)
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 Research infrastructure -->
-    <section class="section" id="infrastructure" aria-labelledby="infrastructure-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">02</span>Research infrastructure</p>
-          <h2 id="infrastructure-title" class="section-title">Supervision built into the architecture, not added at the end.</h2>
-          <p class="section-lead">
-            AI research agents read the literature, formulate hypotheses and run computations. Every action is scoped by researchers, recorded in a persistent memory and open to inspection. A finding becomes an output only after human review.
-          </p>
-        </header>
-
-        <div class="arch reveal" id="arch">
-          <div class="arch-stage">
-            <div class="arch-canvas" id="arch-canvas" role="img" aria-label="Diagram of the R&amp;S research architecture. A human supervision layer encloses the research system and connects to each component: researchers define objectives for and can redirect or stop the AI research agents, inspect results from scientific tools and sources in the persistent memory, review work at the verification stage, and approve or reject findings before they become scientific outputs. Inside, agents exchange requests and results with scientific tools, read and write context in the persistent memory, and send findings with provenance to verification and traceability. Approved outputs are recorded back into memory."></div>
-            <div class="arch-legend" aria-hidden="true">
-              <span class="legend-item"><span class="legend-swatch legend-swatch--control"></span>Human control</span>
-              <span class="legend-item"><span class="legend-swatch legend-swatch--data"></span>Research flow</span>
-              <span class="legend-item"><span class="legend-swatch legend-swatch--gate"></span>Validation gate</span>
-            </div>
-          </div>
-
-          <aside class="arch-panel" aria-label="Research cycle">
-            <div class="arch-panel-head">
-              <p class="eyebrow">Research cycle</p>
-              <button type="button" class="arch-play" id="arch-play" aria-pressed="true">
-                <span class="arch-play-icon" aria-hidden="true"></span><span class="arch-play-label">Pause</span>
-              </button>
-            </div>
-            <ol class="arch-steps" id="arch-steps">
-              <li><button type="button" class="arch-step" data-step="0"><span class="arch-step-n">01</span><span class="arch-step-t">Define</span></button></li>
-              <li><button type="button" class="arch-step" data-step="1"><span class="arch-step-n">02</span><span class="arch-step-t">Investigate</span></button></li>
-              <li><button type="button" class="arch-step" data-step="2"><span class="arch-step-n">03</span><span class="arch-step-t">Review</span></button></li>
-              <li><button type="button" class="arch-step" data-step="3"><span class="arch-step-n">04</span><span class="arch-step-t">Redirect</span></button></li>
-              <li><button type="button" class="arch-step" data-step="4"><span class="arch-step-n">05</span><span class="arch-step-t">Verify</span></button></li>
-              <li><button type="button" class="arch-step" data-step="5"><span class="arch-step-n">06</span><span class="arch-step-t">Validate</span></button></li>
-            </ol>
-            <div class="arch-detail" id="arch-detail" aria-live="polite">
-              <p class="arch-detail-kicker" id="arch-detail-kicker">Step 01</p>
-              <h3 class="arch-detail-title" id="arch-detail-title">Researchers define the objective</h3>
-              <p class="arch-detail-body" id="arch-detail-body">A researcher sets the question, scope, constraints and compute budget. Agents do not start work without an objective.</p>
-            </div>
-          </aside>
-        </div>
-        <p class="arch-note reveal">Schematic of the target architecture. Components are in design and development.</p>
-
-        <div class="capabilities reveal">
-          <div class="capabilities-head">
-            <h3 class="sub-title">Target capabilities</h3>
-            <p class="muted-copy">What the infrastructure is being designed to support. None of these is offered as a production service today.</p>
-          </div>
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Multi-agent orchestration</dt><dd>Coordination of specialized agents for literature, hypotheses, computation and critique.</dd></div>
-            <div class="spec-row"><dt>Continuous research</dt><dd>Investigations that continue between working sessions, within limits set by researchers.</dd></div>
-            <div class="spec-row"><dt>Literature analysis</dt><dd>Systematic reading, extraction and cross-referencing of scientific publications.</dd></div>
-            <div class="spec-row"><dt>Hypothesis exploration</dt><dd>Formulating candidate hypotheses and testing them against sources and models.</dd></div>
-            <div class="spec-row"><dt>Scientific computing</dt><dd>Numerical computation and simulation through established scientific software.</dd></div>
-            <div class="spec-row"><dt>Persistent memory</dt><dd>A durable record of sources, runs, intermediate results and decisions.</dd></div>
-            <div class="spec-row"><dt>Centralized supervision</dt><dd>One interface to set objectives, follow work in progress and intervene.</dd></div>
-            <div class="spec-row"><dt>Traceability</dt><dd>Provenance for every result: sources, code, parameters and execution environment.</dd></div>
-            <div class="spec-row"><dt>Human validation</dt><dd>Explicit approval or rejection of findings by a responsible researcher.</dd></div>
-            <div class="spec-row"><dt>Progressive integration</dt><dd>Gradual connection to the tools and data an organization already uses.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Integration -->
-    <section class="section" id="integration" aria-labelledby="integration-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">03</span>Integration</p>
-          <h2 id="integration-title" class="section-title">Integration into existing research environments.</h2>
-          <p class="section-lead">
-            R&amp;S adds a research capability to an organization. It is designed to run alongside the computing, data and software a team already relies on, and does not require migrating them.
-          </p>
-        </header>
-
-        <div class="pillars reveal">
-          <article class="pillar">
-            <p class="pillar-index">2.1</p>
-            <h3 class="pillar-title">Research architecture</h3>
-            <p class="pillar-body">We work with research teams to decide where agents contribute, which questions they address, and where human review is required.</p>
-            <ul class="pillar-list">
-              <li>Mapping of research workflows</li>
-              <li>Agent roles and boundaries</li>
-              <li>Supervision and validation rules</li>
-            </ul>
-          </article>
-          <article class="pillar">
-            <p class="pillar-index">2.2</p>
-            <h3 class="pillar-title">Software deployment</h3>
-            <p class="pillar-body">The supervision software is installed in the organization's environment and connected to existing tools and data through defined interfaces.</p>
-            <ul class="pillar-list">
-              <li>Deployment within the institution's environment</li>
-              <li>Connectors to existing tools and data sources</li>
-              <li>Access control aligned with internal policy</li>
-            </ul>
-          </article>
-          <article class="pillar">
-            <p class="pillar-index">2.3</p>
-            <h3 class="pillar-title">Scientific adoption</h3>
-            <p class="pillar-body">Researchers learn to supervise agents, read research traces and validate results. Adoption proceeds one project at a time.</p>
-            <ul class="pillar-list">
-              <li>Training for supervising researchers</li>
-              <li>Pilot projects before wider use</li>
-              <li>Continued support after deployment</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="layers reveal" aria-label="What remains in place and what R&amp;S adds">
-          <div class="layer layer--existing">
-            <p class="layer-label">Remains in place</p>
-            <ul>
-              <li>Computing clusters and HPC allocations</li>
-              <li>Data repositories and laboratory information systems</li>
-              <li>Scientific software and internal codebases</li>
-              <li>Review and publication procedures</li>
-            </ul>
-          </div>
-          <div class="layer-join" aria-hidden="true">
-            <span></span>
-          </div>
-          <div class="layer layer--added">
-            <p class="layer-label">Added by R&amp;S</p>
-            <ul>
-              <li>Orchestrated AI research agents</li>
-              <li>Supervision interface</li>
-              <li>Persistent research memory</li>
-              <li>Verification and traceability layer</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 Human supervision -->
-    <section class="section" id="supervision" aria-labelledby="supervision-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">04</span>Human supervision</p>
-          <h2 id="supervision-title" class="section-title">Researchers keep direction of the work.</h2>
-          <p class="section-lead">
-            Supervision is the main interface to the system. Researchers decide what is investigated, see how it is done, and decide what is kept.
-          </p>
-        </header>
-
-        <ol class="controls reveal">
-          <li class="control">
-            <span class="control-n">01</span>
-            <h3 class="control-title">Define research objectives</h3>
-            <p class="control-body">Set the question, scope, constraints and resources available to agents before any work begins.</p>
-          </li>
-          <li class="control">
-            <span class="control-n">02</span>
-            <h3 class="control-title">Review ongoing investigations</h3>
-            <p class="control-body">Follow each line of inquiry as it progresses: steps taken, current hypotheses, open questions.</p>
-          </li>
-          <li class="control">
-            <span class="control-n">03</span>
-            <h3 class="control-title">Inspect sources and computational results</h3>
-            <p class="control-body">Open the publications, data, code and parameters behind any intermediate result.</p>
-          </li>
-          <li class="control">
-            <span class="control-n">04</span>
-            <h3 class="control-title">Redirect or stop AI agents</h3>
-            <p class="control-body">Change the direction of an investigation, narrow its scope, or halt it at any point.</p>
-          </li>
-          <li class="control">
-            <span class="control-n">05</span>
-            <h3 class="control-title">Approve or reject scientific findings</h3>
-            <p class="control-body">A finding enters the research record only after an explicit decision by a named researcher.</p>
-          </li>
-        </ol>
-
-        <div class="principles reveal">
-          <div class="principle">
-            <h3 class="principle-title">Responsibility</h3>
-            <p>Scientific responsibility stays with researchers. Agents propose; people decide.</p>
-          </div>
-          <div class="principle">
-            <h3 class="principle-title">Transparency</h3>
-            <p>Each step an agent takes is recorded and readable, including failed attempts and discarded hypotheses.</p>
-          </div>
-          <div class="principle">
-            <h3 class="principle-title">Reproducibility</h3>
-            <p>Results are stored with what is needed to run them again: sources, code, parameters and environment.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Research vision -->
-    <section class="section" id="vision" aria-labelledby="vision-title">
-      <div class="container vision">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">05</span>Research vision</p>
-          <h2 id="vision-title" class="section-title">Toward an independent research laboratory.</h2>
-        </header>
-        <div class="vision-body reveal">
-          <p class="section-lead">
-            In the long term, R&amp;S intends to establish its own laboratory for fundamental research conducted with supervised AI systems. The infrastructure built for partner institutions would be its primary instrument.
-          </p>
-          <p class="muted-copy">
-            The laboratory would hold its own work to the standards the infrastructure is designed to enforce: documented methods, traceable results and human review before publication.
-          </p>
-          <p class="muted-copy">
-            The software available today is the first layer of that infrastructure: a persistent, verifiable memory of research work, and explicit control over what is shared with AI models.
-          </p>
-        </div>
-
-        <ol class="phases phases--four reveal" aria-label="Development phases">
-          <li class="phase is-done">
-            <span class="phase-label">Done · 2026</span>
-            <span class="phase-text">Desktop software for research history, origin of results and controlled AI assistance. Built and tested on Linux, Windows and macOS.</span>
-          </li>
-          <li class="phase is-current">
-            <span class="phase-label">Next</span>
-            <span class="phase-text">Installers and code signing, trials with researchers on their own projects, local AI models, independent security review.</span>
-          </li>
-          <li class="phase">
-            <span class="phase-label">Then</span>
-            <span class="phase-text">Supervised research agents built on this history and traceability; first deployments with research institutions.</span>
-          </li>
-          <li class="phase">
-            <span class="phase-label">Long term</span>
-            <span class="phase-text">An independent laboratory for fundamental research.</span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 06 Contact -->
-    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-index">06</span>Contact</p>
-          <h2 id="contact-title" class="section-title">Start a conversation.</h2>
-          <p class="section-lead">R&amp;S is at an early stage. We would like to hear from:</p>
-        </header>
-
-        <div class="audiences reveal">
-          <div class="audience">
-            <h3 class="audience-title">Researchers</h3>
-            <p>Working on problems where continuous, traceable investigation would help.</p>
-          </div>
-          <div class="audience">
-            <h3 class="audience-title">Research institutions</h3>
-            <p>Laboratories, institutes and R&amp;D departments considering supervised AI in their research.</p>
-          </div>
-          <div class="audience">
-            <h3 class="audience-title">Technical partners</h3>
-            <p>Teams working on scientific computing, research software or AI infrastructure.</p>
-          </div>
-        </div>
-
-        <div class="contact-line reveal">
-          <a class="contact-email" href="mailto:aboulkerjoseph@gmail.com">aboulkerjoseph@gmail.com</a>
-          <button type="button" class="copy-btn" id="copy-email" data-email="aboulkerjoseph@gmail.com" aria-label="Copy email address">Copy</button>
-          <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">R&amp;S — Research &amp; Supervision</p>
-        <p class="footer-meta">France · Established 2026</p>
-      </div>
-      <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>Research infrastructure in development.</p>
     </div>
-  </footer>
-
-  <script defer src="./script.js?v=20261215-5"></script>
+    <figcaption class="cap">Mock-up of the agent supervision interface. Fictitious data.</figcaption>
+  </figure>
+  <h3 class="h3" style="margin-top:96px">How an investigation unfolds</h3>
+  <p class="body measure" style="margin-top:14px">Agents never start on their own. The researcher can step in at every stage.</p>
+  <ol class="steps6"><li><h3>Define</h3><p>The researcher sets the question, the scope and the compute budget.</p></li><li><h3>Explore</h3><p>Agents read sources, form hypotheses and run computations.</p></li><li><h3>Examine</h3><p>The researcher opens the papers, code and parameters behind each step.</p></li><li><h3>Redirect</h3><p>They change direction, narrow the scope or stop an agent.</p></li><li><h3>Verify</h3><p>Computations are re-run; formal proofs go through Lean.</p></li><li><h3>Validate</h3><p>Only an approved result enters the record; the others stay available.</p></li></ol>
+</section>
+<section class="green band" id="sobriety" aria-labelledby="sob-h">
+  <div class="wrap side">
+    <div><p class="kicker">1 · Sobriety</p><h2 class="h2" id="sob-h">Less AI, better placed</h2><p class="body" style="margin-top:20px">An AI model uses computing power, energy and money. It belongs only where it adds something. R&amp;S is designed to be called rarely, deliberately, and with the smallest model that does the job.</p></div>
+    <ul class="pts"><li><h3>Off by default</h3><p>AI assistance is disabled in every new project. It never runs in the background: it answers one question asked by the researcher, once.</p></li><li><h3>A local model can be enough</h3><p>A model installed on the computer (Ollama, LM Studio, llama.cpp) works without any online service.</p></li><li><h3>Send only what is needed</h3><p>To explain a change, only the changed lines and two lines around them are sent, not whole files. Notebooks are sent without their outputs. Files above 200 KiB are left out and counted.</p></li><li><h3>Thrifty storage</h3><p>Identical content is stored once, however many versions share it. Result files are never copied: only their date, size and fingerprint are noted. Older versions can be thinned by a retention rule, after a preview.</p></li><li><h3>No server to run</h3><p>The software runs on the researcher's computer, with no account and no remote service. It works offline.</p></li><li><h3>A budget set by the researcher</h3><p>Every investigation entrusted to agents has a compute budget. Agents stop when it is reached.</p></li></ul>
+  </div>
+</section>
+<section class="darker band" id="security" aria-labelledby="sec-h">
+  <div class="wrap side">
+    <div><p class="kicker">2 · Security</p><h2 class="h2" id="sec-h">Nothing leaves without being seen</h2><p class="body" style="margin-top:20px">A lab handles unpublished data, sometimes personal, sometimes under contract. R&amp;S starts from one rule: nothing leaves the computer unless the researcher has read it and agreed.</p></div>
+    <ul class="pts"><li><h3>The exact request, before sending</h3><p>Destination, model, files, size and full text are shown. Only what has been shown can leave.</p></li><li><h3>Secrets spotted</h3><p>Lines that look like a password or a key are listed. To send them anyway, the researcher must type SEND.</p></li><li><h3>No hidden connection</h3><p>The core of the software connects to nothing. No telemetry, no silent update.</p></li><li><h3>Project code is never run</h3><p>R&amp;S reads files without running them. The only exception, Lean checking, is allowed project by project and uses the researcher's own Lean.</p></li><li><h3>Encrypted history</h3><p>Optionally, the whole history is encrypted with XChaCha20-Poly1305, with a key derived from a passphrase by Argon2id. A one-time recovery code is shown.</p></li><li><h3>Erase what should not have been kept</h3><p>A password written by mistake can be removed from every version that holds it, after a preview and a typed confirmation.</p></li><li><h3>A record of every sending</h3><p>Date, destination, size and files are logged, without the content sent.</p></li><li><h3>Keys locked to their provider</h3><p>An access key entered for a named provider can only go to that provider. It is encrypted with the history, or forgotten when R&amp;S closes.</p></li><li><h3>Secrets never tracked</h3><p>Hidden files, files named like a secret (<code>.env</code>, keys, <code>password</code>…) and symbolic links are never recorded, whatever the settings.</p></li><li><h3>Built to be checked</h3><p>Written in Rust with no <code>unsafe</code> code, tested on every change on three systems, with an integrity check of the history. An independent security review is planned.</p></li></ul>
+  </div>
+</section>
+<section class="blue band" id="sovereignty" aria-labelledby="sov-h">
+  <div class="wrap side">
+    <div><p class="kicker">3 · Sovereignty</p><h2 class="h2" id="sov-h">French research keeps its means</h2><p class="body" style="margin-top:20px">Public research rests on data, methods and know-how built over decades. Handing them without control to foreign services means accepting dependence. R&amp;S lets each lab decide where its work goes.</p></div>
+    <ul class="pts"><li><h3>Data stays where it is</h3><p>The history is stored on the researcher's computer, or within the institution's environment. R&amp;S keeps no copy.</p></li><li><h3>Each project chooses where its content may go</h3><p>Four levels: nothing is sent; local model only; local or Mistral AI, a French company; any provider.</p></li><li><h3>No lock-in</h3><p>The whole history exports to ordinary files with a CSV and JSON index, readable without R&amp;S. A lab can leave whenever it wants, with all its work.</p></li><li><h3>The lab's tools stay in place</h3><p>Compute clusters, data warehouses, scientific software and publication procedures do not change. R&amp;S sits alongside them.</p></li><li><h3>Decisions stay human</h3><p>A result proposed by an agent enters the record only after a named researcher approves it, and that researcher remains responsible for it.</p></li><li><h3>Designed in France</h3><p>R&amp;S is a French company, founded in 2026, which aims in time to carry out its own fundamental research with these tools.</p></li></ul>
+  </div>
+</section>
+<section class="band wrap" id="ecosystem" aria-labelledby="eco-h">
+  <h2 class="h2 measure" id="eco-h">An ecosystem around the researcher's work</h2>
+  <p class="body measure" style="margin-top:18px">R&amp;S does not replace the tools of research. It connects them: languages, notebooks, result files, editors, AI models and operating systems. Each logo leads to the tool's official site.</p>
+  <div class="eco-group"><h3>Languages</h3><p>Scripts are tracked version by version, with side-by-side comparison and search through time.</p><ul class="logos"><li class="logo" style="--hc:#3776AB"><a href="https://www.python.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/python.svg');mask-image:url('./assets/formats/mono/python.svg')"></span></span><span class="logo-name">Python</span><span class="logo-ext">.py</span></a></li><li class="logo has-color"><a href="https://www.r-project.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/r.svg');mask-image:url('./assets/formats/mono/r.svg')"></span><img class="logo-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">R</span><span class="logo-ext">.r</span></a></li><li class="logo has-color"><a href="https://julialang.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/julia.svg');mask-image:url('./assets/formats/mono/julia.svg')"></span><img class="logo-color" src="./assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">Julia</span><span class="logo-ext">.jl</span></a></li><li class="logo has-color"><a href="https://www.mathworks.com/products/matlab.html" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="logo-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">MATLAB</span><span class="logo-ext">.m</span></a></li><li class="logo" style="--hc:#1A5F91"><a href="https://www.stata.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/stata.svg');mask-image:url('./assets/formats/mono/stata.svg')"></span></span><span class="logo-name">Stata</span><span class="logo-ext">.do</span></a></li><li class="logo" style="--hc:#0766D1"><a href="https://www.sas.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/sas.svg');mask-image:url('./assets/formats/mono/sas.svg')"></span></span><span class="logo-name">SAS</span><span class="logo-ext">.sas</span></a></li><li class="logo" style="--hc:#5992CF"><a href="https://www.open-std.org/jtc1/sc22/wg14/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/c.svg');mask-image:url('./assets/formats/mono/c.svg')"></span></span><span class="logo-name">C</span><span class="logo-ext">.c .h</span></a></li><li class="logo has-color"><a href="https://isocpp.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/cplusplus.svg');mask-image:url('./assets/formats/mono/cplusplus.svg')"></span><img class="logo-color" src="./assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">C++</span><span class="logo-ext">.cpp .hpp</span></a></li><li class="logo has-color"><a href="https://fortran-lang.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/fortran.svg');mask-image:url('./assets/formats/mono/fortran.svg')"></span><img class="logo-color" src="./assets/formats/fortran.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">Fortran</span><span class="logo-ext">.f90</span></a></li><li class="logo" style="--hc:#3D6AA2"><a href="https://lean-lang.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/lean.svg');mask-image:url('./assets/formats/mono/lean.svg')"></span></span><span class="logo-name">Lean 4</span><span class="logo-ext">.lean</span></a></li><li class="logo" style="--hc:#4AA223"><a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/bash.svg');mask-image:url('./assets/formats/mono/bash.svg')"></span></span><span class="logo-name">Shell</span><span class="logo-ext">.sh</span></a></li><li class="logo" style="--hc:#00758F"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/sql.svg');mask-image:url('./assets/formats/mono/sql.svg')"></span></span><span class="logo-name">SQL</span><span class="logo-ext">.sql</span></div></li></ul></div>
+  <div class="eco-group"><h3>Documents, notebooks and settings</h3><p>Notebooks are read cell by cell; documents and configuration files are tracked like scripts.</p><ul class="logos"><li class="logo has-color"><a href="https://jupyter.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/jupyter.svg');mask-image:url('./assets/formats/mono/jupyter.svg')"></span><img class="logo-color" src="./assets/formats/jupyter.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">Jupyter</span><span class="logo-ext">.ipynb</span></a></li><li class="logo" style="--hc:#2F6FA8"><a href="https://rmarkdown.rstudio.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/rstudio.svg');mask-image:url('./assets/formats/mono/rstudio.svg')"></span></span><span class="logo-name">R Markdown</span><span class="logo-ext">.rmd</span></a></li><li class="logo has-color"><a href="https://quarto.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/quarto.svg');mask-image:url('./assets/formats/mono/quarto.svg')"></span><img class="logo-color" src="./assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">Quarto</span><span class="logo-ext">.qmd</span></a></li><li class="logo" style="--hc:#4D98B9"><a href="https://commonmark.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/markdown.svg');mask-image:url('./assets/formats/mono/markdown.svg')"></span></span><span class="logo-name">Markdown</span><span class="logo-ext">.md</span></a></li><li class="logo" style="--hc:#008080"><a href="https://www.latex-project.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/latex.svg');mask-image:url('./assets/formats/mono/latex.svg')"></span></span><span class="logo-name">LaTeX</span><span class="logo-ext">.tex</span></a></li><li class="logo" style="--hc:#6C8EBF"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/txt.svg');mask-image:url('./assets/formats/mono/txt.svg')"></span></span><span class="logo-name">Text</span><span class="logo-ext">.txt</span></div></li><li class="logo" style="--hc:#AD8800"><a href="https://www.json.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/json.svg');mask-image:url('./assets/formats/mono/json.svg')"></span></span><span class="logo-name">JSON</span><span class="logo-ext">.json</span></a></li><li class="logo has-color"><a href="https://yaml.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/yaml.svg');mask-image:url('./assets/formats/mono/yaml.svg')"></span><img class="logo-color" src="./assets/formats/yaml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">YAML</span><span class="logo-ext">.yaml .yml</span></a></li><li class="logo has-color"><a href="https://toml.io" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/toml.svg');mask-image:url('./assets/formats/mono/toml.svg')"></span><img class="logo-color" src="./assets/formats/toml.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">TOML</span><span class="logo-ext">.toml</span></a></li><li class="logo" style="--hc:#8E6CC0"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/ini.svg');mask-image:url('./assets/formats/mono/ini.svg')"></span></span><span class="logo-name">INI</span><span class="logo-ext">.ini .cfg</span></div></li></ul></div>
+  <div class="eco-group"><h3>Results</h3><p>Figures and tables are never copied. Each write is dated, fingerprinted and linked to the state of the scripts at that moment.</p><ul class="logos"><li class="logo" style="--hc:#2E9E6B"><a href="https://www.w3.org/TR/png/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/png.svg');mask-image:url('./assets/formats/mono/png.svg')"></span></span><span class="logo-name">PNG</span><span class="logo-ext">.png</span></a></li><li class="logo" style="--hc:#D9622B"><a href="https://jpeg.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/jpeg.svg');mask-image:url('./assets/formats/mono/jpeg.svg')"></span></span><span class="logo-name">JPEG</span><span class="logo-ext">.jpg .jpeg</span></a></li><li class="logo" style="--hc:#CA7900"><a href="https://www.w3.org/Graphics/SVG/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/svg.svg');mask-image:url('./assets/formats/mono/svg.svg')"></span></span><span class="logo-name">SVG</span><span class="logo-ext">.svg</span></a></li><li class="logo" style="--hc:#E5252A"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/pdf.svg');mask-image:url('./assets/formats/mono/pdf.svg')"></span></span><span class="logo-name">PDF</span><span class="logo-ext">.pdf</span></div></li><li class="logo" style="--hc:#C68017"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/eps.svg');mask-image:url('./assets/formats/mono/eps.svg')"></span></span><span class="logo-name">EPS</span><span class="logo-ext">.eps</span></div></li><li class="logo" style="--hc:#4F86C6"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/tiff.svg');mask-image:url('./assets/formats/mono/tiff.svg')"></span></span><span class="logo-name">TIFF</span><span class="logo-ext">.tif .tiff</span></div></li><li class="logo" style="--hc:#9C4FD6"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/gif.svg');mask-image:url('./assets/formats/mono/gif.svg')"></span></span><span class="logo-name">GIF</span><span class="logo-ext">.gif</span></div></li><li class="logo" style="--hc:#1EA277"><a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/csv.svg');mask-image:url('./assets/formats/mono/csv.svg')"></span></span><span class="logo-name">CSV</span><span class="logo-ext">.csv .tsv</span></a></li><li class="logo" style="--hc:#217346"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/xlsx.svg');mask-image:url('./assets/formats/mono/xlsx.svg')"></span></span><span class="logo-name">Excel</span><span class="logo-ext">.xlsx</span></div></li><li class="logo" style="--hc:#1F78C1"><a href="https://parquet.apache.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/apacheparquet.svg');mask-image:url('./assets/formats/mono/apacheparquet.svg')"></span></span><span class="logo-name">Parquet</span><span class="logo-ext">.parquet</span></a></li><li class="logo" style="--hc:#2B6CB0"><a href="https://www.hdfgroup.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/hdf5.svg');mask-image:url('./assets/formats/mono/hdf5.svg')"></span></span><span class="logo-name">HDF5</span><span class="logo-ext">.h5 .hdf5</span></a></li><li class="logo" style="--hc:#2A9D9A"><a href="https://www.unidata.ucar.edu/software/netcdf/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/netcdf.svg');mask-image:url('./assets/formats/mono/netcdf.svg')"></span></span><span class="logo-name">NetCDF</span><span class="logo-ext">.nc</span></a></li><li class="logo has-color"><a href="https://numpy.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/numpy.svg');mask-image:url('./assets/formats/mono/numpy.svg')"></span><img class="logo-color" src="./assets/formats/numpy.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">NumPy</span><span class="logo-ext">.npy .npz</span></a></li><li class="logo has-color"><a href="https://www.r-project.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/r.svg');mask-image:url('./assets/formats/mono/r.svg')"></span><img class="logo-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">RDS</span><span class="logo-ext">.rds</span></a></li><li class="logo has-color"><a href="https://www.mathworks.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="logo-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">MAT</span><span class="logo-ext">.mat</span></a></li></ul></div>
+  <div class="eco-group"><h3>Editors</h3><p>R&amp;S watches the project folder, not an editor. Researchers keep working where they already work.</p><ul class="logos"><li class="logo" style="--hc:#2F6FA8"><a href="https://posit.co/products/open-source/rstudio/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/rstudioide.svg');mask-image:url('./assets/logos/rstudioide.svg')"></span></span><span class="logo-name">RStudio</span><span class="logo-ext">Posit</span></a></li><li class="logo" style="--hc:#8C0000"><a href="https://www.spyder-ide.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/spyderide.svg');mask-image:url('./assets/logos/spyderide.svg')"></span></span><span class="logo-name">Spyder</span><span class="logo-ext">Python</span></a></li><li class="logo" style="--hc:#0065A9"><a href="https://code.visualstudio.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">VS</span></span><span class="logo-name">VS Code</span><span class="logo-ext">Microsoft</span></a></li><li class="logo has-color"><a href="https://jupyter.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/jupyter.svg');mask-image:url('./assets/formats/mono/jupyter.svg')"></span><img class="logo-color" src="./assets/formats/jupyter.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">JupyterLab</span><span class="logo-ext">Project Jupyter</span></a></li><li class="logo" style="--hc:#4AA223"><div><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/gnubash.svg');mask-image:url('./assets/logos/gnubash.svg')"></span></span><span class="logo-name">Terminal</span><span class="logo-ext">Bash, zsh, PowerShell</span></div></li><li class="logo has-color"><a href="https://www.mathworks.com/products/matlab.html" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/formats/mono/matlab.svg');mask-image:url('./assets/formats/mono/matlab.svg')"></span><img class="logo-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="logo-name">MATLAB</span><span class="logo-ext">MathWorks</span></a></li></ul></div>
+  <div class="eco-group"><h3>AI models</h3><p>From a model on the computer to an online service, within the level allowed for the project.</p><ul class="logos"><li class="logo" style="--hc:#000000"><a href="https://ollama.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/ollama.svg');mask-image:url('./assets/logos/ollama.svg')"></span></span><span class="logo-name">Ollama</span><span class="logo-ext">on the computer</span></a></li><li class="logo" style="--hc:#000000"><a href="https://lmstudio.ai" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/lmstudio.svg');mask-image:url('./assets/logos/lmstudio.svg')"></span></span><span class="logo-name">LM Studio</span><span class="logo-ext">on the computer</span></a></li><li class="logo" style="--hc:#14161A"><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">cpp</span></span><span class="logo-name">llama.cpp</span><span class="logo-ext">on the computer</span></a></li><li class="logo" style="--hc:#FA520F"><a href="https://mistral.ai" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/mistralai.svg');mask-image:url('./assets/logos/mistralai.svg')"></span></span><span class="logo-name">Mistral AI</span><span class="logo-ext">France</span></a></li><li class="logo" style="--hc:#10A37F"><a href="https://openai.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">GPT</span></span><span class="logo-name">ChatGPT</span><span class="logo-ext">OpenAI, United States</span></a></li><li class="logo" style="--hc:#191919"><a href="https://www.anthropic.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/anthropic.svg');mask-image:url('./assets/logos/anthropic.svg')"></span></span><span class="logo-name">Claude</span><span class="logo-ext">Anthropic, United States</span></a></li><li class="logo" style="--hc:#8E75B2"><a href="https://gemini.google.com" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/googlegemini.svg');mask-image:url('./assets/logos/googlegemini.svg')"></span></span><span class="logo-name">Gemini</span><span class="logo-ext">Google, United States</span></a></li><li class="logo" style="--hc:#4E6A84"><div><span class="logo-icon" aria-hidden="true"><span class="logo-letter">API</span></span><span class="logo-name">Other service</span><span class="logo-ext">OpenAI-compatible, HTTPS</span></div></li></ul></div>
+  <div class="eco-group"><h3>Operating systems</h3><p>The same software, built and tested on all three systems.</p><ul class="logos"><li class="logo" style="--hc:#B38C18"><a href="https://kernel.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/linux.svg');mask-image:url('./assets/logos/linux.svg')"></span></span><span class="logo-name">Linux</span><span class="logo-ext">built and tested</span></a></li><li class="logo" style="--hc:#0078D4"><a href="https://www.microsoft.com/windows" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">W</span></span><span class="logo-name">Windows</span><span class="logo-ext">built and tested</span></a></li><li class="logo" style="--hc:#000000"><a href="https://www.apple.com/macos/" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/macos.svg');mask-image:url('./assets/logos/macos.svg')"></span></span><span class="logo-name">macOS</span><span class="logo-ext">built and tested</span></a></li></ul></div>
+  <div class="eco-group"><h3>Building blocks</h3><p>Open, documented and widely reviewed components.</p><ul class="logos"><li class="logo" style="--hc:#000000"><a href="https://www.rust-lang.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/rust.svg');mask-image:url('./assets/logos/rust.svg')"></span></span><span class="logo-name">Rust</span><span class="logo-ext">no unsafe code</span></a></li><li class="logo" style="--hc:#003B57"><a href="https://sqlite.org" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-mask" style="-webkit-mask-image:url('./assets/logos/sqlite.svg');mask-image:url('./assets/logos/sqlite.svg')"></span></span><span class="logo-name">SQLite</span><span class="logo-ext">history index</span></a></li><li class="logo" style="--hc:#1A9AA6"><a href="https://tauri.app" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">T</span></span><span class="logo-name">Tauri</span><span class="logo-ext">desktop window</span></a></li><li class="logo" style="--hc:#4E6A84"><a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">XC</span></span><span class="logo-name">XChaCha20-Poly1305</span><span class="logo-ext">encryption</span></a></li><li class="logo" style="--hc:#4E6A84"><a href="https://www.rfc-editor.org/rfc/rfc9106" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">A2</span></span><span class="logo-name">Argon2id</span><span class="logo-ext">RFC 9106</span></a></li><li class="logo" style="--hc:#4E6A84"><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener"><span class="logo-icon" aria-hidden="true"><span class="logo-letter">#</span></span><span class="logo-name">SHA-256</span><span class="logo-ext">fingerprints</span></a></li></ul></div>
+  <p class="legal">Logos are trademarks of their owners, shown only to indicate the tools and formats R&amp;S works with; their presence implies no partnership. Icons from devicon (MIT) and Simple Icons (CC0; Rust logo CC BY-SA 4.0, Rust Foundation); Lean mark redrawn from the Lean 4 extension for VS Code (Apache 2.0). Tools without a freely licensed logo are shown with lettering drawn for R&amp;S.</p>
+</section>
+<section class="wrap" id="software" aria-labelledby="sw-h" style="padding-top:112px;padding-bottom:24px">
+  <h2 class="h2 measure" id="sw-h">The R&amp;S software, feature by feature</h2>
+  <p class="lead measure" style="margin-top:20px">A desktop application for Linux, Windows and macOS. It watches a research project's folder and keeps its whole history, without changing how anyone works. Here is everything it does.</p>
+  <nav class="toc" aria-label="Features"><a href="#f-tracking">Automatic tracking</a><a href="#f-memory">Project memory</a><a href="#f-compare">Compare and restore</a><a href="#f-results">Origin of results</a><a href="#f-jupyter">Jupyter</a><a href="#f-lean">Lean 4</a><a href="#f-assist">AI assistance</a><a href="#f-protect">Protection</a><a href="#f-keep">Space and export</a><a href="#f-daily">Daily use</a></nav>
+</section><section class="chap wrap" id="f-tracking" aria-labelledby="f-tracking-h"><div class="chap-head"><div><h3 class="h3" id="f-tracking-h">Automatic tracking</h3><p class="body">R&amp;S opens an existing work folder and records every change by itself. There is no command to learn and nothing to change in the project.</p></div><figure><img class="shot" src="./assets/software/journal-light.webp" alt="The R&amp;S window with a project's journal" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>Open an existing folder</h4><p>Any project folder, as it is. R&amp;S refuses the home folder or the disk root, to avoid tracking too much.</p></li><li><h4>See before tracking</h4><p>The list of tracked and ignored files is shown in advance, each with the reason. Tracking starts only after confirmation.</p></li><li><h4>A version after each save</h4><p>About one second after a file is saved, a new version is recorded. The delay is adjustable from 0.1 to 60 seconds.</p></li><li><h4>No useless versions</h4><p>If the content has not changed, no version is created. A burst of quick saves gives a single version.</p></li><li><h4>Deletions recorded</h4><p>A deleted file keeps its history and can be brought back.</p></li><li><h4>Catching up after a pause</h4><p>Changes made while R&amp;S was closed are recorded when the project is reopened.</p></li><li><h4>Capture now, pause, resume</h4><p>A capture can be forced with F5, and tracking can be paused and resumed at any time.</p></li><li><h4>Sensible defaults</h4><p>Folders such as <code>node_modules</code>, <code>__pycache__</code>, <code>venv</code>, <code>renv</code>, <code>build</code> are left out by default; editor temporary files are always ignored.</p></li><li><h4>Settings per project</h4><p>Extensions, excluded folders, size limit (1 MiB per file by default) and number of files (up to 5,000) can be changed per project.</p></li></ul></section><section class="chap wrap" id="f-memory" aria-labelledby="f-memory-h"><div class="measure"><h3 class="h3" id="f-memory-h">Project memory</h3><p class="body" style="margin-top:14px">The project's history reads like a lab notebook: sessions of work, important moments, notes and a search that goes back in time.</p></div><ul class="fl"><li><h4>Journal by session</h4><p>Versions are grouped into work sessions on a timeline, with the files touched in each one.</p></li><li><h4>Named milestones</h4><p>A milestone marks an important moment (“Figure 3 validated”). It can be used as a date anywhere in R&amp;S.</p></li><li><h4>Notes on versions</h4><p>Any version can carry a note (“run of 12 March, stable”).</p></li><li><h4>Linked renames</h4><p>A renamed file keeps its history when its content is identical.</p></li><li><h4>Search through time</h4><p>Find when a passage of text appeared, changed or disappeared, across all versions, notes and milestones.</p></li><li><h4>Find a file</h4><p>A quick filter in the file list (Ctrl/Cmd+F).</p></li></ul></section><section class="chap wrap" id="f-compare" aria-labelledby="f-compare-h"><div class="chap-head"><div><h3 class="h3" id="f-compare-h">Compare and restore</h3><p class="body">Every past state can be read, compared with today and brought back, without ever losing the current version.</p></div><figure><img class="shot" src="./assets/software/compare-light.webp" alt="Two versions of a script compared side by side" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>Read any version</h4><p>Every recorded version of every tracked file stays readable, with code colouring.</p></li><li><h4>Before and after</h4><p>Two versions side by side, line by line, with changes highlighted.</p></li><li><h4>The project at a date</h4><p>See the whole project as it was at a date or a milestone, and compare it with today.</p></li><li><h4>Compare two dates</h4><p>Everything that changed between two moments, file by file.</p></li><li><h4>Restore a version</h4><p>A file goes back to an earlier version after confirmation. The restoration is itself a new version, so it can be undone.</p></li><li><h4>Restore a whole project</h4><p>Put the project back in its state at a date; newer files are kept.</p></li><li><h4>Export a past state</h4><p>Write the project as it was at a date into a new folder, to rerun or share it.</p></li><li><h4>Safe by design</h4><p>If a file changes while a restoration is being confirmed, the operation is cancelled and nothing is written.</p></li></ul></section><section class="chap wrap" id="f-results" aria-labelledby="f-results-h"><div class="chap-head"><div><h3 class="h3" id="f-results-h">Origin of results</h3><p class="body">For each figure or table, R&amp;S answers the question every reviewer asks: which code produced this?</p></div><figure><img class="shot" src="./assets/software/origin-light.webp" alt="Origin of a figure: scripts at the time it was written" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>20 result formats</h4><p>Images, PDF, tables and scientific data files: PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT and more.</p></li><li><h4>Every write dated</h4><p>Each write of a result receives a date, a size and a SHA-256 fingerprint. The file itself is never copied.</p></li><li><h4>The scripts of that moment</h4><p>For each write: every tracked file as it was, and the scripts changed since the previous write.</p></li><li><h4>Late writes flagged</h4><p>A figure written long after the last change to the scripts is flagged, so that a stale result is not mistaken for a fresh one.</p></li><li><h4>Export the exact state</h4><p>The project as it was when a figure was written can be exported to a new folder.</p></li><li><h4>Session report</h4><p>One self-contained page per session or period: changed files and their differences, notes, milestones and results. Printable to PDF.</p></li></ul></section><section class="chap wrap" id="f-jupyter" aria-labelledby="f-jupyter-h"><div class="chap-head"><div><h3 class="h3" id="f-jupyter-h">Jupyter notebooks</h3><p class="body">Notebooks are read as what they are, a sequence of cells, and not as a block of JSON.</p></div><figure><img class="shot" src="./assets/software/notebook-light.webp" alt="A notebook shown cell by cell" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>Cells view</h4><p>Code and text cells are shown in order, with their type.</p></li><li><h4>Comparison on cells</h4><p>Differences are computed on code and text. Outputs are counted, not compared, so that a re-run does not drown the real changes.</p></li><li><h4>Search in cells</h4><p>Search through time reads the content of cells.</p></li><li><h4>Kept byte for byte</h4><p>The file is stored exactly as saved. The raw JSON remains available.</p></li><li><h4>Assistance without outputs</h4><p>A notebook sent to an AI model goes without its outputs, which may hold data.</p></li></ul></section><section class="chap wrap" id="f-lean" aria-labelledby="f-lean-h"><div class="chap-head"><div><h3 class="h3" id="f-lean-h">Lean 4 proofs</h3><p class="body">AI can now write proofs. A proof only counts once Lean accepts it. R&amp;S checks a Lean file in one click and keeps the result with the exact version checked, whoever wrote it, the researcher or an AI.</p></div><div><span class="lean-mark" aria-hidden="true" style="display:block;-webkit-mask-image:url('./assets/formats/mono/lean.svg');mask-image:url('./assets/formats/mono/lean.svg')"></span><p class="body">Lean is a proof assistant used in mathematics and computer science. When a proof relies on an axiom added in the project, or on <code>native_decide</code>, R&amp;S says so.</p></div></div><ul class="fl"><li><h4>On request only</h4><p>Checking is off by default and allowed project by project. It runs only when the researcher asks.</p></li><li><h4>The researcher's own Lean</h4><p>R&amp;S calls the Lean installed on the computer, with the project's own setup.</p></li><li><h4>Result kept in history</h4><p>Each check is attached to the version it checked, and can be read again later.</p></li></ul><div class="lean-row"><div class="lean-card" style="--c:#1E7A4C"><h4>Verified</h4><p>No error, no sorry, no added axiom: Lean accepted every proof in the file.</p></div><div class="lean-card" style="--c:#8A5300"><h4>Incomplete</h4><p>No error, but a step is still assumed: a sorry, or an axiom added in the project, named with the statements that use it.</p></div><div class="lean-card" style="--c:#B3261E"><h4>Errors</h4><p>Lean rejected the file; its messages are shown with their line.</p></div><div class="lean-card" style="--c:#686D75"><h4>Stopped</h4><p>The check exceeded the project's time limit (120 s by default).</p></div></div></section><section class="chap wrap" id="f-assist" aria-labelledby="f-assist-h"><div class="chap-head"><div><h3 class="h3" id="f-assist-h">AI assistance</h3><p class="body">An assistant that answers questions about the project's history, within limits set by the project and with every request shown before it leaves.</p></div><figure><img class="shot" src="./assets/software/assist-settings-light.webp" alt="Assistance settings: sensitivity level and provider" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>Ask about a version</h4><p>Ask a question about a precise version of a file.</p></li><li><h4>Explain a change</h4><p>In comparison mode, ask what changed and its likely effect on the results.</p></li><li><h4>Summarise a session</h4><p>From the journal, get a summary of the work done in a session.</p></li><li><h4>Suggest a milestone name</h4><p>A short name is proposed; the researcher corrects it before placing the milestone.</p></li><li><h4>Keep an answer</h4><p>An answer can be saved as a note on the version.</p></li><li><h4>Test the connection</h4><p>A fixed message, with nothing from the project, checks address, model and key.</p></li><li><h4>Fixed addresses</h4><p>For named services the address is set by R&amp;S: a key entered for Claude can only go to Anthropic.</p></li><li><h4>See, confirm, record</h4><p>Exact request shown, secrets to confirm by typing, every sending logged without its content.</p></li><li><h4>A level per project</h4><p>The project decides where its content may go:</p></li></ul><ol class="levels"><li><b>0</b><h4>Disabled</h4><p>Nothing is ever sent. The default.</p></li><li><b>1</b><h4>Local</h4><p>Only a model installed on the computer. Nothing leaves it.</p></li><li><b>2</b><h4>Local or Mistral AI</h4><p>Adds Mistral AI, a French company.</p></li><li><b>3</b><h4>Any provider</h4><p>Adds ChatGPT, Claude, Gemini or another compatible service.</p></li></ol></section><section class="chap wrap" id="f-protect" aria-labelledby="f-protect-h"><div class="chap-head"><div><h3 class="h3" id="f-protect-h">Protection of the history</h3><p class="body">The history contains unpublished work. It can be encrypted, cleaned of a secret and checked for damage.</p></div><figure><img class="shot" src="./assets/software/assist-preview-light.webp" alt="The exact request shown before sending" width="1800" height="884" loading="lazy"><figcaption class="shot-cap">Real screen, fictitious data.</figcaption></figure></div><ul class="fl"><li><h4>Passphrase encryption</h4><p>A passphrase of at least 10 characters encrypts all content (XChaCha20-Poly1305, key derived by Argon2id).</p></li><li><h4>Recovery code</h4><p>A recovery code of 8 groups of 4 characters is shown once, to be kept on paper.</p></li><li><h4>Locked until unlocked</h4><p>Without the passphrase, file names and dates stay visible but no content can be read, and capture waits.</p></li><li><h4>Change the passphrase</h4><p>The passphrase can be changed, or reset with the recovery code.</p></li><li><h4>Erase a content</h4><p>A secret is removed from every version that holds it, even in other projects, after typing ERASE. Versions remain, marked as erased.</p></li><li><h4>Integrity check</h4><p>A command checks that every stored content still matches its fingerprint.</p></li></ul></section><section class="chap wrap" id="f-keep" aria-labelledby="f-keep-h"><div class="measure"><h3 class="h3" id="f-keep-h">Space, retention and export</h3><p class="body" style="margin-top:14px">The history stays light and always leaves with the lab.</p></div><ul class="fl"><li><h4>Space used</h4><p>See how much space the history takes, project by project.</p></li><li><h4>Retention rules</h4><p>Thin older versions with a rule, for example: everything for 30 days, then one a day, then one a week. Only on request, after a preview; no rule by default.</p></li><li><h4>Open export</h4><p>One file per version, laid out like the project, with <code>index.csv</code>, <code>index.json</code> and a README. Readable without R&amp;S.</p></li><li><h4>Stored outside the project</h4><p>The history lives in the user's account, never inside the work folders.</p></li></ul></section><section class="chap wrap" id="f-daily" aria-labelledby="f-daily-h"><div class="measure"><h3 class="h3" id="f-daily-h">Daily use</h3><p class="body" style="margin-top:14px">Details that make the software pleasant to use every day.</p></div><ul class="fl"><li><h4>Light and dark themes</h4><p>With colours in the code.</p></li><li><h4>Keyboard first</h4><p>Shortcuts for every common action: compare (Ctrl/Cmd+D), journal (Ctrl/Cmd+J), search (Ctrl/Cmd+Shift+F), milestone (Ctrl/Cmd+Shift+M).</p></li><li><h4>Built-in help</h4><p>A quick reference with F1, and messages that say what to do.</p></li><li><h4>Interface in French</h4><p>Menus, messages and help are in French.</p></li><li><h4>Command line</h4><p><code>rs-cli</code> uses the same history: session report, encryption, retention, log of AI sendings, space used.</p></li><li><h4>Three systems, one behaviour</h4><p>Linux, Windows and macOS, built and tested automatically on each change.</p></li></ul></section>
+<section class="band" style="background:var(--mist)" id="deployment" aria-labelledby="dep-h">
+  <div class="wrap">
+    <h2 class="h2 measure" id="dep-h">Deployment in an institution</h2>
+    <p class="body measure" style="margin-top:18px">No migration is required. We work with the team to decide where agents act and where human review is mandatory; adoption then proceeds one project at a time.</p>
+    <ol class="deploy"><li><b>1</b><h3>Research architecture</h3><p>Mapping the team's research processes with them.</p><ul><li>Roles and limits of agents</li><li>Supervision and validation rules</li></ul></li><li><b>2</b><h3>Software deployment</h3><p>Installed in the institution's environment and connected through defined interfaces.</p><ul><li>Connectors to existing tools and data</li><li>Access control under internal policy</li></ul></li><li><b>3</b><h3>Scientific adoption</h3><p>Researchers learn to supervise agents, read research traces and validate results.</p><ul><li>Pilot projects first</li><li>Ongoing support after deployment</li></ul></li></ol>
+    <div class="two">
+      <div class="box"><h3>Stays in place</h3><ul><li>Compute clusters and HPC allocations</li><li>Data warehouses and lab information systems</li><li>Scientific software and in-house code</li><li>Review and publication procedures</li></ul></div>
+      <div class="box accent"><h3>Added by R&amp;S</h3><ul><li>Coordinated research agents</li><li>Supervision interface</li><li>Persistent research memory</li><li>Verification and traceability of results</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="band wrap" id="vision" aria-labelledby="vis-h">
+  <div class="side">
+    <h2 class="h2" id="vis-h">Towards an independent research lab</h2>
+    <div class="prose body" style="color:var(--ink-2)">
+      <p>In the long run, R&amp;S intends to found its own laboratory of fundamental research, carried out with supervised AI systems. The infrastructure built for partner institutions would be its first instrument.</p>
+      <p>The lab would apply to its own work the standards the infrastructure is built to enforce: documented methods, traceable results and human review before publication.</p>
+    </div>
+  </div>
+</section>
+<section class="dark band" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <h2 class="h2 measure" id="ct-h">Preparing your lab for AI, at your own pace.</h2>
+    <p class="body measure" style="margin-top:18px">We want to talk with teams who are asking these questions today.</p>
+    <div class="who">
+      <div><h3>Researchers</h3><p>Who already use AI and want to keep track of what it does.</p></div>
+      <div><h3>Institutions</h3><p>Labs, institutes and R&amp;D departments that want to frame its use.</p></div>
+      <div><h3>Technical partners</h3><p>Scientific computing, research software, AI infrastructure.</p></div>
+    </div>
+    <div class="mail">
+      <a class="btn btn--light" href="mailto:aboulkerjoseph@gmail.com">aboulkerjoseph@gmail.com</a>
+      <button class="btn btn--ghost" type="button" id="copy-mail" data-mail="aboulkerjoseph@gmail.com" data-done="Address copied." hidden>Copy the address</button>
+      <a class="btn btn--ghost" href="./docs/presentation/RS-dossier.pdf">Presentation (PDF)</a>
+      <span class="copied" id="copy-done" role="status"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>R&amp;S — Research &amp; Supervision · France · Founded in 2026</span>
+    <span><a href="#top">Back to top</a> · <a href="./fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></span>
+  </div>
+</footer>
+<script src="./site.js?v=20261215-6"></script>
 </body>
 </html>
