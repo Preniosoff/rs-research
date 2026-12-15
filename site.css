@@ -47,7 +47,7 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 .skip:focus { left: 8px; }
 
 .serif { font-family: var(--serif); font-weight: 400; }
-.h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.015em; max-width: 1050px; }
+.h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 5vw, 68px); line-height: 1.04; letter-spacing: -0.015em; max-width: 1050px; }
 .h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; }
 .h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
 .lead { font-size: 19px; line-height: 1.6; color: var(--ink-2); }
@@ -108,15 +108,22 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 
 /* Hero */
 .hero { padding-top: 96px; padding-bottom: 80px; }
-.hero-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 48px; align-items: center; }
-/* The title may run under the right column; the logo sits centred on the column of the buttons below. */
-.hero-top .h1 { grid-row: 1; grid-column: 1 / -1; }
-.hero-top .lockup { grid-row: 1; grid-column: 2; justify-self: center; }
+/* Hero: title over the full width, lead below; the right column holds the logo and the buttons,
+   and the logo is centred on the gap between the two buttons (equal-width buttons). */
+.hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto auto; column-gap: 48px; row-gap: 40px; }
+.hero-grid .h1 { grid-row: 1; grid-column: 1 / -1; align-self: center; }
+.hero-grid .lead { grid-row: 2; grid-column: 1; align-self: end; }
+.hero-side { grid-row: 1 / 3; grid-column: 2; justify-self: start; display: grid; grid-template-rows: subgrid; }
+.hero-side .lockup { grid-row: 1; align-self: center; justify-self: center; }
+.hero-side .btns { grid-row: 2; align-self: end; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.hero-side .btns .btn { justify-content: center; }
+@supports not (grid-template-rows: subgrid) {
+  .hero-side { display: flex; flex-direction: column; justify-content: space-between; align-items: center; row-gap: 40px; }
+}
 .lockup { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .emblem { width: clamp(150px, 15vw, 210px); height: auto; }
 .lockup-name { margin: 22px 0 0; font-family: var(--serif); font-size: clamp(34px, 3.4vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
 .lockup-sub { margin: 10px 0 0; font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.hero-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: end; margin-top: 40px; }
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-top: 72px; border-top: 2px solid var(--ink); }
 .pillar { display: block; padding-top: 20px; text-decoration: none; }
 .pillar b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.2; }
@@ -269,9 +276,12 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--mist)
   .js .nav { padding-left: 20px; padding-right: 20px; }
   .band { padding-top: 72px; padding-bottom: 72px; }
   .hero { padding-top: 56px; padding-bottom: 56px; }
-  .hero-top { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .hero-grid { grid-template-columns: minmax(0,1fr); row-gap: 28px; }
+  .hero-grid .lead, .hero-side { grid-row: auto; grid-column: 1; }
+  .hero-side { display: block; }
+  .hero-side .btns { display: flex; }
   .lockup { display: none; }
-  .hero-row, .side, .chap-head, .two, .mock-app { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .side, .chap-head, .two, .mock-app { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .pillars, .steps3, .deploy, .who { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .figs-grid, .fl, .lean-row, .levels { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .steps6 { grid-template-columns: repeat(2, minmax(0,1fr)); }

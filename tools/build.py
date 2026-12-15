@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-16"
+V = "20261215-17"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -214,7 +214,7 @@ def page():
   <meta property="og:title" content="%(ogt)s">
   <meta property="og:description" content="%(desc)s">
   <meta property="og:url" content="%(url)s">
-  <meta property="og:image" content="%(base)sassets/og-card-en.png">
+  <meta property="og:image" content="%(base)sassets/og-card-en.png?v=%(v)s">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="R&amp;S — Research &amp; Supervision">
@@ -223,7 +223,7 @@ def page():
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="%(ogt)s">
   <meta name="twitter:description" content="%(desc)s">
-  <meta name="twitter:image" content="%(base)sassets/og-card-en.png">
+  <meta name="twitter:image" content="%(base)sassets/og-card-en.png?v=%(v)s">
   <link rel="icon" type="image/svg+xml" href="%(p)sfavicon.svg">
   <link rel="apple-touch-icon" href="%(p)sassets/logo-linkedin.png">
   <link rel="preload" href="%(p)sassets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -284,10 +284,13 @@ def page():
     # Hero
     h.append('''
 <section class="hero wrap" id="top">
-  <div class="hero-top"><h1 class="h1">%s</h1><div class="lockup"><img class="emblem only-light" src="%sassets/emblem.svg" alt="" width="216" height="228"><img class="emblem only-dark" src="%sassets/emblem-dark.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div></div>
-  <div class="hero-row">
+  <div class="hero-grid">
+    <h1 class="h1">%s</h1>
     <p class="lead">%s</p>
-    <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
+    <div class="hero-side">
+      <div class="lockup"><img class="emblem only-light" src="%sassets/emblem.svg" alt="" width="216" height="228"><img class="emblem only-dark" src="%sassets/emblem-dark.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div>
+      <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
+    </div>
   </div>
   <div class="pillars">
     <a class="pillar" href="#sobriety"><b>%s</b><span>%s</span></a>
@@ -297,10 +300,10 @@ def page():
 </section>''' % (
         t("Master AI,<br> master research.",
           "Maîtriser l'IA,<br> maîtriser la recherche."),
-        p,
-        p,
         t("AI is changing research whether we like it or not. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
           "L'IA transforme la recherche, qu'on le veuille ou non. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
+        p,
+        p,
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
         t("Sobriety", "Sobriété"), t("AI where it helps, with the lightest means.", "L'IA quand elle sert, avec les moyens les plus légers."),
         t("Security", "Sécurité"), t("Nothing leaves the lab without being seen.", "Rien ne sort du laboratoire sans avoir été vu."),
