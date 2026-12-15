@@ -34,7 +34,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./assets/logo-linkedin.png">
   <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261215-2">
+  <link rel="stylesheet" href="./styles.css?v=20261215-3">
   <script>
     document.documentElement.classList.add('js');
     (function () {
@@ -398,6 +398,75 @@
           </div>
         </section>
 
+        <section class="lean lean--jupyter reveal" id="jupyter" aria-labelledby="jupyter-title">
+          <div class="lean-head">
+            <p class="lean-badge"><span class="lean-dot" aria-hidden="true"></span>Available<span class="lean-badge-sep" aria-hidden="true">·</span><span class="lean-mark lean-mark--jupyter" aria-hidden="true"></span>Jupyter</p>
+            <h3 class="lean-title" id="jupyter-title">Jupyter is available.</h3>
+            <p class="lean-lead">A notebook is saved as JSON, where outputs and execution counters bury the change that matters. R&amp;S reads notebooks cell by cell, so each version shows what changed in the code and the text.</p>
+          </div>
+          <dl class="lean-outcomes" aria-label="What R&amp;S does with a notebook">
+            <div class="lean-outcome"><dt>Cells</dt><dd>Each version shown cell by cell: kind, execution counter, code coloured by the kernel language. Outputs are counted, never shown.</dd></div>
+            <div class="lean-outcome"><dt>Compare</dt><dd>Two versions compared on their cells. The JSON as recorded, outputs included, stays one click away.</dd></div>
+            <div class="lean-outcome"><dt>Search</dt><dd>Search through time reads the cells; a match points to the line of the cell source.</dd></div>
+            <div class="lean-outcome"><dt>Assistance</dt><dd>The AI assistant receives the cells without their outputs, after the usual check of the request.</dd></div>
+          </dl>
+          <div class="lean-cols">
+            <div class="lean-col">
+              <h4 class="lean-col-title">Its role in R&amp;S</h4>
+              <p>Notebooks mix code, text and results in one file. Read by cells, each change can be reviewed like a script, whoever made it: the researcher or an AI coding assistant.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">How it runs</h4>
+              <p>Notebooks (nbformat 4) are tracked like any other file and stored byte for byte: a restore or an export gives back the exact file. R&amp;S never runs a notebook or its kernel.</p>
+            </div>
+            <div class="lean-col">
+              <h4 class="lean-col-title">With results</h4>
+              <p>A figure or table that the notebook saves to a file is a result like any other: each write is linked to the notebook and the scripts as they were at that moment.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="tools reveal" id="tools">
+          <div class="tools-head">
+            <h3 class="sub-title">Your tools, in R&amp;S</h3>
+            <p class="muted-copy">What R&amp;S does today with the files of the most used research tools. Every tool also gets the automatic history, comparison, search through time and controlled AI assistance. R&amp;S never runs their code.</p>
+          </div>
+          <ul class="tool-list" aria-label="Research tools">
+            <li class="tool format--tint" data-color="dark" style="--hc-d:#3776AB;--hc-l:#3776AB">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/python.svg')"></span><img class="format-color" src="./assets/formats/python.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Python</span><span class="format-ext">.py</span></div>
+              <p>Scripts tracked as they are edited. A figure saved with Matplotlib (PNG, PDF, SVG) or a table written as CSV, Parquet, HDF5 or NumPy is a result, linked to the scripts as they were when it was written.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/r.svg')"></span><img class="format-color" src="./assets/formats/r.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">R</span><span class="format-ext">.r · .rmd</span></div>
+              <p>Scripts and R Markdown tracked, whether edited in RStudio or elsewhere. Plots saved with ggsave, CSV tables and .rds objects are results linked to the scripts of that moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/matlab.svg')"></span><img class="format-color" src="./assets/formats/matlab.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">MATLAB</span><span class="format-ext">.m</span></div>
+              <p>Scripts and functions tracked. Figures exported as PNG, PDF or EPS and .mat files are results: for each write, R&amp;S shows the .m files as they were.</p>
+            </li>
+            <li class="tool format--tint" style="--hc-d:#1C659A;--hc-l:#1A5F91">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/stata.svg')"></span></span><span class="format-name">Stata</span><span class="format-ext">.do</span></div>
+              <p>Do-files tracked. Graphs exported as PNG, PDF or EPS and tables written as CSV or Excel are results linked to the do-files of that moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/julia.svg')"></span><img class="format-color" src="./assets/formats/julia.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Julia</span><span class="format-ext">.jl</span></div>
+              <p>Scripts tracked. Figures, and data written as CSV, HDF5 or NetCDF, are results linked to the scripts that were current when they were written.</p>
+            </li>
+            <li class="tool format--tint" style="--hc-d:#008080;--hc-l:#008080">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/latex.svg')"></span></span><span class="format-name">LaTeX</span><span class="format-ext">.tex</span></div>
+              <p>Sources tracked; comparison and search work line by line on the text. The PDF produced by a compilation is a result linked to the sources of that moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/quarto.svg')"></span><img class="format-color" src="./assets/formats/quarto.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">Quarto</span><span class="format-ext">.qmd</span></div>
+              <p>Documents tracked as text, like R Markdown. A PDF render is a result linked to the documents and scripts of that moment.</p>
+            </li>
+            <li class="tool">
+              <div class="tool-head"><span class="format-icon" aria-hidden="true"><span class="format-mask" style="--logo:url('./assets/formats/mono/cplusplus.svg')"></span><img class="format-color" src="./assets/formats/cplusplus.svg" alt="" width="28" height="28" loading="lazy"></span><span class="format-name">C, C++, Fortran</span><span class="format-ext">.c · .cpp · .f90</span></div>
+              <p>Sources and headers tracked, not compiled programs. Output files written in a recognised format are results linked to the sources of that moment.</p>
+            </li>
+          </ul>
+        </div>
+
         <div class="levels reveal">
           <div class="levels-head">
             <h3 class="sub-title">AI assistance, under the researcher's control</h3>
@@ -710,6 +779,6 @@
     </div>
   </footer>
 
-  <script defer src="./script.js?v=20261215-2"></script>
+  <script defer src="./script.js?v=20261215-3"></script>
 </body>
 </html>
