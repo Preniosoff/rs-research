@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261215-17"
+V = "20261215-18"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -288,7 +288,7 @@ def page():
     <h1 class="h1">%s</h1>
     <p class="lead">%s</p>
     <div class="hero-side">
-      <div class="lockup"><img class="emblem only-light" src="%sassets/emblem.svg" alt="" width="216" height="228"><img class="emblem only-dark" src="%sassets/emblem-dark.svg" alt="" width="216" height="228"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div>
+      <div class="lockup"><img class="emblem only-light" src="%sassets/emblem.svg" alt="" width="216" height="228"><img class="emblem only-dark" src="%sassets/emblem-dark.svg" alt="" width="216" height="228"><div class="lockup-text"><p class="lockup-name" aria-hidden="true">R&amp;S</p><p class="lockup-sub" aria-hidden="true">Research &amp; Supervision</p></div></div>
       <div class="btns"><a class="btn btn--dark" href="#stakes">%s</a><a class="btn btn--line" href="#software">%s</a></div>
     </div>
   </div>
