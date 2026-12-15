@@ -214,7 +214,7 @@ def page():
   <meta property="og:title" content="%(ogt)s">
   <meta property="og:description" content="%(desc)s">
   <meta property="og:url" content="%(url)s">
-  <meta property="og:image" content="%(base)sassets/og-card-%(lang)s.png">
+  <meta property="og:image" content="%(base)sassets/og-card-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="R&amp;S — Research &amp; Supervision">
@@ -223,7 +223,7 @@ def page():
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="%(ogt)s">
   <meta name="twitter:description" content="%(desc)s">
-  <meta name="twitter:image" content="%(base)sassets/og-card-%(lang)s.png">
+  <meta name="twitter:image" content="%(base)sassets/og-card-en.png">
   <link rel="icon" type="image/svg+xml" href="%(p)sfavicon.svg">
   <link rel="apple-touch-icon" href="%(p)sassets/logo-linkedin.png">
   <link rel="preload" href="%(p)sassets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
