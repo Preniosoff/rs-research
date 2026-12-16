@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261216-5"
+V = "20261216-6"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -159,7 +159,7 @@ def shot(img, alt, cap=None):
     w, h = SHOT_SIZES.get(base, (1800, 884))
     s = '<figure>'
     for mode in ("light", "dark"):
-        s += '<img class="shot only-%s" src="%sassets/software/%s-%s.webp" alt="%s" width="%d" height="%d" loading="lazy">' % (mode, P(), base, mode, t(*alt), w, h)
+        s += '<img class="shot only-%s" src="%sassets/software/%s-%s.webp?v=%s" alt="%s" width="%d" height="%d" loading="lazy">' % (mode, P(), base, mode, V, t(*alt), w, h)
     if cap:
         s += '<figcaption class="shot-cap">%s</figcaption>' % t(*cap)
     return s + '</figure>'
@@ -753,7 +753,7 @@ def page():
     <div class="mail">
       <a class="btn btn--light" href="mailto:%s">%s</a>
       <button class="btn btn--ghost" type="button" id="copy-mail" data-mail="%s" data-done="%s" hidden>%s</button>
-      <a class="btn btn--ghost" href="%sdocs/presentation/RS-dossier.pdf">%s</a>
+      <a class="btn btn--ghost" href="%sdocs/presentation/RS-dossier.pdf?v=%s">%s</a>
       <span class="copied" id="copy-done" role="status"></span>
     </div>
   </div>
@@ -774,7 +774,7 @@ def page():
        t("Institutions", "Institutions"), t("Labs, institutes and R&amp;D departments that want to frame its use.", "Laboratoires, instituts et départements de R&amp;D qui veulent encadrer son usage."),
        t("Technical partners", "Partenaires techniques"), t("Scientific computing, research software, AI infrastructure.", "Calcul scientifique, logiciel de recherche, infrastructure d'IA."),
        MAIL, MAIL, MAIL, t("Address copied.", "Adresse copiée."), t("Copy the address", "Copier l'adresse"),
-       p, t("Presentation (PDF)", "Présentation (PDF)"),
+       p, V, t("Presentation (PDF)", "Présentation (PDF)"),
        t("France · Founded in 2026", "France · Fondée en 2026"),
        t("Back to top", "Haut de page"), other, t("fr", "en"), t("fr", "en"), t("fr", "en"), t("Français", "English"),
        p, V))
