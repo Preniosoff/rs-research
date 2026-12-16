@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261216-1"
+V = "20261216-2"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -328,7 +328,7 @@ def page():
     <h2 class="h2" id="figs-h">%s</h2>
     <div class="figs-grid">%s</div>
   </div>
-</section>''' % (t("R&amp;S in figures", "R&amp;S en chiffres"),
+</section>''' % (t("R&amp;S in numbers", "R&amp;S en chiffres"),
                   "".join('<div class="fig"><b>%s</b><span>%s</span></div>' % (n, t(*d)) for n, d in figs)))
 
     # Stakes
@@ -400,8 +400,8 @@ def page():
           "Chaque étape s'appuie sur la précédente. Une équipe peut s'arrêter à celle qui lui convient."),
         t("In the software", "Dans le logiciel"),
         t("Keep the memory", "Garder la mémoire"),
-        t("Every version of the work is kept, with the state of the scripts when each figure was written. Everything else rests on this: you cannot supervise what you cannot see.",
-          "Toutes les versions du travail sont conservées, avec l'état des scripts au moment où chaque figure est écrite. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas."),
+        t("Every version of the work is kept, with the state of the scripts when each result file was written. Everything else rests on this: you cannot supervise what you cannot see.",
+          "Toutes les versions du travail sont conservées, avec l'état des scripts au moment où chaque fichier de résultat est écrit. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas."),
         t("In the software", "Dans le logiciel"),
         t("Frame the assistance", "Encadrer l'assistance"),
         t("Researchers ask questions to an AI model chosen by the lab, and see every request before it leaves.",
@@ -521,7 +521,7 @@ def page():
           "R&amp;S ne remplace pas les outils de la recherche. Il les relie : langages, notebooks, fichiers de résultats, éditeurs, modèles d'IA et systèmes. Chaque logo mène au site officiel de l'outil."),
         t("Languages", "Langages"), t("Scripts are tracked version by version, with side-by-side comparison and search through time.", "Les scripts sont suivis version par version, avec comparaison côte à côte et recherche dans le temps."), logos(G_CODE),
         t("Documents, notebooks and settings", "Documents, notebooks et réglages"), t("Notebooks are read cell by cell; documents and configuration files are tracked like scripts.", "Les notebooks se lisent cellule par cellule ; documents et fichiers de configuration sont suivis comme les scripts."), logos(G_DOCS),
-        t("Results", "Résultats"), t("Figures and tables are never copied. Each write is dated, fingerprinted and linked to the state of the scripts at that moment.", "Figures et tableaux ne sont jamais copiés. Chaque écriture est datée, reçoit une empreinte et reste reliée à l'état des scripts à ce moment."), logos(G_RES),
+        t("Results", "Résultats"), t("Result files (graphs, tables, data) are never copied. Each write is dated, fingerprinted and linked to the state of the scripts at that moment.", "Les fichiers de résultats (graphiques, tableaux, données) ne sont jamais copiés. Chaque écriture est datée, reçoit une empreinte et reste reliée à l'état des scripts à ce moment."), logos(G_RES),
         t("Editors", "Éditeurs"), t("R&amp;S watches the project folder, not an editor. Researchers keep working where they already work.", "R&amp;S surveille le dossier du projet, pas un éditeur. Les chercheurs continuent de travailler là où ils travaillent déjà."), logos(G_EDIT),
         t("AI models", "Modèles d'IA"), t("From a model on the computer to an online service, within the level allowed for the project.", "Du modèle installé sur l'ordinateur au service en ligne, dans la limite du niveau permis pour le projet."), logos(G_AI),
         t("Operating systems", "Systèmes"), t("The same software, built and tested on all three systems.", "Le même logiciel, compilé et testé sur les trois systèmes."), logos(G_SYS),
@@ -568,7 +568,7 @@ def page():
         None,
         [
             (("Journal by session", "Journal par séance"), ("Versions are grouped into work sessions on a timeline, with the files touched in each one.", "Les versions sont regroupées en séances de travail sur un fil chronologique, avec les fichiers touchés à chaque fois.")),
-            (("Named milestones", "Repères nommés"), ("A milestone marks an important moment (“Figure 3 validated”). It can be used as a date anywhere in R&amp;S.", "Un repère marque un moment important (« Figure 3 validée »). Il sert de date partout dans R&amp;S.")),
+            (("Named milestones", "Repères nommés"), ("A milestone marks an important moment (“Energy graph validated”). It can be used as a date anywhere in R&amp;S.", "Un repère marque un moment important (« Graphique d'énergie validé »). Il sert de date partout dans R&amp;S.")),
             (("Notes on versions", "Notes sur les versions"), ("Any version can carry a note (“run of 12 March, stable”).", "Chaque version peut porter une note (« run du 12 mars, stable »).")),
             (("Linked renames", "Renommages reliés"), ("A renamed file keeps its history when its content is identical.", "Un fichier renommé garde son histoire quand son contenu est identique.")),
             (("Search through time", "Recherche dans le temps"), ("Find when a passage of text appeared, changed or disappeared, across all versions, notes and milestones.", "Retrouver quand un passage de texte est apparu, a changé ou a disparu, dans toutes les versions, les notes et les repères.")),
@@ -591,15 +591,15 @@ def page():
         ]))
 
     h.append(chapter("f-results", ("Origin of results", "Origine des résultats"),
-        ("For each figure or table, R&amp;S shows the state of the scripts when it was written, and what had just changed. It is a strong clue to the code that produced it, not a proof: R&amp;S does not run the code.",
-         "Pour chaque figure ou tableau, R&amp;S montre l'état des scripts au moment de son écriture, et ce qui venait de changer. C'est un indice solide sur le code qui l'a produit, pas une preuve : R&amp;S n'exécute pas le code."),
-        shot("origin-light", ("Origin of a figure: scripts at the time it was written", "Origine d'une figure : les scripts au moment de son écriture"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+        ("For each result file a script writes (graph, table, data), R&amp;S shows the state of the scripts when it was written, and what had just changed. It is a strong clue to the code that produced it, not a proof: R&amp;S does not run the code.",
+         "Pour chaque fichier de résultat écrit par un script (graphique, tableau, données), R&amp;S montre l'état des scripts au moment de son écriture, et ce qui venait de changer. C'est un indice solide sur le code qui l'a produit, pas une preuve : R&amp;S n'exécute pas le code."),
+        shot("origin-light", ("Origin of a result: scripts at the time it was written", "Origine d'un résultat : les scripts au moment de son écriture"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
         [
             (("20 result formats", "20 formats de résultats"), ("Images, PDF, tables and scientific data files: PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT and more.", "Images, PDF, tableaux et fichiers de données scientifiques : PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT et d'autres.")),
             (("Every write dated", "Chaque écriture datée"), ("Each write of a result receives a date, a size and a SHA-256 fingerprint. The file itself is never copied.", "Chaque écriture d'un résultat reçoit une date, une taille et une empreinte SHA-256. Le fichier lui-même n'est jamais copié.")),
             (("The scripts of that moment", "Les scripts de ce moment"), ("For each write: every tracked file as it was, and the scripts changed since the previous write.", "Pour chaque écriture : chaque fichier suivi tel qu'il était, et les scripts modifiés depuis l'écriture précédente.")),
-            (("Late writes flagged", "Écritures tardives signalées"), ("A figure written long after the last change to the scripts is flagged, so that a stale result is not mistaken for a fresh one.", "Une figure écrite longtemps après la dernière modification des scripts est signalée, pour ne pas prendre un résultat ancien pour un nouveau.")),
-            (("Export the exact state", "Exporter l'état exact"), ("The project as it was when a figure was written can be exported to a new folder.", "Le projet tel qu'il était à l'écriture d'une figure s'exporte dans un nouveau dossier.")),
+            (("Late writes flagged", "Écritures tardives signalées"), ("A result file written long after the last change to the scripts is flagged, so that a stale result is not mistaken for a fresh one.", "Un fichier de résultat écrit longtemps après la dernière modification des scripts est signalé, pour ne pas prendre un résultat ancien pour un nouveau.")),
+            (("Export the exact state", "Exporter l'état exact"), ("The project as it was when a result file was written can be exported to a new folder.", "Le projet tel qu'il était à l'écriture d'un fichier de résultat s'exporte dans un nouveau dossier.")),
             (("Session report", "Rapport de séance"), ("One self-contained page per session or period: changed files and their differences, notes, milestones and results. Printable to PDF.", "Une page autonome par séance ou par période : fichiers modifiés et leurs différences, notes, repères et résultats. Imprimable en PDF.")),
         ]))
 
