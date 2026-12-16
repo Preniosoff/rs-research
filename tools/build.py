@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261216-4"
+V = "20261216-5"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -318,7 +318,7 @@ def page():
         ("6", ("AI providers to choose from, including a model on the computer itself", "fournisseurs d'IA au choix, dont un modèle sur l'ordinateur même")),
         ("4", ("sensitivity levels, chosen project by project", "niveaux de sensibilité, choisis projet par projet")),
         ("3", ("operating systems: Linux, Windows and macOS", "systèmes : Linux, Windows et macOS")),
-        ("180", ("automated tests run on every change", "tests automatiques à chaque modification")),
+        ("181", ("automated tests run on every change", "tests automatiques à chaque modification")),
         ("0", ("network connections made by the core on its own", "connexion réseau ouverte par le cœur de lui-même")),
         ("1 s", ("between a save and the new version, adjustable", "entre un enregistrement et la nouvelle version, réglable")),
     ]
