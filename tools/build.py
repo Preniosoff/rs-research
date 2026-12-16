@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261216-2"
+V = "20261216-4"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -152,7 +152,7 @@ def fl(items):
     return '<ul class="fl">' + "".join('<li><h4>%s</h4><p>%s</p></li>' % (t(*h), t(*p)) for h, p in items) + '</ul>'
 
 # Pixel size of each screenshot pair in assets/software (light and dark are the same size).
-SHOT_SIZES = {"assist-settings": (1280, 1416), "assist-preview": (1280, 944)}
+SHOT_SIZES = {"assist-settings": (1280, 1512), "assist-preview": (1280, 1000)}
 
 def shot(img, alt, cap=None):
     base = img[:-len("-light")]

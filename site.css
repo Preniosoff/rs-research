@@ -174,29 +174,31 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 
 /* Supervision mock-up */
 .mock { margin-top: 72px; }
-.mock-win { border: 1px solid var(--line-2); background: #fff; box-shadow: 0 30px 60px rgba(20,22,26,0.12); font-size: 14px; line-height: 1.5; }
-.mock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #F7F8F9; }
+.mock-win { border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px rgba(20,22,26,0.12); font-size: 14px; line-height: 1.5; }
+.mock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+.mock-bar b { font-family: var(--serif); font-size: 17px; font-weight: 500; }
 .mock-bar .live { margin-left: auto; font-family: var(--mono); font-size: 12px; color: #1E7A4C; }
 .mock-app { display: grid; grid-template-columns: 240px minmax(0,1fr) 320px; }
-.mock-col { padding: 14px; display: flex; flex-direction: column; gap: 6px; background: #FBFBFC; }
+.mock-col { padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; background: #F6F7F8; }
 .mock-col:first-child { border-right: 1px solid var(--line); }
 .mock-col:last-child { border-left: 1px solid var(--line); gap: 10px; }
-.mock-main { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
-.mock-h { font-weight: 600; color: var(--ink-2); }
-.mock-item { padding: 8px; }
-.mock-item.on { background: #E9EEF3; }
+.mock-main { padding: 22px 26px; display: flex; flex-direction: column; gap: 12px; }
+.mock-main > div:first-child > p:first-child { font-family: var(--serif); font-weight: 500 !important; font-size: 21px !important; letter-spacing: -0.01em; }
+.mock-h { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 0 6px 4px; }
+.mock-item { padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; }
+.mock-item.on { background: #fff; border-color: var(--line); box-shadow: 0 1px 2px rgba(20,22,26,0.05); }
 .mock-item p { font-weight: 500; }
 .mock-item small { display: block; font-size: 14px; }
 .ok { color: #1E7A4C; } .wait { color: #8A5300; } .muted { color: var(--ink-3); }
-.mock-step { border-left: 2px solid #C9CDD3; padding-left: 10px; }
+.mock-step { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
 .mock-step b { display: block; }
 .mock-step span, .mock-main .goal { color: var(--ink-2); }
 .mock-note { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-.mock-card { border: 1px solid var(--line-2); background: #fff; padding: 10px; }
+.mock-card { border: 1px solid var(--line-2); border-radius: 12px; background: #fff; padding: 12px 14px; }
 .mock-card b { display: block; }
 .mock-card .src { margin-top: 6px; color: var(--ink-2); }
 .mock-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.mock-btns span { border: 1px solid #C9CDD3; padding: 6px 8px; }
+.mock-btns span { border: 1px solid #C9CDD3; border-radius: 8px; padding: 6px 10px; }
 .mock-btns span.go { background: var(--ink); border-color: var(--ink); color: #fff; }
 .cap { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
 
@@ -335,9 +337,9 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--mist)
 [data-theme="dark"] .btn--dark:hover { background: #FFFFFF; color: #0F1114; }
 [data-theme="dark"] .btn--line, [data-theme="dark"] .mock-btns span, [data-theme="dark"] .mock-step { border-color: #454B54; }
 [data-theme="dark"] .mock-win { background: #15181C; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
-[data-theme="dark"] .mock-bar { background: #1B1E23; }
+[data-theme="dark"] .mock-bar { background: #15181C; }
 [data-theme="dark"] .mock-col { background: #121418; }
-[data-theme="dark"] .mock-item.on { background: #22303D; }
+[data-theme="dark"] .mock-item.on { background: #1B2530; border-color: #2A3A4C; box-shadow: none; }
 [data-theme="dark"] .mock-card, [data-theme="dark"] .lean-card, [data-theme="dark"] .deploy > li, [data-theme="dark"] .box { background: #171A1E; }
 [data-theme="dark"] .ok, [data-theme="dark"] .mock-bar .live { color: #6FCF97; }
 [data-theme="dark"] .wait { color: #E0A84F; }
