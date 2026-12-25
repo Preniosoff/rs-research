@@ -3,7 +3,7 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261225-1"
+V = "20261225-2"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
@@ -161,20 +161,91 @@ def pts(items):
 def fl(items):
     return '<ul class="fl">' + "".join('<li><h4>%s</h4><p>%s</p></li>' % (t(*h), t(*p)) for h, p in items) + '</ul>'
 
-# Pixel size of the screenshots in assets/software (light and dark pairs, all the same size).
-SHOT_SIZE = (1800, 1013)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def shot(img, alt, cap=None):
+def webp_size(path):
+    """Width and height of a lossy WebP file (VP8 chunk), without any dependency."""
+    head = open(path, "rb").read(30)
+    assert head[12:16] == b"VP8 ", path
+    return tuple(int.from_bytes(head[k:k + 2], "little") & 0x3FFF for k in (26, 28))
+
+def shot(img, alt, cap=None, cls=""):
+    """A screenshot in its light and dark versions; `part` is a piece of the window, with round corners."""
     base = img[:-len("-light")]
-    w, h = SHOT_SIZE
-    s = '<figure>'
+    s = '<figure class="%s">' % cls if cls else '<figure>'
     for mode in ("light", "dark"):
         src = "%sassets/software/%s-%s.webp?v=%s" % (P(), base, mode, V)
+        w, h = webp_size(os.path.join(HERE, "assets/software/%s-%s.webp" % (base, mode)))
         s += '<a class="zoom only-%s" href="%s" title="%s"><img class="shot" src="%s" alt="%s" width="%d" height="%d" loading="lazy"></a>' % (
             mode, src, t("See it full size", "Voir en grand"), src, t(*alt), w, h)
     if cap:
         s += '<figcaption class="shot-cap">%s</figcaption>' % t(*cap)
     return s + '</figure>'
+
+# Small diagrams made of text and line icons: they wrap on a phone and follow the theme.
+ICONS = {
+    "doc": "M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6",
+    "ai": "M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+    "ask": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.6v.1",
+    "log": "M5 4h14v16H5ZM9 4v16M12 9h4M12 13h4",
+    "sign": "M4 20h16M5 16l1-4L15 3l3 3-9 9Z",
+    "computer": "M4 5h16v11H4ZM9 20h6M12 16v4",
+    "server": "M4 4h16v7H4ZM4 13h16v7H4ZM8 7.5v.1M8 16.5v.1M12 7.5h5M12 16.5h5",
+    "lab": "M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5M10 11h4",
+    "window": "M3 5h18v14H3ZM3 9h18M8 9v10",
+}
+
+def scheme(rows, cap, arrows=True):
+    o = '<figure class="scheme%s">' % ("" if arrows else " apart")
+    for head, cls, nodes in rows:
+        o += '<div class="row %s">%s<ol>' % (cls, '<p class="row-h">%s</p>' % t(*head) if head else "")
+        for icon, name, text in nodes:
+            if icon in ICONS:
+                pic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % ICONS[icon]
+            elif len(icon) == 1:
+                pic = '<em aria-hidden="true">%s</em>' % icon
+            else:
+                pic = '<i style="-webkit-mask-image:url(\'%s\');mask-image:url(\'%s\')"></i>' % ((P() + "assets/logos/" + icon + ".svg",) * 2)
+            o += '<li>%s<b>%s</b><span>%s</span></li>' % (pic, t(*name), t(*text))
+        o += '</ol></div>'
+    return o + ('<figcaption class="shot-cap">%s</figcaption>' % t(*cap) if cap else "") + '</figure>'
+
+# The world map of the agents. The dots are land (Natural Earth, public domain): one dashed line
+# with round caps draws one dot every ten units. Places, works and percentages are invented.
+PLACES = {
+    "you": (560, 134, ("Your document", "Votre document"), "end", -16, 5),
+    "graphs": (323, 147, ("Graph theory", "Théorie des graphes"), "middle", 0, 30),
+    "harmonic": (815, 278, ("Harmonic analysis", "Analyse harmonique"), "start", 16, 5),
+    "numbers": (993, 189, ("Number theory", "Théorie des nombres"), "start", 16, 5),
+    "dynamics": (392, 424, ("Dynamical systems", "Systèmes dynamiques"), "middle", 0, 30),
+    "chance": (676, 338, ("Probability", "Probabilités"), "start", 16, 5),
+    "optim": (610, 466, ("Optimisation", "Optimisation"), "middle", 0, 30),
+    "geometry": (1045, 466, ("Discrete geometry", "Géométrie discrète"), "middle", 0, 30),
+    "algo": (156, 178, ("Algorithms", "Algorithmes"), "middle", 0, 30),
+}
+LEADS = [("graphs", 85, -70), ("numbers", 60, -90), ("dynamics", 40, -50), ("harmonic", 15, -40)]
+OTHERS = [("algo", "graphs", -30), ("graphs", "dynamics", 60), ("chance", "optim", 30), ("dynamics", "optim", 40),
+          ("optim", "harmonic", 40), ("harmonic", "geometry", -40), ("harmonic", "numbers", -30), ("numbers", "geometry", -40)]
+
+def world_map():
+    def arc(a, b, bend):
+        (x1, y1), (x2, y2) = PLACES[a][:2], PLACES[b][:2]
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2 + bend
+        return "M%d %dQ%d %d %d %d" % (x1, y1, cx, cy, x2, y2), ((x1 + x2) / 4 + cx / 2, (y1 + y2) / 4 + cy / 2)
+    o = ['<svg viewBox="100 12 1060 546" role="img" aria-label="%s"><path class="land" d="%s"/>' % (
+        t("World map: a document linked to works in other countries, each link with its estimated reliability", "Carte du monde : un document relié à des travaux d'autres pays, chaque lien avec sa fiabilité estimée"),
+        open(os.path.join(HERE, "tools/world-dots.txt")).read().strip())]
+    o += ['<path class="other" d="%s"/>' % arc(*link)[0] for link in OTHERS]
+    o += ['<path class="link" style="stroke-width:%.1f" d="%s"/>' % (1.2 + rate / 25, arc("you", to, bend)[0]) for to, rate, bend in LEADS]
+    for key, (x, y, name, anchor, dx, dy) in PLACES.items():
+        o.append('<g class="%s" transform="translate(%d %d)"><path d="M-8 -11H3L8 -6V11H-8Z"/><path class="fold" d="M3 -11V-6H8M-4 -1H4M-4 4H4"/><text x="%d" y="%d" text-anchor="%s">%s</text></g>' % (
+            "work mine" if key == "you" else "work", x, y, dx, dy, anchor, t(*name)))
+    for to, rate, bend in LEADS:
+        x, y = arc("you", to, bend)[1]
+        o.append('<text class="rate" x="%d" y="%d" text-anchor="middle">%d&#160;%%</text>' % (x, y + 6, rate))
+    return '<figure class="map">%s</svg><figcaption class="shot-cap">%s</figcaption></figure>' % ("".join(o), t(
+        "The principle: the thicker the line, the higher the estimated reliability. Places, works and percentages are invented.",
+        "Le principe : plus le trait est épais, plus la fiabilité estimée est élevée. Lieux, travaux et pourcentages sont inventés."))
 
 def chapter(cid, title, intro, image, items, extra=""):
     if image:
@@ -272,6 +343,7 @@ def page():
     <a class="brand" href="#top" aria-label="%(home)s"><img class="brand-mark only-light" src="%(p)sassets/emblem.svg" alt="" width="36" height="38"><img class="brand-mark only-dark" src="%(p)sassets/emblem-dark.svg" alt="" width="36" height="38"><span class="brand-text"><span class="brand-name">R&amp;S</span><span class="brand-sub">Research &amp; Supervision</span></span></a>
     <nav class="nav" id="site-nav" aria-label="%(navl)s">
       <a href="#stakes">%(n1)s</a>
+      <a href="#agents">%(n0)s</a>
       <a href="#sobriety">%(n2)s</a>
       <a href="#security">%(n3)s</a>
       <a href="#sovereignty">%(n4)s</a>
@@ -290,7 +362,7 @@ def page():
 </header>
 <main id="main">''' % dict(skip=t("Skip to content", "Aller au contenu"), home=t("R&amp;S, back to top", "R&amp;S, retour en haut"),
                            wm=WORDMARK, p=p, navl=t("Main", "Principale"), thl=t("Dark mode", "Mode sombre"),
-                           n1=t("The stakes", "L'enjeu"), n2=t("Sobriety", "Sobriété"), n3=t("Security", "Sécurité"),
+                           n1=t("The stakes", "L'enjeu"), n0=t("The agents", "Les agents"), n2=t("Sobriety", "Sobriété"), n3=t("Security", "Sécurité"),
                            n4=t("Sovereignty", "Souveraineté"), n5=t("Ecosystem", "Écosystème"), n6=t("The software", "Le logiciel"),
                            n7=t("Contact us", "Nous contacter"), other=other,
                            olang=t("fr", "en"), olabel=t("Français", "English")))
@@ -314,8 +386,8 @@ def page():
 </section>''' % (
         t("Master AI,<br> master research.",
           "Maîtriser l'IA,<br> maîtriser la recherche."),
-        t("AI is already entering research labs. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher. Its software, R&amp;S Atelier, brings writing, computation, proofs, history and AI together in one window.",
-          "L'IA entre déjà dans les laboratoires. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur. Son logiciel, R&amp;S Atelier, réunit dans une seule fenêtre l'écriture, le calcul, les preuves, l'historique et l'IA."),
+        t("AI is already entering research labs. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher. Its agents weave links between research works and propose leads; the researcher alone decides which ones to explore.",
+          "L'IA entre déjà dans les laboratoires. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur. Ses agents tissent des liens entre les travaux de recherche et proposent des pistes ; le chercheur est seul maître de celles qu'il explore."),
         p,
         p,
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
@@ -355,6 +427,7 @@ def page():
       <p class="strong">%s</p>
     </div>
   </div>
+  <div class="wrap">%s</div>
 </section>''' % (
         t("Why AI worries researchers", "Pourquoi l'IA inquiète les chercheurs"),
         t("AI models read papers, write code and suggest proofs. Many researchers already use them, often alone, with no shared rules and no record of what was done.",
@@ -364,15 +437,87 @@ def page():
         t("Staying away has a cost too. Teams that do without these tools risk falling behind those that use them well.",
           "Se tenir à l'écart a aussi un coût. Les équipes qui s'en passent risquent de prendre du retard sur celles qui s'en servent bien."),
         t("We believe in a gentle transition: drawing on the power of AI without changing the nature of research work, under rules that labs set for themselves.",
-          "Nous pensons qu'il faut une transition douce : profiter de la puissance de l'IA, sans changer la nature du travail de recherche, et avec des règles que les laboratoires fixent eux-mêmes.")))
+          "Nous pensons qu'il faut une transition douce : profiter de la puissance de l'IA, sans changer la nature du travail de recherche, et avec des règles que les laboratoires fixent eux-mêmes."),
+        scheme([
+            (("Alone, without rules", "Seul, sans règle"), "bad", [
+                ("doc", ("A document", "Un document"), ("copied into an online service", "copié dans un service en ligne")),
+                ("ai", ("An unknown model", "Un modèle mal connu"), ("on servers the lab does not control", "sur des serveurs que le laboratoire ne maîtrise pas")),
+                ("ask", ("A result", "Un résultat"), ("hard to check, with no record", "difficile à vérifier, sans trace"))]),
+            (("With R&amp;S", "Avec R&amp;S"), "", [
+                ("doc", ("A document", "Un document"), ("opened by the researcher", "ouvert par le chercheur")),
+                ("ai", ("A chosen model", "Un modèle choisi"), ("on the computer, in the lab or online", "sur l'ordinateur, au laboratoire ou en ligne")),
+                ("log", ("A record", "Une trace"), ("of what was read, and of each version", "de ce qui a été lu, et de chaque version")),
+                ("sign", ("A result", "Un résultat"), ("read again and signed by a researcher", "relu et signé par un chercheur"))])], None)))
 
-    # Transition: four steps, a real screen, then the investigations in preparation
+    # The agents: links between works, their reliability, and who decides
+    h.append('''
+<section class="band wrap" id="agents" aria-labelledby="agents-h">
+  <p class="kicker">%s</p>
+  <h2 class="h2" id="agents-h">%s</h2>
+  <p class="lead measure" style="margin-top:20px">%s</p>
+  <p class="lead measure strong" style="margin-top:14px">%s</p>
+  %s
+  <ol class="flow4">%s</ol>
+  <div class="agents-part">
+    <h3 class="h3">%s</h3>
+    <p class="body measure" style="margin-top:14px">%s</p>
+    <div class="cards2">%s%s</div>
+  </div>
+  <div class="agents-part chap-head" id="agents-choice">
+    <div><h3 class="h3">%s</h3><p class="body">%s</p><ul class="own">%s</ul></div>
+    %s
+  </div>
+  <p class="now"><b>%s</b> %s</p>
+</section>''' % (
+        t("The principle", "Le principe"),
+        t("Linking research across the world", "Relier les recherches du monde entier"),
+        t("Somewhere, a researcher may already hold the tool that another one is missing. They do not publish in the same journals, do not use the same words and have never met. The agents of R&amp;S read the documents opened to them and weave links between these works.",
+          "Quelque part, un chercheur a peut-être déjà l'outil qui manque à un autre. Ils ne publient pas dans les mêmes revues, n'emploient pas les mêmes mots et ne se connaissent pas. Les agents de R&amp;S lisent les documents qu'on leur ouvre et tissent des liens entre ces travaux."),
+        t("They propose leads. The researcher alone decides which ones to explore.",
+          "Ils proposent des pistes. Le chercheur est seul maître de celles qu'il explore."),
+        world_map(),
+        "".join('<li><b>%d</b><h3>%s</h3><p>%s</p></li>' % (i + 1, t(*a), t(*b)) for i, (a, b) in enumerate([
+            (("Open", "Ouvrir"), ("The researcher chooses the documents that the agents may read. Everything is closed at first.",
+                                  "Le chercheur choisit les documents que les agents peuvent lire. Tout est fermé au départ.")),
+            (("Link", "Relier"), ("The agents compare them with the works that other researchers have opened, whatever their country, and propose mathematical links and open leads.",
+                                  "Les agents les comparent aux travaux que d'autres chercheurs ont ouverts, quel que soit leur pays, et proposent des liens mathématiques et des pistes ouvertes.")),
+            (("Test", "Éprouver"), ("A second agent tries to refute each proposal, then searches arXiv in case it is already published. The more cautious of the two estimates becomes its reliability.",
+                                    "Un second agent essaie de réfuter chaque proposition, puis cherche sur arXiv si elle est déjà publiée. La plus prudente des deux estimations devient sa fiabilité.")),
+            (("Decide", "Décider"), ("The researcher explores the lead, keeps it or sets it aside. Nothing is explored in their place.",
+                                     "Le chercheur explore la piste, la garde ou l'écarte. Rien n'est exploré à sa place.")),
+        ])),
+        t("Every lead carries its reliability", "Chaque piste porte sa fiabilité"),
+        t("A percentage, with the reason for it. A link that is almost established and a bold bet do not read the same way, and both can be worth the effort. It is a cautious estimate, not a measurement.",
+          "Un pourcentage, avec sa raison. Un lien presque établi et un pari audacieux ne se lisent pas de la même façon, et les deux peuvent valoir la peine. C'est une estimation prudente, pas une mesure."),
+        shot("link-light", ("A link between two works, with an estimated reliability of 85 %", "Un lien entre deux travaux, avec une fiabilité estimée à 85 %"),
+             ("85&#160;%: an argued link. The calculation is short; it may already be published.",
+              "85 % : un lien argumenté. Le calcul est court ; il est peut-être déjà publié."), "part"),
+        shot("open-lead-light", ("An open lead between two works, with an estimated reliability of 15 %", "Une piste ouverte entre deux travaux, avec une fiabilité estimée à 15 %"),
+             ("15&#160;%: an open lead, risky but of high interest. It is proposed all the same. Real screens; examples written in advance, without AI, with fictitious researchers.",
+              "15 % : une piste ouverte, risquée mais d'un fort intérêt. Elle est proposée quand même. Écrans réels ; exemples rédigés à l'avance, sans IA, avec des chercheurs fictifs."), "part"),
+        t("Only the researcher decides what to explore", "Seul le chercheur décide d'explorer"),
+        t("Each proposal says how the two works meet, why to try, where it may break and how to settle it quickly. The rest belongs to the researcher.",
+          "Chaque proposition dit comment les deux travaux se rejoignent, pourquoi essayer, où cela peut casser et comment trancher vite. La suite appartient au chercheur."),
+        "".join('<li><h4>%s</h4><p>%s</p></li>' % (t(*a), t(*b)) for a, b in [
+            (("Explore, keep or set aside", "Explorer, garder ou écarter"), ("Three buttons under each proposal. A lead becomes a file to work in only when the researcher asks.",
+                                                                              "Trois boutons sous chaque proposition. Une piste ne devient un fichier de travail que si le chercheur le demande.")),
+            (("Change one's mind", "Changer d'avis"), ("A lead set aside can return to the list. The reason given goes to no AI.",
+                                                       "Une piste écartée peut revenir dans la liste. La raison donnée ne part vers aucune IA.")),
+            (("Stay discreet", "Rester discret"), ("Between participants who do not know each other, each learns only that a link exists and with whom. It opens if both authors agree, and their files stay closed.",
+                                                   "Entre participants qui ne se connaissent pas, chacun apprend seulement qu'un lien existe et avec qui. Il s'ouvre si les deux auteurs acceptent, et leurs fichiers restent fermés.")),
+        ]),
+        shot("decide-light", ("The end of a proposal, with three buttons: set aside, keep, work on this lead", "La fin d'une proposition, avec trois boutons : écarter, garder, travailler sur cette piste"),
+             ("The objection, the way to settle it, and the three choices. Real screen, example written in advance.", "L'objection, la façon de trancher, et les trois choix. Écran réel, exemple rédigé à l'avance.")),
+        t("Where it stands.", "Où en est-on."),
+        t("Today the agents compare the works opened to them on one computer or on a lab's common service, and search arXiv. The service that will link labs from several countries is not online yet. More under <a href=\"#f-agents\">Agents and links</a> and <a href=\"#status\">Status and limits</a>.",
+          "Aujourd'hui, les agents comparent les travaux ouverts sur un ordinateur ou sur le service commun d'un laboratoire, et cherchent sur arXiv. Le service qui reliera des laboratoires de plusieurs pays n'est pas encore en ligne. Le détail est dans <a href=\"#f-agents\">Agents et liens</a> et <a href=\"#status\">État et limites</a>.")))
+
+    # Transition: four steps, then the investigations in preparation
     h.append('''
 <section class="band wrap" id="approach" aria-labelledby="approach-h">
   <h2 class="h2 measure" id="approach-h">%s</h2>
   <p class="body measure" style="margin-top:18px">%s</p>
   <ol class="steps4">%s</ol>
-  <div class="wide">%s</div>
   <h3 class="h3" style="margin-top:96px">%s</h3>
   <p class="body measure" style="margin-top:14px">%s</p>
   <ol class="steps6">%s</ol>
@@ -421,9 +566,6 @@ def page():
              ("Agents carry out long investigations. The researcher sets the goal, follows their work and decides what is kept.",
               "Des agents mènent des investigations longues. Le chercheur fixe l'objectif, suit leur travail et décide de ce qui est gardé.")),
         ]),
-        shot("lead-light", ("An open lead proposed between two works, with its estimated reliability", "Une piste ouverte proposée entre deux travaux, avec sa fiabilité estimée"),
-             ("An open lead in R&amp;S Atelier. Real screen, fictitious researchers; this example was written in advance, without AI.",
-              "Une piste ouverte dans R&amp;S Atelier. Écran réel, chercheurs fictifs ; cet exemple a été rédigé à l'avance, sans IA.")),
         t("How a long investigation will unfold", "Comment une investigation longue se déroulera"),
         t("In preparation. Such an investigation will never start on its own, and the researcher will be able to step in at every stage.",
           "En préparation. Une telle investigation ne démarrera jamais seule, et le chercheur pourra intervenir à chaque étape."),
@@ -459,12 +601,13 @@ def page():
     h.append('''
 <section class="green band" id="sobriety" aria-labelledby="sob-h">
   <div class="wrap side">
-    <div><p class="kicker">%s</p><h2 class="h2" id="sob-h">%s</h2><p class="body" style="margin-top:20px">%s</p></div>
+    <div><p class="kicker">%s</p><h2 class="h2" id="sob-h">%s</h2><p class="body" style="margin-top:20px">%s</p>%s</div>
     %s
   </div>
 </section>''' % (t("1 · Sobriety", "1 · Sobriété"), t("Less AI, better placed", "Moins d'IA, mieux placée"),
                   t("An AI model uses computing power, energy and money. It belongs only where it adds something. R&amp;S is designed to be called rarely, deliberately, and with the smallest model that does the job.",
                     "Un modèle d'IA consomme du calcul, de l'énergie et de l'argent. Il n'a sa place que là où il apporte quelque chose. R&amp;S est conçu pour qu'on l'appelle rarement, à bon escient, et avec le plus petit modèle qui suffit."),
+                  shot("budget-light", ('The monthly limits of the agents, in all and per researcher', 'Les plafonds mensuels des agents, au total et par chercheur'), ('Real screen, fictitious data.', 'Écran réel, données fictives.'), "part"),
                   pts([
                       (("Off by default", "Éteinte par défaut"), ("In a new project no model may answer and no file is open to the agents. The assistant answers one question, once. The agents work only on the files opened to them, and only when these files change.", "Dans un nouveau projet, aucun modèle ne peut répondre et aucun fichier n'est ouvert aux agents. L'assistant répond à une question, une fois. Les agents ne travaillent que sur les fichiers qu'on leur ouvre, et seulement quand ces fichiers changent.")),
                       (("Everything else works without AI", "Tout le reste marche sans IA"), ("Writing, running programs, keeping the history, checking a proof with Lean, reading the state of the research: none of these calls a model.", "Écrire, exécuter ses programmes, garder l'historique, vérifier une preuve avec Lean, lire l'état de la recherche : rien de cela n'appelle un modèle.")),
@@ -480,7 +623,7 @@ def page():
     h.append('''
 <section class="darker band" id="security" aria-labelledby="sec-h">
   <div class="wrap side">
-    <div><p class="kicker">%s</p><h2 class="h2" id="sec-h">%s</h2><p class="body" style="margin-top:20px">%s</p><p class="body" style="margin-top:16px">%s</p></div>
+    <div><p class="kicker">%s</p><h2 class="h2" id="sec-h">%s</h2><p class="body" style="margin-top:20px">%s</p><p class="body" style="margin-top:16px">%s</p>%s</div>
     %s
   </div>
 </section>''' % (t("2 · Security", "2 · Sécurité"), t("Nothing goes to an AI without consent", "Rien ne part vers une IA sans accord"),
@@ -488,6 +631,7 @@ def page():
                     "Un laboratoire manipule des données non publiées, parfois personnelles, parfois sous contrat. R&amp;S part d'une règle : aucun travail ne part vers une IA sans que le chercheur l'ait demandé, ou ait ouvert ce fichier aux agents."),
                   t("An independent security audit is planned; it has not taken place yet. Until then, R&amp;S must not be used on confidential data.",
                     "Un audit de sécurité indépendant est prévu ; il n'a pas encore eu lieu. D'ici là, R&amp;S ne doit pas servir sur des données confidentielles."),
+                  shot("secret-light", ('A file that seems to hold a secret is held back until the researcher types a word', "Un fichier qui semble contenir un secret est retenu tant que le chercheur n'a pas écrit un mot"), ('Real screen, fictitious data.', 'Écran réel, données fictives.'), "part"),
                   pts([
                       (("The exact request, before sending", "La requête exacte, avant l'envoi"), ("When the researcher uses a model of their own, the destination, the model and the full text are shown. Only what has been shown can leave.", "Quand le chercheur utilise son propre modèle, la destination, le modèle et le texte complet s'affichent. Seul ce qui a été affiché peut partir.")),
                       (("Files opened one by one", "Des fichiers ouverts un à un"), ("Everything is closed to the agents at first. The researcher opens a file or a folder to their own agents, to a group or to R&amp;S. Closing it erases it from the agents' base, with the findings that rested on it.", "Tout est fermé aux agents au départ. Le chercheur ouvre un fichier ou un dossier à ses propres agents, à un groupe ou à R&amp;S. Le refermer l'efface de la base des agents, avec les découvertes qui s'appuyaient dessus.")),
@@ -507,12 +651,13 @@ def page():
     h.append('''
 <section class="blue band" id="sovereignty" aria-labelledby="sov-h">
   <div class="wrap side">
-    <div><p class="kicker">%s</p><h2 class="h2" id="sov-h">%s</h2><p class="body" style="margin-top:20px">%s</p></div>
+    <div><p class="kicker">%s</p><h2 class="h2" id="sov-h">%s</h2><p class="body" style="margin-top:20px">%s</p>%s</div>
     %s
   </div>
 </section>''' % (t("3 · Sovereignty", "3 · Souveraineté"), t("French research keeps its means", "La recherche française garde ses moyens"),
                   t("Public research rests on data, methods and know-how built over decades. Handing them without control to foreign services risks creating a dependence. R&amp;S lets each lab decide where its work goes.",
                     "La recherche publique repose sur des données, des méthodes et un savoir-faire construits pendant des décennies. Les confier sans contrôle à des services étrangers, c'est risquer d'en dépendre. R&amp;S laisse chaque laboratoire décider où va son travail."),
+                  shot("companies-light", ("The choice of who may read the works: the lab's server or an AI company, nothing ticked in advance", "Le choix de qui peut lire les travaux : le serveur du laboratoire ou une entreprise d'IA, rien n'est coché d'avance"), ('Real screen, fictitious data.', 'Écran réel, données fictives.'), "part"),
                   pts([
                       (("Data stays where it is", "Les données restent sur place"), ("The files stay ordinary files in their folder, and the history is stored on the researcher's computer. R&amp;S keeps no copy.", "Les fichiers restent des fichiers ordinaires dans leur dossier, et l'historique est stocké sur l'ordinateur du chercheur. R&amp;S n'en garde aucune copie.")),
                       (("Each project chooses where its content may go", "Chaque projet choisit où va son contenu"), ("Four levels: nowhere; a model on the computer; a local model or Mistral AI, a French company; any provider.", "Quatre niveaux : nulle part ; un modèle sur l'ordinateur ; un modèle local ou Mistral AI, entreprise française ; tout fournisseur.")),
@@ -611,7 +756,7 @@ def page():
     h.append(chapter("f-tracking", ("Automatic tracking", "Suivi automatique"),
         ("R&amp;S opens an existing work folder and records every change by itself. There is no command to learn and nothing to change in the project.",
          "R&amp;S ouvre un dossier de travail existant et enregistre chaque changement tout seul. Aucune commande à apprendre, rien à changer dans le projet."),
-        None,
+        shot("follow-light", ('The question asked before following a folder: files followed, and files left aside with the reason', 'La question posée avant de suivre un dossier : fichiers suivis, et fichiers laissés de côté avec leur raison'), real),
         [
             (("Open an existing folder", "Ouvrir un dossier existant"), ("Any project folder, as it is. R&amp;S refuses the home folder or the disk root, to avoid tracking too much.", "N'importe quel dossier de projet, tel qu'il est. R&amp;S refuse le dossier personnel ou la racine du disque, pour ne pas suivre trop large.")),
             (("See before tracking", "Voir avant de suivre"), ("The list of tracked and ignored files is shown in advance, each with the reason. Tracking starts only after confirmation.", "La liste des fichiers suivis et ignorés s'affiche à l'avance, chacun avec sa raison. Le suivi ne démarre qu'après confirmation.")),
@@ -678,7 +823,6 @@ def page():
             (("Assistance without outputs", "Assistance sans les sorties"), ("A notebook sent to an AI model goes without its outputs, which may hold data.", "Un notebook envoyé à un modèle d'IA part sans ses sorties, qui peuvent contenir des données.")),
         ]))
 
-    lean_src = p + "assets/formats/mono/lean.svg"
     lean_extra = '<div class="lean-row">%s</div>' % "".join(
         '<div class="lean-card" style="--c:%s"><h4>%s</h4><p>%s</p></div>' % (c, t(*a), t(*b)) for c, a, b in [
             ("#1E7A4C", ("Accepted", "Acceptée"), ("No error, no <code>sorry</code>, no added axiom: Lean accepted every proof in the file.", "Aucune erreur, aucun <code>sorry</code>, aucun axiome ajouté : Lean a accepté toutes les preuves du fichier.")),
@@ -689,7 +833,7 @@ def page():
     h.append(chapter("f-lean", ("Lean 4 proofs", "Preuves Lean 4"),
         ("AI can now write proofs. A proof written in Lean is settled only once Lean accepts it. R&amp;S checks a Lean file in one click and keeps the result with the exact version checked, whoever wrote it, the researcher or an AI.",
          "L'IA sait maintenant écrire des preuves. Une preuve écrite en Lean n'est acquise qu'une fois acceptée par Lean. R&amp;S vérifie un fichier Lean en un clic et garde le résultat avec la version exacte vérifiée, quel que soit son auteur, chercheur ou IA."),
-        '<div><span class="lean-mark" aria-hidden="true" style="display:block;-webkit-mask-image:url(\'%s\');mask-image:url(\'%s\')"></span><p class="body">%s</p></div>' % (lean_src, lean_src,
+        '<div>%s<p class="body">%s</p></div>' % (shot("lean-light", ("A Lean file and its check: proof accepted by Lean", "Un fichier Lean et sa vérification : preuve acceptée par Lean"), ("A real check, by Lean 4.33. Example shipped with the software.", "Une vraie vérification, par Lean 4.33. Exemple fourni avec le logiciel.")),
             t("Lean is a proof assistant used in mathematics and computer science. When a proof relies on an added axiom, or on <code>native_decide</code>, R&amp;S says so.",
               "Lean est un assistant de preuve utilisé en mathématiques et en informatique. Quand une preuve repose sur un axiome ajouté, ou sur <code>native_decide</code>, R&amp;S le signale.")),
         [
@@ -761,7 +905,7 @@ def page():
     h.append(chapter("f-groups", ("Groups of researchers", "Groupes de chercheurs"),
         ("Researchers can form a closed group whose agents compare the works that each member opens to it. Entering a group opens nothing.",
          "Des chercheurs peuvent former un groupe fermé, dont les agents comparent les travaux que chaque membre lui ouvre. Entrer dans un groupe n'ouvre rien."),
-        None,
+        shot("group-light", ('A closed group: its members, a request to enter and the invitation link', "Un groupe fermé : ses membres, une demande d'entrée et le lien d'invitation"), real),
         [
             (("Entering takes two steps", "Une entrée en deux temps"), ("An invitation link, then the agreement of the person who runs the group.", "Un lien d'invitation, puis l'accord de la personne qui organise le groupe.")),
             (("Read, not changed", "Lire, sans modifier"), ("Members can read what is opened to the group, and cannot change it. Closing a folder withdraws it.", "Les membres peuvent lire ce qui est ouvert au groupe, sans le modifier. Refermer un dossier le retire.")),
@@ -773,7 +917,7 @@ def page():
     h.append(chapter("f-protect", ("Protection of the history", "Protection de l'historique"),
         ("The history contains unpublished work. It can be encrypted, cleaned of a secret and checked for damage. The encryption has not been audited yet.",
          "L'historique contient du travail non publié. Il peut être chiffré, débarrassé d'un secret et vérifié. Le chiffrement n'a pas encore été audité."),
-        None,
+        shot("protect-light", ('The secret phrase that encrypts the history', "La phrase secrète qui chiffre l'historique"), real),
         [
             (("Passphrase encryption", "Chiffrement par phrase secrète"), ("A passphrase of at least 10 characters encrypts the content of the versions, the notes and the names of milestones (XChaCha20-Poly1305, key derived by Argon2id).", "Une phrase secrète d'au moins 10 caractères chiffre le contenu des versions, les notes et les noms des repères (XChaCha20-Poly1305, clé dérivée par Argon2id).")),
             (("Recovery code", "Code de secours"), ("A recovery code of 8 groups of 4 characters is shown once, to be kept on paper. Without the passphrase or the code, the history is lost.", "Un code de secours de 8 groupes de 4 caractères est affiché une seule fois, à garder sur papier. Sans la phrase ni le code, l'historique est perdu.")),
@@ -785,7 +929,7 @@ def page():
 
     h.append(chapter("f-keep", ("Space, retention and export", "Place, conservation et export"),
         ("The history stays light and always leaves with the lab.", "L'historique reste léger et part toujours avec le laboratoire."),
-        None,
+        shot("keep-light", ('The retention rule, with the durations chosen by the researcher', 'La règle de conservation, avec les durées choisies par le chercheur'), real),
         [
             (("Space used", "Place prise"), ("See how much space the history takes, in all and for the project.", "Voir la place prise par l'historique, au total et pour le projet.")),
             (("Retention rules", "Règles de conservation"), ("Everything is kept by default. A rule can thin older versions, for example: everything for 30 days, then one a day for a year, then one a week. Only on request, after a preview.", "Tout est gardé par défaut. Une règle peut alléger les anciennes versions, par exemple : tout pendant 30 jours, puis une par jour pendant un an, puis une par semaine. Seulement sur demande, après un aperçu.")),
@@ -796,7 +940,7 @@ def page():
 
     h.append(chapter("f-daily", ("Daily use", "Au quotidien"),
         ("Details that make the software pleasant to use every day.", "Les détails qui rendent le logiciel agréable à utiliser tous les jours."),
-        None,
+        shot("keys-light", ('The built-in cheat sheet, with its search', "L'aide-mémoire intégré, avec sa recherche"), real),
         [
             (("Two examples to start with", "Deux exemples pour commencer"), ("A mathematics project and a computation project, ready to open; the second comes with a history already filled. Everything can be tried without risk.", "Un projet de mathématiques et un projet de calcul, prêts à ouvrir ; le second arrive avec un historique déjà rempli. Tout peut être essayé sans risque.")),
             (("Light and dark themes", "Thèmes clair et sombre"), ("Or the colours of the system, with colours in the code.", "Ou les couleurs du système, avec la coloration du code.")),
@@ -811,8 +955,13 @@ def page():
 <section class="chap wrap" id="status" aria-labelledby="status-h">
   <div class="measure"><h3 class="h3" id="status-h">%s</h3><p class="body" style="margin-top:14px">%s</p></div>
   %s
+  %s
 </section>''' % (t("Status and limits", "État et limites"),
         t("Version 0.4 dates from December 2026 and is in development. This is what is known of it today.", "La version 0.4 date de décembre 2026 et elle est en développement. Voici ce qu'on en sait aujourd'hui."),
+        scheme([(None, "", [
+            ("linux", ("Linux", "Linux"), ("checked: 559 automated tests passed", "vérifié : 559 tests automatiques réussis")),
+            ("W", ("Windows", "Windows"), ("version 0.4 to be checked", "version 0.4 à vérifier")),
+            ("M", ("macOS", "macOS"), ("version 0.4 to be checked", "version 0.4 à vérifier"))])], None, False),
         fl([
             (("Checked on Linux", "Vérifiée sur Linux"), ("559 automated tests passed on 24 December 2026. The real window was used on a virtual screen, not yet in an ordinary desktop session.", "559 tests automatiques réussis le 24 décembre 2026. La fenêtre réelle a été utilisée sur un écran virtuel, pas encore dans une session de bureau ordinaire.")),
             (("Windows and macOS: to be checked", "Windows et macOS : à vérifier"), ("Version 0.3 was tried on both. Version 0.4 is built for them, but its window has not been opened there yet.", "La version 0.3 a été essayée sur les deux. La version 0.4 est prévue pour eux, mais sa fenêtre n'y a pas encore été ouverte.")),
@@ -829,6 +978,7 @@ def page():
     <p class="kicker">%s</p>
     <h2 class="h2 measure" id="dep-h">%s</h2>
     <p class="body measure" style="margin-top:18px">%s</p>
+    %s
     <ol class="deploy">%s</ol>
     <div class="two">
       <div class="box"><h3>%s</h3><ul>%s</ul></div>
@@ -840,6 +990,12 @@ def page():
         t("Deployment in an institution", "Le déploiement en institution"),
         t("No migration is required. We work with the team to decide where agents act and where human review is mandatory; adoption then proceeds one project at a time.",
           "Aucune migration n'est demandée. Nous définissons avec l'équipe où les agents interviennent et où une validation humaine est obligatoire ; l'adoption se fait ensuite un projet à la fois."),
+        scheme([(None, "", [
+            ("computer", ("The researchers' computers", "Les ordinateurs des chercheurs"), ("files and history stay there", "les fichiers et l'historique y restent")),
+            ("server", ("The lab's common service", "Le service commun du laboratoire"), ("receives only the texts opened to the agents", "ne reçoit que les textes ouverts aux agents")),
+            ("ai", ("The lab's own model", "Le modèle du laboratoire"), ("compares the works on the lab's server", "compare les travaux sur le serveur du laboratoire")),
+            ("sign", ("The researchers", "Les chercheurs"), ("explore, keep or set aside each lead", "explorent, gardent ou écartent chaque piste"))])],
+            ("One possible arrangement, in which the texts go to no AI company.", "Une organisation possible, où les textes ne vont chez aucune entreprise d'IA.")),
         "".join('<li><b>%s</b><h3>%s</h3><p>%s</p><ul>%s</ul></li>' % (n, t(*a), t(*b), "".join("<li>%s</li>" % t(*x) for x in xs)) for n, a, b, xs in [
             ("1", ("Research architecture", "Architecture de recherche"), ("Mapping the team's research processes with them.", "Cartographier avec l'équipe ses processus de recherche."),
              [("Roles and limits of agents", "Rôles et limites des agents"), ("Supervision and validation rules", "Règles de supervision et de validation")]),
@@ -863,11 +1019,16 @@ def page():
       <p>%s</p>
     </div>
   </div>
+  %s
 </section>''' % (t("In the long run", "À long terme"), t("Towards an independent research lab", "Vers un laboratoire de recherche indépendant"),
                   t("In the long run, R&amp;S intends to found its own laboratory of fundamental research, carried out with supervised AI systems. The infrastructure built for partner institutions would be its first instrument.",
                     "À long terme, R&amp;S entend créer son propre laboratoire de recherche fondamentale, mené avec des systèmes d'IA supervisés. L'infrastructure construite pour les institutions partenaires en serait le premier instrument."),
                   t("The lab would apply to its own work the standards the infrastructure is built to enforce: documented methods, traceable results and human review before publication.",
-                    "Le laboratoire appliquerait à son propre travail les exigences que l'infrastructure est conçue pour faire respecter : méthodes documentées, résultats traçables et revue humaine avant publication.")))
+                    "Le laboratoire appliquerait à son propre travail les exigences que l'infrastructure est conçue pour faire respecter : méthodes documentées, résultats traçables et revue humaine avant publication."),
+                  scheme([(None, "", [
+                      ("window", ("Today", "Aujourd'hui"), ("a software in development, R&amp;S Atelier", "un logiciel en développement, R&amp;S Atelier")),
+                      ("server", ("Next", "Ensuite"), ("partner institutions, one project at a time", "des institutions partenaires, un projet à la fois")),
+                      ("lab", ("In the long run", "À long terme"), ("a laboratory of fundamental research", "un laboratoire de recherche fondamentale"))])], None)))
 
     # Contact
     h.append('''

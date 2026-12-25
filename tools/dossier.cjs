@@ -7,8 +7,16 @@ const root = path.resolve(__dirname, '..');
 const STATE = 'R&amp;S Atelier, version 0.4', DATE = '25 décembre 2026';
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2', png: 'image/png' };
 
+// The map keeps the rules that the site gives it.
+const SITE_MAP = fs.readFileSync(path.join(root, 'site.css'), 'utf8').match(/^\.map [^{]*\{[^}]*\}/gm).join('\n');
+
 const CSS = `
 @page { size: A4; margin: 0; }
+:root { --ink: #14161A; --ink-2: #4A4F57; --ink-3: #686D75; --accent: #4E6A84; --paper: #fff; --dots: #C3CAD2; --serif: 'Source Serif 4'; --sans: 'Inter'; }
+${SITE_MAP}
+.map svg { width: 100%; display: block; } .in.strong { color: #14161A; font-weight: 500; } .in.now { margin-top: 7mm; background: #F3F5F7; padding: 3mm 4mm; font-size: 9pt; }
+.i4.rule > li { border: 0; border-top: .4mm solid #14161A; } .i4.rule b { font: 7.5pt 'IBM Plex Mono'; color: #4E6A84; } .i4.rule h3 { font-family: 'Source Serif 4'; font-weight: 400; font-size: 14pt; }
+.i2 > figure { margin: 1mm 0 4mm; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #fff; }
 body { font: 9.4pt/1.5 'Inter', sans-serif; color: #14161A; overflow: visible; }
@@ -31,7 +39,7 @@ li p { font-size: 8.7pt; line-height: 1.5; color: #4A4F57; margin-top: .8mm; }
 .tag { font-size: 6.4pt !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #2F6B3F !important; margin: 0 0 1.5mm !important; }
 .next .tag { color: #686D75 !important; }
 figure { margin: 1mm 0 6mm; } figure img { width: 100%; display: block; border: .25mm solid #C9CDD3; }
-figure.half { width: 78%; } figure.most { width: 90%; } figure.small { width: 60%; }
+figure.half { width: 78%; } figure.most { width: 90%; } figure.small { width: 60%; } .beside { display: grid; grid-template-columns: 1fr 78mm; gap: 9mm; align-items: start; margin-bottom: 3mm; }
 figcaption { font-size: 7.4pt; color: #686D75; margin-top: 1.5mm; }
 code { font: 8pt 'IBM Plex Mono', monospace; background: #F3F5F7; padding: 0 .8mm; }
 .fig b { font-family: 'Source Serif 4'; font-weight: 400; font-size: 23pt; line-height: 1; display: block; }
@@ -58,7 +66,7 @@ code { font: 8pt 'IBM Plex Mono', monospace; background: #F3F5F7; padding: 0 .8m
 `;
 
 /** Runs in the page: reads the site, returns the dossier. */
-async function compose({ STATE, DATE }) {
+async function compose({ STATE, DATE, MOCK }) {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = (e) => (e ? e.innerHTML.replace(/<a [^>]*>|<\/a>/g, '') : '');
   // Screenshots as JPEG: a PDF keeps them as they are, and stays light.
@@ -77,12 +85,18 @@ async function compose({ STATE, DATE }) {
   add("L'enjeu", "Constat", html($('h2', st)), `<div class="prose">${$('.prose', st).innerHTML}</div>
     <h2>${html($('h2', ap))}</h2><p class="in">${html($(':scope > p', ap))}</p>
     <ul class="i4 box">${$$('.steps4 > li', ap).map((li) => `<li class="${li.className}">${html(li)}</li>`).join('')}</ul>`);
-  const long = $(':scope > h3', ap);
-  add('Une transition par étapes', 'Démarche', 'Des liens entre les travaux, puis des investigations', `${await picture($('.wide figure', ap))}
-    <h2>${html(long)}</h2><p class="in">${html(long.nextElementSibling)}</p>${list($$('.steps6 > li', ap), 'i3 rule')}`);
+  const ag = $('#agents'), long = $(':scope > h3', ap), [cards, choice] = $$('.agents-part', ag);
+  add('Le principe des agents', html($('.kicker', ag)), html($('h2', ag)), `${$$(':scope > p.lead', ag).map((p) => `<p class="in${p.classList.contains('strong') ? ' strong' : ''}">${html(p)}</p>`).join('')}
+    <figure class="map">${$('.map svg', ag).outerHTML}<figcaption>${html($('.map figcaption', ag))}</figcaption></figure>
+    <ul class="i4 rule">${$$('.flow4 > li', ag).map((li) => `<li>${html(li)}</li>`).join('')}</ul><p class="in now">${html($('.now', ag))}</p>`);
+  add('Fiabilité et décision', html($('.kicker', ag)), html($('h3', cards)), `<p class="in">${html($('p.body', cards))}</p>
+    <div class="i2">${(await Promise.all($$('figure', cards).map((f) => picture(f)))).join('')}</div>
+    <h2 style="font-size:22pt;margin-top:3mm">${html($('h3', choice))}</h2><p class="in">${html($('p.body', choice))}</p>${await picture($('figure', choice), 'half')}${list($$('.own > li', choice), 'i3 rule')}`);
+  add('Des investigations longues', 'Démarche', html(long), `<p class="in">${html(long.nextElementSibling)}</p>${list($$('.steps6 > li', ap), 'i3 rule')}
+    <figure><img src="${MOCK}" alt=""><figcaption>${html($('.mock figcaption', ap))}</figcaption></figure>`);
   for (const id of ['sobriety', 'security', 'sovereignty']) {
     const s = $('#' + id), intro = $$('p.body', s).map((p) => `<p class="in">${html(p)}</p>`).join('');
-    add($('.kicker', s).textContent.replace(/^\d\s·\s/, ''), 'Principe ' + $('.kicker', s).textContent, html($('h2', s)), intro + list($$('.pts > li', s), 'i2 rule'));
+    add($('.kicker', s).textContent.replace(/^\d\s·\s/, ''), 'Principe ' + $('.kicker', s).textContent, html($('h2', s)), `<div class="beside"><div>${intro}</div>${await picture($('figure', s))}</div>` + list($$('.pts > li', s), id === 'security' ? 'i3 rule' : 'i2 rule'));
   }
   const eco = $('#ecosystem');
   const groups = $$('.eco-group', eco).map((g) => `<div class="eco"><h3>${html($('h3', g))}</h3><p>${html($('p', g))}</p><ul>${$$('li', g).map((li) => {
@@ -96,11 +110,11 @@ async function compose({ STATE, DATE }) {
   add('R&amp;S Atelier', 'Le logiciel', 'R&amp;S Atelier : une seule fenêtre', $$(':scope > p.lead, :scope > p.body', sw).map((p) => `<p class="in">${html(p)}</p>`).join('') + (await picture($('.wide figure', sw), 'most')) + (await picture($('#f-write figure'), 'most')));
   const chapter = async (id, level = 1) => {
     const s = $('#' + id), items = $$('.fl > li', s), lean = $('.lean-row', s), levels = $('.levels', s);
-    const pic = await picture($('figure', s), levels ? 'small' : items.length > 6 ? 'half' : '');
+    const pic = await picture($('figure', s), levels ? 'small' : items.length > 6 || lean ? 'half' : '');
     let more = '';
     if (lean) more = `<h2>Les quatre réponses possibles</h2><ul class="i4 cards">${$$('.lean-card', lean).map((d) => `<li style="${d.getAttribute('style')}">${html(d)}</li>`).join('')}</ul>`;
     if (levels) more = `<h2>Jusqu'où le contenu d'un projet peut aller</h2>${list($$('li', levels).map((li) => { const c = li.cloneNode(true); $('b', c).remove(); return c; }), 'i4 cards')}`;
-    const note = lean ? `<p class="in">${html($('.chap-head > div:last-child p', s))}</p>` : '';
+    const note = lean ? `<p class="in">${html($('.chap-head > div:last-child p.body', s))}</p>` : '';
     return { title: html($('h3', s)), body: `<p class="in">${html($('p.body', s))}</p>${note}${pic}${list(items, levels ? 'i3 rule' : 'i2 rule')}${more}` };
   };
   const pair = async (short, a, b) => { const x = await chapter(a), y = await chapter(b); add(short, 'Fonctions', x.title, `${x.body}<h2 style="margin-top:12mm;font-size:22pt">${y.title}</h2>${y.body}`); };
@@ -109,7 +123,7 @@ async function compose({ STATE, DATE }) {
   { const s = $('#f-write'), r = $('#f-run'); add('Écrire et exécuter', 'Fonctions', 'Écrire et exécuter', `<p class="in">${html($('p.body', s))}</p>${list($$('.fl > li', s), 'i3 rule')}<h2>${html($('h3', r))}</h2><p class="in">${html($('p.body', r))}</p>${list($$('.fl > li', r), 'i3 rule')}`); }
   await one('f-tracking'); await one('f-memory'); await one('f-compare'); await one('f-results'); await one('f-jupyter'); await one('f-lean');
   await one('f-state'); await one('f-assist'); await one('f-agents'); await one('f-leads');
-  await pair('Groupes et protection', 'f-groups', 'f-protect'); await pair('Conservation et usage quotidien', 'f-keep', 'f-daily');
+  for (const id of ['f-groups', 'f-protect', 'f-keep', 'f-daily']) await one(id);
   { const s = $('#status'); add(html($('h3', s)), 'Où en est le logiciel', html($('h3', s)), `<p class="in">${html($('p.body', s))}</p>${list($$('.fl > li', s), 'i2 rule')}`); }
   { const d = $('#deployment'), v = $('#vision'); add('Déploiement et long terme', 'Notre projet', html($('h2', d)), `<p class="in">${html($('p.body', d))}</p>
     ${list($$('.deploy > li', d).map((li) => { const c = li.cloneNode(true); $('b', c).remove(); const u = $('ul', c); u.outerHTML = `<p>${$$('li', u).map((x) => '· ' + x.innerHTML).join('<br>')}</p>`; return c; }), 'i3 box')}
@@ -138,9 +152,10 @@ async function compose({ STATE, DATE }) {
     r.writeHead(200, { 'content-type': types[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
   }).listen(0, '127.0.0.1');
   await new Promise((d) => server.once('listening', d));
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
   await p.goto(`http://127.0.0.1:${server.address().port}/fr/`);
-  const body = await p.evaluate(compose, { STATE, DATE });
+  const MOCK = 'data:image/jpeg;base64,' + (await p.locator('.mock-win').screenshot({ type: 'jpeg', quality: 90 })).toString('base64');
+  const body = await p.evaluate(compose, { STATE, DATE, MOCK });
   const fonts = fs.readFileSync(path.join(root, 'site.css'), 'utf8').match(/@font-face \{[^}]*\}/g).join('\n').replaceAll('./assets/', '../assets/');
   await p.evaluate(({ body, css }) => { document.head.querySelectorAll('link[rel=stylesheet], style').forEach((e) => e.remove()); const s = document.createElement('style'); s.textContent = css; document.head.append(s); document.title = 'R&S — Dossier de présentation'; document.body.innerHTML = body; }, { body, css: fonts + CSS });
   await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));

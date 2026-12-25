@@ -29,3 +29,6 @@ Languages: on a first visit, a browser whose preferred language is French is
 sent from the English page to `fr/`; a language chosen with the
 English/Français link is remembered in the browser (`localStorage`, key
 `rs-site-lang`).
+
+The dots of the world map (`tools/world-dots.txt`) come from Natural Earth, which is in the
+public domain. The places, works and percentages drawn on it are invented.
