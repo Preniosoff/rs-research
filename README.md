@@ -12,7 +12,9 @@ documentation or build instructions belong here.
 Both pages are generated from one source, `tools/build.py`, which holds every
 text in English and French side by side. To change a text, edit it there and
 run `python3 tools/build.py .` from the repository root; never edit the two
-HTML files by hand. Logos in `assets/formats/` come from devicon (MIT) and
+HTML files by hand. The presentation PDF (French) is made from the French page:
+after the pages, run `node tools/dossier.cjs` (needs Playwright), and change the
+version and the date at the top of that script. Logos in `assets/formats/` come from devicon (MIT) and
 Simple Icons (CC0), those in `assets/logos/` from Simple Icons (CC0; Rust logo
 CC BY-SA 4.0); fonts in `assets/fonts/` are under the SIL Open Font License.
 

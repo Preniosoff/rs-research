@@ -3,11 +3,12 @@
 import os, re, sys
 
 ROOT = sys.argv[1]
-V = "20261216-6"
+V = "20261225-1"
 BASE = "https://preniosoff.github.io/rs-research/"
 MAIL = "aboulkerjoseph@gmail.com"
 
 LANG = None
+IN_SOFTWARE = ("In the software", "Dans le logiciel")
 def t(en, fr):
     return fr if LANG == "fr" else en
 
@@ -44,6 +45,7 @@ G_CODE = [
     ("R", ".r", "f", "r", None, "https://www.r-project.org"),
     ("Julia", ".jl", "f", "julia", None, "https://julialang.org"),
     ("MATLAB", ".m", "f", "matlab", None, "https://www.mathworks.com/products/matlab.html"),
+    ("GNU Octave", ".m", "x", "Oc", "#0790C0", "https://octave.org"),
     ("Stata", ".do", "f", "stata", "#1A5F91", "https://www.stata.com"),
     ("SAS", ".sas", "f", "sas", "#0766D1", "https://www.sas.com"),
     ("C", ".c .h", "f", "c", "#5992CF", "https://www.open-std.org/jtc1/sc22/wg14/"),
@@ -58,12 +60,14 @@ G_DOCS = [
     ("R Markdown", ".rmd", "f", "rstudio", "#2F6FA8", "https://rmarkdown.rstudio.com"),
     ("Quarto", ".qmd", "f", "quarto", None, "https://quarto.org"),
     ("Markdown", ".md", "f", "markdown", "#4D98B9", "https://commonmark.org"),
-    ("LaTeX", ".tex", "f", "latex", "#008080", "https://www.latex-project.org"),
+    ("LaTeX", ".tex .sty .cls .bst", "f", "latex", "#008080", "https://www.latex-project.org"),
+    ("BibTeX", ".bib", "x", "Bib", "#5E6B3A", "https://www.bibtex.org"),
     (("Text", "Texte"), ".txt", "f", "txt", "#6C8EBF", None),
     ("JSON", ".json", "f", "json", "#AD8800", "https://www.json.org"),
     ("YAML", ".yaml .yml", "f", "yaml", None, "https://yaml.org"),
     ("TOML", ".toml", "f", "toml", None, "https://toml.io"),
     ("INI", ".ini .cfg", "f", "ini", "#8E6CC0", None),
+    (("Locked packages", "Paquets verrouillés"), ".lock", "x", "==", "#4E6A84", None),
 ]
 G_RES = [
     ("PNG", ".png", "f", "png", "#2E9E6B", "https://www.w3.org/TR/png/"),
@@ -94,6 +98,7 @@ G_AI = [
     ("Ollama", ("on the computer", "sur l'ordinateur"), "l", "ollama", "#000000", "https://ollama.com"),
     ("LM Studio", ("on the computer", "sur l'ordinateur"), "l", "lmstudio", "#000000", "https://lmstudio.ai"),
     ("llama.cpp", ("on the computer", "sur l'ordinateur"), "x", "cpp", "#14161A", "https://github.com/ggml-org/llama.cpp"),
+    ("vLLM", ("on the lab's server", "sur le serveur du laboratoire"), "x", "vL", "#30A2FF", "https://docs.vllm.ai"),
     ("Mistral AI", "France", "l", "mistralai", "#FA520F", "https://mistral.ai"),
     ("ChatGPT", ("OpenAI, United States", "OpenAI, États-Unis"), "x", "GPT", "#10A37F", "https://openai.com"),
     ("Claude", ("Anthropic, United States", "Anthropic, États-Unis"), "l", "anthropic", "#191919", "https://www.anthropic.com"),
@@ -101,14 +106,19 @@ G_AI = [
     (("Other service", "Autre service"), ("OpenAI-compatible, HTTPS", "compatible OpenAI, HTTPS"), "x", "API", "#4E6A84", None),
 ]
 G_SYS = [
-    ("Linux", ("built and tested", "compilé et testé"), "l", "linux", "#FCC624", "https://kernel.org"),
-    ("Windows", ("built and tested", "compilé et testé"), "x", "W", "#0078D4", "https://www.microsoft.com/windows"),
-    ("macOS", ("built and tested", "compilé et testé"), "l", "macos", "#000000", "https://www.apple.com/macos/"),
+    ("Linux", ("version 0.4 tested", "version 0.4 testée"), "l", "linux", "#FCC624", "https://kernel.org"),
+    ("Windows", ("version 0.3 tried", "version 0.3 essayée"), "x", "W", "#0078D4", "https://www.microsoft.com/windows"),
+    ("macOS", ("version 0.3 tried", "version 0.3 essayée"), "l", "macos", "#000000", "https://www.apple.com/macos/"),
 ]
 G_TECH = [
     ("Rust", ("no unsafe code", "sans code unsafe"), "l", "rust", "#000000", "https://www.rust-lang.org"),
     ("SQLite", ("history index", "index de l'historique"), "l", "sqlite", "#003B57", "https://sqlite.org"),
     ("Tauri", ("desktop window", "fenêtre de bureau"), "x", "T", "#1A9AA6", "https://tauri.app"),
+    ("React", ("interface", "interface"), "x", "Re", "#087EA4", "https://react.dev"),
+    ("CodeMirror", ("text editor", "éditeur de texte"), "x", "CM", "#D30707", "https://codemirror.net"),
+    ("Tectonic", ("LaTeX engine", "moteur LaTeX"), "x", "Te", "#2F6B3F", "https://tectonic-typesetting.github.io"),
+    ("PDF.js", ("PDF display", "affichage des PDF"), "x", "PDF", "#B3261E", "https://mozilla.github.io/pdf.js/"),
+    ("Node.js", ("agents service", "service des agents"), "x", "No", "#417E38", "https://nodejs.org"),
     ("XChaCha20-Poly1305", ("encryption", "chiffrement"), "x", "XC", "#4E6A84", "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha"),
     ("Argon2id", ("RFC 9106", "RFC 9106"), "x", "A2", "#4E6A84", "https://www.rfc-editor.org/rfc/rfc9106"),
     ("SHA-256", ("fingerprints", "empreintes"), "x", "#", "#4E6A84", "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"),
@@ -151,15 +161,17 @@ def pts(items):
 def fl(items):
     return '<ul class="fl">' + "".join('<li><h4>%s</h4><p>%s</p></li>' % (t(*h), t(*p)) for h, p in items) + '</ul>'
 
-# Pixel size of each screenshot pair in assets/software (light and dark are the same size).
-SHOT_SIZES = {"assist-settings": (1280, 1512), "assist-preview": (1280, 1000)}
+# Pixel size of the screenshots in assets/software (light and dark pairs, all the same size).
+SHOT_SIZE = (1800, 1013)
 
 def shot(img, alt, cap=None):
     base = img[:-len("-light")]
-    w, h = SHOT_SIZES.get(base, (1800, 884))
+    w, h = SHOT_SIZE
     s = '<figure>'
     for mode in ("light", "dark"):
-        s += '<img class="shot only-%s" src="%sassets/software/%s-%s.webp?v=%s" alt="%s" width="%d" height="%d" loading="lazy">' % (mode, P(), base, mode, V, t(*alt), w, h)
+        src = "%sassets/software/%s-%s.webp?v=%s" % (P(), base, mode, V)
+        s += '<a class="zoom only-%s" href="%s" title="%s"><img class="shot" src="%s" alt="%s" width="%d" height="%d" loading="lazy"></a>' % (
+            mode, src, t("See it full size", "Voir en grand"), src, t(*alt), w, h)
     if cap:
         s += '<figcaption class="shot-cap">%s</figcaption>' % t(*cap)
     return s + '</figure>'
@@ -302,25 +314,25 @@ def page():
 </section>''' % (
         t("Master AI,<br> master research.",
           "Maîtriser l'IA,<br> maîtriser la recherche."),
-        t("AI is already entering research labs. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher.",
-          "L'IA entre déjà dans les laboratoires. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur."),
+        t("AI is already entering research labs. R&amp;S gives French labs the means to use it on their own terms: their data stays with them, their methods remain their own, and every result is still signed by a researcher. Its software, R&amp;S Atelier, brings writing, computation, proofs, history and AI together in one window.",
+          "L'IA entre déjà dans les laboratoires. R&amp;S donne aux laboratoires français les moyens de s'en servir à leurs conditions : leurs données restent chez eux, leurs méthodes restent les leurs, et chaque résultat reste signé par un chercheur. Son logiciel, R&amp;S Atelier, réunit dans une seule fenêtre l'écriture, le calcul, les preuves, l'historique et l'IA."),
         p,
         p,
         t("Read our approach", "Lire notre démarche"), t("Explore the software", "Découvrir le logiciel"),
         t("Sobriety", "Sobriété"), t("AI where it helps, with the lightest means.", "L'IA quand elle sert, avec les moyens les plus légers."),
-        t("Security", "Sécurité"), t("What goes to an AI is first shown to the researcher.", "Ce qui part vers une IA est d'abord montré au chercheur."),
+        t("Security", "Sécurité"), t("Nothing goes to an AI without the researcher's consent.", "Rien ne part vers une IA sans l'accord du chercheur."),
         t("Sovereignty", "Souveraineté"), t("Data, choices and results stay here.", "Les données, les choix et les résultats restent ici.")))
 
     # Figures
     figs = [
-        ("26", ("code and text formats tracked, version by version", "formats de code et de texte suivis, version par version")),
-        ("20", ("result formats dated and linked to the state of the scripts when written", "formats de résultats datés et reliés à l'état des scripts au moment de leur écriture")),
+        ("31", ("code and text file types tracked by default, version by version", "types de fichiers de code et de texte suivis par défaut, version par version")),
+        ("20", ("result file types dated and linked to the state of the scripts when written", "types de résultats datés et reliés à l'état des scripts au moment de leur écriture")),
+        ("11", ("languages run from the window, with the tools installed on the computer", "langages exécutés depuis la fenêtre, avec les outils installés sur l'ordinateur")),
+        ("2", ("agents for each lead: one proposes it, the other tries to refute it", "agents pour chaque piste : l'un la propose, l'autre essaie de la réfuter")),
         ("6", ("AI providers to choose from, including a model on the computer itself", "fournisseurs d'IA au choix, dont un modèle sur l'ordinateur même")),
         ("4", ("sensitivity levels, chosen project by project", "niveaux de sensibilité, choisis projet par projet")),
-        ("3", ("operating systems: Linux, Windows and macOS", "systèmes : Linux, Windows et macOS")),
-        ("181", ("automated tests run on every change", "tests automatiques à chaque modification")),
         ("0", ("network connections made by the core on its own", "connexion réseau ouverte par le cœur de lui-même")),
-        ("1 s", ("between a save and the new version, adjustable", "entre un enregistrement et la nouvelle version, réglable")),
+        ("559", ("automated tests passed by version 0.4, on Linux", "tests automatiques réussis par la version 0.4, sous Linux")),
     ]
     h.append('''
 <section class="figs band" aria-labelledby="figs-h">
@@ -354,16 +366,16 @@ def page():
         t("We believe in a gentle transition: drawing on the power of AI without changing the nature of research work, under rules that labs set for themselves.",
           "Nous pensons qu'il faut une transition douce : profiter de la puissance de l'IA, sans changer la nature du travail de recherche, et avec des règles que les laboratoires fixent eux-mêmes.")))
 
-    # Transition + mock-up + steps
+    # Transition: four steps, a real screen, then the investigations in preparation
     h.append('''
 <section class="band wrap" id="approach" aria-labelledby="approach-h">
   <h2 class="h2 measure" id="approach-h">%s</h2>
   <p class="body measure" style="margin-top:18px">%s</p>
-  <ol class="steps3">
-    <li><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
-    <li><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
-    <li class="next"><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>
-  </ol>
+  <ol class="steps4">%s</ol>
+  <div class="wide">%s</div>
+  <h3 class="h3" style="margin-top:96px">%s</h3>
+  <p class="body measure" style="margin-top:14px">%s</p>
+  <ol class="steps6">%s</ol>
   <figure class="mock">
     <div class="mock-win" role="img" aria-label="%s">
       <div class="mock-bar"><b>R&amp;S · Supervision</b><span class="muted">%s</span><span class="live">%s</span></div>
@@ -391,26 +403,39 @@ def page():
     </div>
     <figcaption class="cap">%s</figcaption>
   </figure>
-  <h3 class="h3" style="margin-top:96px">%s</h3>
-  <p class="body measure" style="margin-top:14px">%s</p>
-  <ol class="steps6">%s</ol>
 </section>''' % (
         t("A step-by-step transition, led by the lab", "Une transition par étapes, que le laboratoire conduit"),
         t("Each step builds on the previous one. A team can stop at the one that suits it.",
           "Chaque étape s'appuie sur la précédente. Une équipe peut s'arrêter à celle qui lui convient."),
-        t("In the software", "Dans le logiciel"),
-        t("Keep the memory", "Garder la mémoire"),
-        t("Every version of the work is kept, with the state of the scripts when each result file was written. Everything else rests on this: you cannot supervise what you cannot see.",
-          "Toutes les versions du travail sont conservées, avec l'état des scripts au moment où chaque fichier de résultat est écrit. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas."),
-        t("In the software", "Dans le logiciel"),
-        t("Frame the assistance", "Encadrer l'assistance"),
-        t("Researchers ask questions to an AI model chosen by the lab, and see every request before it leaves.",
-          "Le chercheur pose des questions à un modèle d'IA choisi par le laboratoire, et voit chaque requête avant son départ."),
-        t("In preparation", "En préparation"),
-        t("Supervise agents", "Superviser des agents"),
-        t("Agents carry out long investigations. The researcher sets the goal, follows their work and decides what is kept.",
-          "Des agents mènent des investigations longues. Le chercheur fixe l'objectif, suit leur travail et décide de ce qui est gardé."),
-        t("Mock-up of the agent supervision interface", "Maquette de l'interface de supervision des agents"),
+        "".join('<li%s><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>' % (cls, t(*tag), t(*a), t(*b)) for cls, tag, a, b in [
+            ("", IN_SOFTWARE, ("Keep the memory", "Garder la mémoire"),
+             ("Every version of the work is kept, with the state of the scripts when each result file was written. Everything else rests on this: you cannot supervise what you cannot see.",
+              "Toutes les versions du travail sont conservées, avec l'état des scripts au moment où chaque fichier de résultat est écrit. C'est la base de tout le reste : on ne peut pas superviser ce qu'on ne voit pas.")),
+            ("", IN_SOFTWARE, ("Frame the assistance", "Encadrer l'assistance"),
+             ("Researchers ask an assistant to explain, review or look for flaws. They choose which model may answer, and nothing is sent before they ask.",
+              "Le chercheur demande à un assistant d'expliquer, de relire ou de chercher les failles. Il choisit quel modèle peut répondre, et rien ne part avant sa demande.")),
+            ("", ("In the software, on trial", "Dans le logiciel, à l'essai"), ("Look for links", "Chercher des liens"),
+             ("Agents compare the works opened to them and propose links and open leads. A second agent tries to refute each one. The researcher keeps it, sets it aside or works on it.",
+              "Des agents comparent les travaux qu'on leur ouvre et proposent des liens et des pistes ouvertes. Un second agent essaie de réfuter chaque proposition. Le chercheur la garde, l'écarte ou y travaille.")),
+            (' class="next"', ("In preparation", "En préparation"), ("Entrust long investigations", "Confier des investigations longues"),
+             ("Agents carry out long investigations. The researcher sets the goal, follows their work and decides what is kept.",
+              "Des agents mènent des investigations longues. Le chercheur fixe l'objectif, suit leur travail et décide de ce qui est gardé.")),
+        ]),
+        shot("lead-light", ("An open lead proposed between two works, with its estimated reliability", "Une piste ouverte proposée entre deux travaux, avec sa fiabilité estimée"),
+             ("An open lead in R&amp;S Atelier. Real screen, fictitious researchers; this example was written in advance, without AI.",
+              "Une piste ouverte dans R&amp;S Atelier. Écran réel, chercheurs fictifs ; cet exemple a été rédigé à l'avance, sans IA.")),
+        t("How a long investigation will unfold", "Comment une investigation longue se déroulera"),
+        t("In preparation. Such an investigation will never start on its own, and the researcher will be able to step in at every stage.",
+          "En préparation. Une telle investigation ne démarrera jamais seule, et le chercheur pourra intervenir à chaque étape."),
+        "".join('<li><h3>%s</h3><p>%s</p></li>' % (t(*a), t(*b)) for a, b in [
+            (("Define", "Définir"), ("The researcher sets the question, the scope and the compute budget.", "Le chercheur fixe la question, le périmètre et le budget de calcul.")),
+            (("Explore", "Explorer"), ("Agents read sources, form hypotheses and run computations.", "Les agents lisent les sources, posent des hypothèses, lancent des calculs.")),
+            (("Examine", "Examiner"), ("The researcher opens the papers, code and parameters behind each step.", "Le chercheur ouvre les articles, le code et les paramètres de chaque étape.")),
+            (("Redirect", "Réorienter"), ("They change direction, narrow the scope or stop an agent.", "Il change la direction, réduit le périmètre ou arrête un agent.")),
+            (("Verify", "Vérifier"), ("Computations are re-run; formal proofs go through Lean.", "Les calculs sont relancés ; les preuves formelles passent par Lean.")),
+            (("Validate", "Valider"), ("Only an approved result enters the record; the others stay available.", "Seul un résultat approuvé entre au dossier ; les autres restent consultables.")),
+        ]),
+        t("Mock-up of the supervision of a long investigation", "Maquette de la supervision d'une investigation longue"),
         t("Demonstration lab", "Laboratoire de démonstration"), t("3 agents active", "3 agents actifs"),
         t("Investigations", "Investigations"),
         t("Scheme stability", "Stabilité du schéma"), t("Running", "En cours"),
@@ -428,18 +453,7 @@ def page():
         t("Sources: 3 papers, simulation.py v003, params.json v002", "Sources : 3 articles, simulation.py v003, params.json v002"),
         t("Reject", "Rejeter"), t("Redirect", "Réorienter"), t("Approve", "Approuver"),
         t("Rejected results remain available.", "Les résultats rejetés restent consultables."),
-        t("Mock-up of agent supervision, a feature in preparation. Fictitious data.", "Maquette de la supervision des agents, fonction en préparation. Données fictives."),
-        t("How an investigation will unfold", "Comment une investigation se déroulera"),
-        t("In preparation. Agents will never start on their own, and the researcher will be able to step in at every stage.",
-          "En préparation. Les agents ne démarreront jamais seuls, et le chercheur pourra intervenir à chaque étape."),
-        "".join('<li><h3>%s</h3><p>%s</p></li>' % (t(*a), t(*b)) for a, b in [
-            (("Define", "Définir"), ("The researcher sets the question, the scope and the compute budget.", "Le chercheur fixe la question, le périmètre et le budget de calcul.")),
-            (("Explore", "Explorer"), ("Agents read sources, form hypotheses and run computations.", "Les agents lisent les sources, posent des hypothèses, lancent des calculs.")),
-            (("Examine", "Examiner"), ("The researcher opens the papers, code and parameters behind each step.", "Le chercheur ouvre les articles, le code et les paramètres de chaque étape.")),
-            (("Redirect", "Réorienter"), ("They change direction, narrow the scope or stop an agent.", "Il change la direction, réduit le périmètre ou arrête un agent.")),
-            (("Verify", "Vérifier"), ("Computations are re-run; formal proofs go through Lean.", "Les calculs sont relancés ; les preuves formelles passent par Lean.")),
-            (("Validate", "Valider"), ("Only an approved result enters the record; the others stay available.", "Seul un résultat approuvé entre au dossier ; les autres restent consultables.")),
-        ])))
+        t("Mock-up of a feature in preparation. Fictitious data.", "Maquette d'une fonction en préparation. Données fictives.")))
 
     # Sobriety
     h.append('''
@@ -452,35 +466,41 @@ def page():
                   t("An AI model uses computing power, energy and money. It belongs only where it adds something. R&amp;S is designed to be called rarely, deliberately, and with the smallest model that does the job.",
                     "Un modèle d'IA consomme du calcul, de l'énergie et de l'argent. Il n'a sa place que là où il apporte quelque chose. R&amp;S est conçu pour qu'on l'appelle rarement, à bon escient, et avec le plus petit modèle qui suffit."),
                   pts([
-                      (("Off by default", "Éteinte par défaut"), ("AI assistance is disabled in every new project. It never runs in the background: it answers one question asked by the researcher, once.", "L'assistance IA est désactivée dans chaque nouveau projet. Elle ne tourne jamais en tâche de fond : elle répond à une question posée par le chercheur, une fois.")),
-                      (("A local model can be enough", "Un modèle local peut suffire"), ("A model installed on the computer (Ollama, LM Studio, llama.cpp) works without any online service.", "Un modèle installé sur l'ordinateur (Ollama, LM Studio, llama.cpp) fonctionne sans aucun service en ligne.")),
-                      (("Send only what is needed", "Envoyer le strict nécessaire"), ("To explain a change, only the changed lines and two lines around them are sent, not whole files. Notebooks are sent without their outputs. Files above 200 KiB are left out and counted.", "Pour expliquer une modification, seules les lignes changées et deux lignes autour partent, pas les fichiers entiers. Les notebooks sont envoyés sans leurs sorties. Les fichiers de plus de 200 Kio sont laissés de côté et comptés.")),
+                      (("Off by default", "Éteinte par défaut"), ("In a new project no model may answer and no file is open to the agents. The assistant answers one question, once. The agents work only on the files opened to them, and only when these files change.", "Dans un nouveau projet, aucun modèle ne peut répondre et aucun fichier n'est ouvert aux agents. L'assistant répond à une question, une fois. Les agents ne travaillent que sur les fichiers qu'on leur ouvre, et seulement quand ces fichiers changent.")),
+                      (("Everything else works without AI", "Tout le reste marche sans IA"), ("Writing, running programs, keeping the history, checking a proof with Lean, reading the state of the research: none of these calls a model.", "Écrire, exécuter ses programmes, garder l'historique, vérifier une preuve avec Lean, lire l'état de la recherche : rien de cela n'appelle un modèle.")),
+                      (("A local model can be enough", "Un modèle local peut suffire"), ("A model installed on the computer (Ollama, LM Studio, llama.cpp) works without any online service. R&amp;S takes its size into account: a request it could not hold is refused, not cut in silence.", "Un modèle installé sur l'ordinateur (Ollama, LM Studio, llama.cpp) fonctionne sans aucun service en ligne. R&amp;S tient compte de sa taille : une demande trop longue pour lui est refusée, pas coupée en silence.")),
+                      (("Send only what is needed", "Envoyer le strict nécessaire"), ("To explain a change, only the changed lines and two lines around them are sent, not whole files. Notebooks are sent without their outputs, and a PDF as text only.", "Pour expliquer une modification, seules les lignes changées et deux lignes autour partent, pas les fichiers entiers. Les notebooks sont envoyés sans leurs sorties, et un PDF sous forme de texte seulement.")),
+                      (("A budget for the agents", "Un budget pour les agents"), ("The agents have a monthly limit, in all and per researcher, and stop when it is reached. Two texts already compared are compared again only if one of them has changed in substance.", "Les agents ont un plafond mensuel, au total et par chercheur, et s'arrêtent quand il est atteint. Deux textes déjà comparés ne le sont de nouveau que si l'un d'eux a changé sur le fond.")),
                       (("Thrifty storage", "Un stockage économe"), ("Identical content is stored once, however many versions share it. Result files are never copied: only their date, size and fingerprint are noted. Older versions can be thinned by a retention rule, after a preview.", "Un contenu identique n'est stocké qu'une fois, quel que soit le nombre de versions. Les fichiers de résultats ne sont jamais copiés : seuls leur date, leur taille et leur empreinte sont notées. Les anciennes versions peuvent être allégées par une règle de conservation, après un aperçu.")),
-                      (("No server to run", "Aucun serveur à faire tourner"), ("The software runs on the researcher's computer, with no account and no remote service. It works offline.", "Le logiciel fonctionne sur l'ordinateur du chercheur, sans compte ni service distant. Il fonctionne hors ligne.")),
-                      (("A budget set by the researcher", "Un budget fixé par le chercheur"), ("Planned with agent supervision: every investigation will have a compute budget, and agents will stop when it is reached.", "Prévu avec la supervision des agents : chaque investigation aura un budget de calcul, et les agents s'arrêteront quand il sera atteint.")),
+                      (("No server to run", "Aucun serveur à faire tourner"), ("The software runs on the researcher's computer. The history, the editor and the programs need neither an account nor the Internet. Only a group of several researchers needs a common service.", "Le logiciel fonctionne sur l'ordinateur du chercheur. L'historique, l'éditeur et les programmes ne demandent ni compte ni Internet. Seul un groupe de plusieurs chercheurs a besoin d'un service commun.")),
+                      (("Nothing polled in the background", "Rien qui tourne à vide"), ("The operating system tells R&amp;S when a file changes: the disk is not read all the time.", "Le système prévient R&amp;S quand un fichier change : le disque n'est pas lu en permanence.")),
                   ])))
 
     # Security
     h.append('''
 <section class="darker band" id="security" aria-labelledby="sec-h">
   <div class="wrap side">
-    <div><p class="kicker">%s</p><h2 class="h2" id="sec-h">%s</h2><p class="body" style="margin-top:20px">%s</p></div>
+    <div><p class="kicker">%s</p><h2 class="h2" id="sec-h">%s</h2><p class="body" style="margin-top:20px">%s</p><p class="body" style="margin-top:16px">%s</p></div>
     %s
   </div>
-</section>''' % (t("2 · Security", "2 · Sécurité"), t("Nothing leaves without being seen", "Rien ne part sans avoir été vu"),
-                  t("A lab handles unpublished data, sometimes personal, sometimes under contract. R&amp;S starts from one rule: nothing leaves the computer unless the researcher has read it and agreed. An independent security audit is planned; it has not taken place yet.",
-                    "Un laboratoire manipule des données non publiées, parfois personnelles, parfois sous contrat. R&amp;S part d'une règle : rien ne quitte l'ordinateur sans que le chercheur l'ait lu et accepté. Un audit de sécurité indépendant est prévu ; il n'a pas encore eu lieu."),
+</section>''' % (t("2 · Security", "2 · Sécurité"), t("Nothing goes to an AI without consent", "Rien ne part vers une IA sans accord"),
+                  t("A lab handles unpublished data, sometimes personal, sometimes under contract. R&amp;S starts from one rule: no work goes to an AI unless the researcher has asked for it, or has opened that file to the agents.",
+                    "Un laboratoire manipule des données non publiées, parfois personnelles, parfois sous contrat. R&amp;S part d'une règle : aucun travail ne part vers une IA sans que le chercheur l'ait demandé, ou ait ouvert ce fichier aux agents."),
+                  t("An independent security audit is planned; it has not taken place yet. Until then, R&amp;S must not be used on confidential data.",
+                    "Un audit de sécurité indépendant est prévu ; il n'a pas encore eu lieu. D'ici là, R&amp;S ne doit pas servir sur des données confidentielles."),
                   pts([
-                      (("The exact request, before sending", "La requête exacte, avant l'envoi"), ("Destination, model, files, size and full text are shown. Only what has been shown can leave.", "Destination, modèle, fichiers, taille et texte complet s'affichent. Seul ce qui a été affiché peut partir.")),
-                      (("Secrets spotted", "Les secrets repérés"), ("Lines that look like a password or a key are listed. To send them anyway, the researcher must type SEND.", "Les lignes qui ressemblent à un mot de passe ou à une clé sont listées. Pour les envoyer quand même, il faut taper ENVOYER.")),
-                      (("No hidden connection", "Aucune connexion cachée"), ("The core of the software connects to nothing. No telemetry, no silent update.", "Le cœur du logiciel ne se connecte à rien. Pas de télémétrie, pas de mise à jour silencieuse.")),
-                      (("Project code is never run", "Le code du projet n'est jamais exécuté"), ("R&amp;S reads files without running them. The only exception, Lean checking, is allowed project by project and uses the researcher's own Lean.", "R&amp;S lit les fichiers sans les lancer. La seule exception, la vérification Lean, s'autorise projet par projet et utilise le Lean du chercheur.")),
-                      (("Encrypted history", "Historique chiffré"), ("Optionally, the whole history is encrypted with XChaCha20-Poly1305, with a key derived from a passphrase by Argon2id. A one-time recovery code is shown.", "En option, tout l'historique est chiffré avec XChaCha20-Poly1305, avec une clé tirée d'une phrase de passe par Argon2id. Un code de secours est affiché une seule fois.")),
+                      (("The exact request, before sending", "La requête exacte, avant l'envoi"), ("When the researcher uses a model of their own, the destination, the model and the full text are shown. Only what has been shown can leave.", "Quand le chercheur utilise son propre modèle, la destination, le modèle et le texte complet s'affichent. Seul ce qui a été affiché peut partir.")),
+                      (("Files opened one by one", "Des fichiers ouverts un à un"), ("Everything is closed to the agents at first. The researcher opens a file or a folder to their own agents, to a group or to R&amp;S. Closing it erases it from the agents' base, with the findings that rested on it.", "Tout est fermé aux agents au départ. Le chercheur ouvre un fichier ou un dossier à ses propres agents, à un groupe ou à R&amp;S. Le refermer l'efface de la base des agents, avec les découvertes qui s'appuyaient dessus.")),
+                      (("Secrets spotted", "Les secrets repérés"), ("Lines that look like a password or a key are listed, and the file is held back. To send it anyway, the researcher must type a word of confirmation. This detection helps; it guarantees nothing.", "Les lignes qui ressemblent à un mot de passe ou à une clé sont listées, et le fichier est retenu. Pour l'envoyer quand même, il faut taper ENVOYER. Cette détection est une aide, pas une garantie.")),
+                      (("Programs run only on request", "Des programmes lancés seulement sur demande"), ("R&amp;S starts a program or a Lean check only when the researcher asks. It then runs with their rights, as in a terminal: only programs of known origin should be run.", "R&amp;S ne lance un programme ou une vérification Lean que si le chercheur le demande. Le programme a alors les mêmes droits que lui, comme dans un terminal : il ne faut lancer que ceux dont on connaît l'origine.")),
+                      (("Connections counted and known", "Des connexions comptées et connues"), ("The core of the software connects to nothing. The window connects only for a LaTeX package, an arXiv search, the agents or the model chosen. No telemetry, no silent update.", "Le cœur du logiciel ne se connecte à rien. La fenêtre ne se connecte que pour une extension LaTeX, une recherche sur arXiv, les agents ou le modèle choisi. Pas de télémétrie, pas de mise à jour silencieuse.")),
+                      (("Encrypted history", "Historique chiffré"), ("Optionally, the content of every version, the notes and the milestone names are encrypted with XChaCha20-Poly1305, with a key derived from a passphrase by Argon2id. File names and dates stay readable.", "En option, le contenu de chaque version, les notes et les noms des repères sont chiffrés avec XChaCha20-Poly1305, avec une clé tirée d'une phrase secrète par Argon2id. Les noms des fichiers et les dates restent lisibles.")),
                       (("Erase what should not have been kept", "Effacer ce qui n'aurait pas dû être gardé"), ("A password written by mistake can be removed from every version that holds it, after a preview and a typed confirmation.", "Un mot de passe écrit par erreur peut être retiré de toutes les versions qui le contiennent, après un aperçu et une confirmation tapée.")),
-                      (("A record of every sending", "Une trace de chaque envoi"), ("Date, destination, size and files are logged, without the content sent.", "Date, destination, taille et fichiers concernés sont consignés, sans le contenu envoyé.")),
-                      (("Keys locked to their provider", "Des clés liées à leur fournisseur"), ("An access key entered for a named provider can only go to that provider. It is encrypted with the history, or forgotten when R&amp;S closes.", "Une clé d'accès saisie pour un fournisseur nommé ne peut partir que chez lui. Elle est chiffrée avec l'historique, ou oubliée à la fermeture de R&amp;S.")),
+                      (("A record of what was read", "Une trace de ce qui a été lu"), ("Each sending to the researcher's own model is logged with its date, destination, size and files, without the content. The activity of the agents says who read which work, when and why.", "Chaque envoi au modèle du chercheur est consigné avec sa date, sa destination, sa taille et ses fichiers, sans le contenu. L'activité des agents dit qui a lu quel travail, quand et pourquoi.")),
+                      (("Keys locked to their provider", "Des clés liées à leur fournisseur"), ("An access key entered for a named provider can only go to that provider. It is encrypted with the history, or forgotten when R&amp;S closes. The keys of the agents are sealed and never shown again.", "Une clé d'accès saisie pour un fournisseur nommé ne peut partir que chez lui. Elle est chiffrée avec l'historique, ou oubliée à la fermeture de R&amp;S. Les clés des agents sont scellées et ne sont plus jamais affichées.")),
                       (("Secrets never tracked", "Des secrets jamais suivis"), ("Hidden files, files named like a secret (<code>.env</code>, keys, <code>password</code>…) and symbolic links are never recorded, whatever the settings.", "Les fichiers cachés, ceux dont le nom évoque un secret (<code>.env</code>, clés, <code>password</code>…) et les liens symboliques ne sont jamais enregistrés, quel que soit le réglage.")),
-                      (("Built to be checked", "Conçu pour être vérifié"), ("Written in Rust with no <code>unsafe</code> code, tested on every change on three systems, with an integrity check of the history.", "Écrit en Rust sans code <code>unsafe</code>, testé à chaque modification sur trois systèmes, avec une vérification d'intégrité de l'historique.")),
+                      (("Received files treated as text", "Les fichiers reçus traités comme du texte"), ("What a file holds is displayed as text, never interpreted as a web page. LaTeX documents cannot launch another program while they compile.", "Le contenu d'un fichier s'affiche comme du texte, jamais comme une page web. Un document LaTeX ne peut pas lancer d'autre programme pendant sa compilation.")),
+                      (("Built to be checked", "Conçu pour être vérifié"), ("The core is written in Rust with no <code>unsafe</code> code, and the interface can only call a fixed list of operations. The history can be read again and checked against its fingerprints at any time.", "Le cœur est écrit en Rust sans code <code>unsafe</code>, et l'interface ne peut appeler qu'une liste fixe d'opérations. L'historique peut être relu et comparé à ses empreintes à tout moment.")),
                   ])))
 
     # Sovereignty
@@ -494,11 +514,13 @@ def page():
                   t("Public research rests on data, methods and know-how built over decades. Handing them without control to foreign services risks creating a dependence. R&amp;S lets each lab decide where its work goes.",
                     "La recherche publique repose sur des données, des méthodes et un savoir-faire construits pendant des décennies. Les confier sans contrôle à des services étrangers, c'est risquer d'en dépendre. R&amp;S laisse chaque laboratoire décider où va son travail."),
                   pts([
-                      (("Data stays where it is", "Les données restent sur place"), ("The history is stored on the researcher's computer, or within the institution's environment. R&amp;S keeps no copy.", "L'historique est stocké sur l'ordinateur du chercheur, ou dans l'environnement de l'institution. R&amp;S n'en garde aucune copie.")),
-                      (("Each project chooses where its content may go", "Chaque projet choisit où va son contenu"), ("Four levels: nothing is sent; local model only; local or Mistral AI, a French company; any provider.", "Quatre niveaux : aucun envoi ; modèle local seulement ; local ou Mistral AI, entreprise française ; tout fournisseur.")),
+                      (("Data stays where it is", "Les données restent sur place"), ("The files stay ordinary files in their folder, and the history is stored on the researcher's computer. R&amp;S keeps no copy.", "Les fichiers restent des fichiers ordinaires dans leur dossier, et l'historique est stocké sur l'ordinateur du chercheur. R&amp;S n'en garde aucune copie.")),
+                      (("Each project chooses where its content may go", "Chaque projet choisit où va son contenu"), ("Four levels: nowhere; a model on the computer; a local model or Mistral AI, a French company; any provider.", "Quatre niveaux : nulle part ; un modèle sur l'ordinateur ; un modèle local ou Mistral AI, entreprise française ; tout fournisseur.")),
+                      (("Agents on the lab's own machines", "Des agents sur les machines du laboratoire"), ("The agents can use a model that the lab runs on its own server. The common service that brings a group together can also be installed by the lab.", "Les agents peuvent se servir d'un modèle que le laboratoire fait tourner sur son propre serveur. Le service commun qui réunit un groupe peut aussi être installé par le laboratoire.")),
+                      (("No AI company accepted in advance", "Aucune entreprise d'IA acceptée d'avance"), ("Each researcher ticks the companies that may read their work. Two works are compared only by a company that both authors accept.", "Chaque chercheur coche les entreprises qui peuvent lire ses travaux. Deux travaux ne sont comparés que par une entreprise acceptée par leurs deux auteurs.")),
                       (("No lock-in", "Pas d'enfermement"), ("The whole history exports to ordinary files with a CSV and JSON index, readable without R&amp;S. A lab can leave whenever it wants, with all its work.", "Tout l'historique s'exporte en fichiers ordinaires, avec un index CSV et JSON, lisibles sans R&amp;S. Un laboratoire peut partir quand il veut avec tout son travail.")),
                       (("The lab's tools stay in place", "Les outils du laboratoire restent en place"), ("Compute clusters, data warehouses, scientific software and publication procedures do not change. R&amp;S sits alongside them.", "Clusters de calcul, entrepôts de données, logiciels scientifiques et procédures de publication ne changent pas. R&amp;S s'ajoute à côté.")),
-                      (("Decisions stay human", "La décision reste humaine"), ("The software proposes, the researcher decides: nothing is restored, erased or sent without confirmation. With agents, a result will enter the record only after a named researcher approves it.", "Le logiciel propose, le chercheur décide : rien n'est restauré, effacé ou envoyé sans confirmation. Avec les agents, un résultat n'entrera dans le dossier qu'après l'accord d'un chercheur nommé.")),
+                      (("Decisions stay human", "La décision reste humaine"), ("The software proposes, the researcher decides: no version is restored or erased without confirmation. The agents write nothing in the researcher's files; a lead becomes a file only at the researcher's request.", "Le logiciel propose, le chercheur décide : aucune version n'est restaurée ou effacée sans confirmation. Les agents n'écrivent rien dans les fichiers du chercheur ; une piste ne devient un fichier qu'à sa demande.")),
                       (("Designed in France", "Conçu en France"), ("R&amp;S is a French company, founded in 2026, which aims in time to carry out its own fundamental research with these tools.", "R&amp;S est une entreprise française, fondée en 2026, qui veut à terme mener sa propre recherche fondamentale avec ces outils.")),
                   ])))
 
@@ -517,165 +539,257 @@ def page():
   <p class="legal">%s</p>
 </section>''' % (
         t("An ecosystem around the researcher's work", "Un écosystème autour du travail du chercheur"),
-        t("R&amp;S does not replace the tools of research. It connects them: languages, notebooks, result files, editors, AI models and operating systems. Each logo leads to the tool's official site.",
-          "R&amp;S ne remplace pas les outils de la recherche. Il les relie : langages, notebooks, fichiers de résultats, éditeurs, modèles d'IA et systèmes. Chaque logo mène au site officiel de l'outil."),
-        t("Languages", "Langages"), t("Scripts are tracked version by version, with side-by-side comparison and search through time.", "Les scripts sont suivis version par version, avec comparaison côte à côte et recherche dans le temps."), logos(G_CODE),
-        t("Documents, notebooks and settings", "Documents, notebooks et réglages"), t("Notebooks are read cell by cell; documents and configuration files are tracked like scripts.", "Les notebooks se lisent cellule par cellule ; documents et fichiers de configuration sont suivis comme les scripts."), logos(G_DOCS),
+        t("R&amp;S does not replace the tools of research. It connects them: languages, documents, notebooks, result files, editors, AI models and operating systems. Each logo leads to the tool's official site.",
+          "R&amp;S ne remplace pas les outils de la recherche. Il les relie : langages, documents, notebooks, fichiers de résultats, éditeurs, modèles d'IA et systèmes. Chaque logo mène au site officiel de l'outil."),
+        t("Languages", "Langages"), t("Scripts are tracked version by version and run from the window with the tools installed on the computer. Lean files are checked by Lean.", "Les scripts sont suivis version par version et s'exécutent depuis la fenêtre avec les outils installés sur l'ordinateur. Les fichiers Lean sont vérifiés par Lean."), logos(G_CODE),
+        t("Documents, notebooks and settings", "Documents, notebooks et réglages"), t("LaTeX is written and compiled in the window. Notebooks are read cell by cell; documents and settings files are tracked like scripts.", "Le LaTeX s'écrit et se compile dans la fenêtre. Les notebooks se lisent cellule par cellule ; documents et fichiers de réglages sont suivis comme les scripts."), logos(G_DOCS),
         t("Results", "Résultats"), t("Result files (graphs, tables, data) are never copied. Each write is dated, fingerprinted and linked to the state of the scripts at that moment.", "Les fichiers de résultats (graphiques, tableaux, données) ne sont jamais copiés. Chaque écriture est datée, reçoit une empreinte et reste reliée à l'état des scripts à ce moment."), logos(G_RES),
-        t("Editors", "Éditeurs"), t("R&amp;S watches the project folder, not an editor. Researchers keep working where they already work.", "R&amp;S surveille le dossier du projet, pas un éditeur. Les chercheurs continuent de travailler là où ils travaillent déjà."), logos(G_EDIT),
-        t("AI models", "Modèles d'IA"), t("From a model on the computer to an online service, within the level allowed for the project.", "Du modèle installé sur l'ordinateur au service en ligne, dans la limite du niveau permis pour le projet."), logos(G_AI),
-        t("Operating systems", "Systèmes"), t("The same software, built and tested on all three systems.", "Le même logiciel, compilé et testé sur les trois systèmes."), logos(G_SYS),
+        t("Editors", "Éditeurs"), t("R&amp;S has its own editor, and also records what other tools change in the folder. Researchers can keep working where they already work.", "R&amp;S a son propre éditeur, et enregistre aussi ce que les autres outils changent dans le dossier. Les chercheurs peuvent continuer de travailler là où ils travaillent déjà."), logos(G_EDIT),
+        t("AI models", "Modèles d'IA"), t("From a model on the computer, or on the lab's server, to an online service, within the limits the researcher sets.", "Du modèle installé sur l'ordinateur, ou sur le serveur du laboratoire, au service en ligne, dans les limites fixées par le chercheur."), logos(G_AI),
+        t("Operating systems", "Systèmes"), t("The same software on all three systems, with the same screens and the same menus.", "Le même logiciel sur les trois systèmes, avec les mêmes écrans et les mêmes menus."), logos(G_SYS),
         t("Building blocks", "Briques techniques"), t("Open, documented and widely reviewed components.", "Des composants ouverts, documentés et largement relus."), logos(G_TECH),
         t("Logos are trademarks of their owners, shown only to indicate the tools and formats R&amp;S works with; their presence implies no partnership. Icons from devicon (MIT) and Simple Icons (CC0; Rust logo CC BY-SA 4.0, Rust Foundation); Lean mark redrawn from the Lean 4 extension for VS Code (Apache 2.0). Tools without a freely licensed logo are shown with lettering drawn for R&amp;S.",
           "Les logos sont des marques de leurs propriétaires, affichés seulement pour indiquer les outils et formats avec lesquels R&amp;S fonctionne ; leur présence n'indique aucun partenariat. Icônes de devicon (MIT) et Simple Icons (CC0 ; logo Rust CC BY-SA 4.0, Rust Foundation) ; marque Lean redessinée d'après l'extension Lean 4 pour VS Code (Apache 2.0). Les outils sans logo sous licence libre sont représentés par des lettres dessinées pour R&amp;S.")))
 
     # Software, feature by feature
-    toc = [("f-tracking", ("Automatic tracking", "Suivi automatique")), ("f-memory", ("Project memory", "Mémoire du projet")),
+    toc = [("f-write", ("Writing", "Écrire")), ("f-run", ("Running", "Exécuter")),
+           ("f-tracking", ("Automatic tracking", "Suivi automatique")), ("f-memory", ("Project memory", "Mémoire du projet")),
            ("f-compare", ("Compare and restore", "Comparer et restaurer")), ("f-results", ("Origin of results", "Origine des résultats")),
-           ("f-jupyter", ("Jupyter", "Jupyter")), ("f-lean", ("Lean 4", "Lean 4")), ("f-assist", ("AI assistance", "Assistance IA")),
-           ("f-protect", ("Protection", "Protection")), ("f-keep", ("Space and export", "Place et export")), ("f-daily", ("Daily use", "Au quotidien"))]
+           ("f-jupyter", ("Jupyter", "Jupyter")), ("f-lean", ("Lean 4", "Lean 4")), ("f-state", ("State of the research", "État de la recherche")),
+           ("f-assist", ("Assistant", "Assistant")), ("f-agents", ("Agents and links", "Agents et liens")), ("f-leads", ("Open leads", "Pistes ouvertes")),
+           ("f-groups", ("Groups", "Groupes")), ("f-protect", ("Protection", "Protection")), ("f-keep", ("Space and export", "Place et export")),
+           ("f-daily", ("Daily use", "Au quotidien")), ("status", ("Status and limits", "État et limites"))]
     h.append('''
-<section class="wrap" id="software" aria-labelledby="sw-h" style="padding-top:112px;padding-bottom:24px">
+<section class="wrap" id="software" aria-labelledby="sw-h" style="padding-top:112px;padding-bottom:72px">
   <p class="kicker">%s</p>
   <h2 class="h2 measure" id="sw-h">%s</h2>
   <p class="lead measure" style="margin-top:20px">%s</p>
+  <p class="body measure" style="margin-top:14px">%s</p>
   <nav class="toc" aria-label="%s">%s</nav>
-</section>''' % (t("The software", "Le logiciel"), t("The R&amp;S software, feature by feature", "Le logiciel R&amp;S, fonction par fonction"),
-                  t("A desktop application for Linux, Windows and macOS. It watches a research project's folder and keeps its whole history, without changing how anyone works. Every feature below is built and tested; agent supervision is in preparation.",
-                    "Un logiciel de bureau pour Linux, Windows et macOS. Il surveille le dossier d'un projet de recherche et en garde toute l'histoire, sans changer la façon de travailler. Toutes les fonctions ci-dessous sont réalisées et testées ; la supervision des agents est en préparation."),
+  <div class="wide">%s</div>
+</section>''' % (t("The software · version 0.4", "Le logiciel · version 0.4"), t("R&amp;S Atelier, feature by feature", "R&amp;S Atelier, fonction par fonction"),
+                  t("One window in which a researcher writes, runs programs, has proofs checked, and finds again every earlier state of the work.",
+                    "Une seule fenêtre où le chercheur écrit, exécute ses programmes, fait vérifier ses preuves et retrouve chaque état antérieur de son travail."),
+                  t("A desktop application for Linux, Windows and macOS, in development. It replaces the earlier R&amp;S window and opens the same history. What has been checked, and what has not, is said under <a href=\"#status\">Status and limits</a>.",
+                    "Un logiciel de bureau pour Linux, Windows et macOS, en développement. Il remplace l'ancienne fenêtre de R&amp;S et ouvre le même historique. Ce qui a été vérifié, et ce qui ne l'a pas été, est dit dans <a href=\"#status\">État et limites</a>."),
                   t("Features", "Fonctions"),
-                  "".join('<a href="#%s">%s</a>' % (i, t(*n)) for i, n in toc)))
+                  "".join('<a href="#%s">%s</a>' % (i, t(*n)) for i, n in toc),
+                  shot("run-light", ("R&amp;S Atelier: a script, its versions and the terminal in which it has just run", "R&amp;S Atelier : un script, ses versions et le terminal où il vient de s'exécuter"),
+                       ("A script, its versions on the right, and the terminal in which it has just run. Real screen, fictitious data.", "Un script, ses versions à droite, et le terminal où il vient de s'exécuter. Écran réel, données fictives."))))
+
+    real = ("Real screen, fictitious data.", "Écran réel, données fictives.")
+
+    h.append(chapter("f-write", ("Writing", "Écrire"),
+        ("A LaTeX and code editor with the PDF beside the text. The files stay ordinary files: they can still be opened with any other tool.",
+         "Un éditeur LaTeX et de code, avec le PDF à côté du texte. Les fichiers restent des fichiers ordinaires : ils s'ouvrent toujours avec n'importe quel autre outil."),
+        shot("write-light", ("A LaTeX section and the compiled article side by side", "Une section LaTeX et l'article compilé côte à côte"), real),
+        [
+            (("The PDF beside the text", "Le PDF à côté du texte"), ("Compile with one click, or while writing. A double click in the PDF leads to the line of the text, and a button leads back.", "Compiler d'un clic, ou pendant l'écriture. Un double clic dans le PDF mène à la ligne du texte, et un bouton fait le chemin inverse.")),
+            (("LaTeX ready to use", "LaTeX prêt à l'emploi"), ("R&amp;S uses the TeX distribution of the computer if there is one, otherwise the Tectonic engine shipped with it. Nothing of the document is sent.", "R&amp;S utilise la distribution TeX de l'ordinateur si elle existe, sinon le moteur Tectonic livré avec lui. Rien du document n'est envoyé.")),
+            (("Errors explained", "Des erreurs expliquées"), ("The usual LaTeX messages are explained in French, and a click leads to the line.", "Les messages habituels de LaTeX sont expliqués en français, et un clic mène à la ligne.")),
+            (("Completion and insertion", "Compléter et insérer"), ("Commands, cross-references, citations and file names are completed. A bar inserts titles, formulas, symbols, statements and lists.", "Commandes, renvois, citations et noms de fichiers sont complétés. Une barre insère titres, formules, symboles, énoncés et listes.")),
+            (("Cite a paper from arXiv", "Citer un article d'arXiv"), ("Search by words, author or number: the reference enters the bibliography and the citation is placed. Only the words typed are sent.", "Chercher par mots, auteur ou numéro : la référence entre dans la bibliographie et la citation est placée. Seuls les mots tapés sont envoyés.")),
+            (("Documents to start from", "Des documents de départ"), ("Article, note, lead, open problem, section, bibliography, talk: each comes with a first text.", "Article, note, piste, problème ouvert, section, bibliographie, exposé : chacun arrive avec un premier texte.")),
+            (("Nothing overwritten", "Rien n'est écrasé"), ("The text is saved one second after the last key. If another program changed the same file, R&amp;S asks which text to keep.", "Le texte est enregistré une seconde après la dernière touche. Si un autre programme a modifié le même fichier, R&amp;S demande quel texte garder.")),
+            (("Search in every file", "Chercher dans tous les fichiers"), ("Names and contents of the whole project, accents aside (Ctrl/Cmd+P).", "Noms et contenus de tout le projet, sans tenir compte des accents (Ctrl/Cmd+P).")),
+            (("Outline and spelling", "Plan et orthographe"), ("The outline of the document leads to each part. Spelling is checked with the dictionary of the system.", "Le plan du document mène à chaque partie. L'orthographe est vérifiée avec le dictionnaire du système.")),
+        ]))
+
+    h.append(chapter("f-run", ("Running", "Exécuter"),
+        ("Programs run from the window with the tools already installed on the computer. Their results open beside them, and enter the history.",
+         "Les programmes se lancent depuis la fenêtre, avec les outils déjà installés sur l'ordinateur. Leurs résultats s'ouvrent à côté et entrent dans l'historique."),
+        shot("table-light", ("A CSV file drawn as a curve, with its rows", "Un fichier CSV tracé en courbe, avec ses lignes"), real),
+        [
+            (("Eleven languages", "Onze langages"), ("Python, R, Julia, MATLAB or GNU Octave, Stata, SAS, C, C++, Fortran, Shell and SQL. If a program is missing, R&amp;S says which one.", "Python, R, Julia, MATLAB ou GNU Octave, Stata, SAS, C, C++, Fortran, Shell et SQL. S'il manque un programme, R&amp;S dit lequel.")),
+            (("Only on request", "Seulement à la demande"), ("R&amp;S never starts a program by itself. A program has the same rights as the researcher.", "R&amp;S ne lance jamais un programme de lui-même. Un programme a les mêmes droits que le chercheur.")),
+            (("Terminals in the window", "Des terminaux dans la fenêtre"), ("Up to sixteen, in the project's folder: Bash, zsh, PowerShell, Git Bash, Python, R…", "Jusqu'à seize, dans le dossier du projet : Bash, zsh, PowerShell, Git Bash, Python, R…")),
+            (("Curves from a table", "Des courbes tirées d'un tableau"), ("A CSV or TSV file shows the curves of its columns, on a linear or logarithmic scale, then its rows.", "Un fichier CSV ou TSV montre les courbes de ses colonnes, en échelle linéaire ou logarithmique, puis ses lignes.")),
+            (("Images and PDF", "Images et PDF"), ("Figures and PDF files open in the window. Other formats open with their own application.", "Figures et PDF s'ouvrent dans la fenêtre. Les autres formats s'ouvrent avec leur application.")),
+            (("The usual editor still welcome", "L'éditeur habituel reste le bienvenu"), ("RStudio, Spyder, VS Code or Jupyter can keep changing the same files: R&amp;S records what they save.", "RStudio, Spyder, VS Code ou Jupyter peuvent continuer à modifier les mêmes fichiers : R&amp;S enregistre ce qu'ils sauvegardent.")),
+        ]))
 
     h.append(chapter("f-tracking", ("Automatic tracking", "Suivi automatique"),
         ("R&amp;S opens an existing work folder and records every change by itself. There is no command to learn and nothing to change in the project.",
          "R&amp;S ouvre un dossier de travail existant et enregistre chaque changement tout seul. Aucune commande à apprendre, rien à changer dans le projet."),
-        shot("journal-light", ("The R&amp;S window with a project's journal", "La fenêtre de R&amp;S avec le journal d'un projet"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+        None,
         [
             (("Open an existing folder", "Ouvrir un dossier existant"), ("Any project folder, as it is. R&amp;S refuses the home folder or the disk root, to avoid tracking too much.", "N'importe quel dossier de projet, tel qu'il est. R&amp;S refuse le dossier personnel ou la racine du disque, pour ne pas suivre trop large.")),
             (("See before tracking", "Voir avant de suivre"), ("The list of tracked and ignored files is shown in advance, each with the reason. Tracking starts only after confirmation.", "La liste des fichiers suivis et ignorés s'affiche à l'avance, chacun avec sa raison. Le suivi ne démarre qu'après confirmation.")),
-            (("A version after each save", "Une version après chaque enregistrement"), ("About one second after a file is saved, a new version is recorded. The delay is adjustable from 0.1 to 60 seconds.", "Environ une seconde après l'enregistrement d'un fichier, une nouvelle version est gardée. Le délai se règle de 0,1 à 60 secondes.")),
+            (("A version after each pause", "Une version après chaque pause"), ("A version is kept when 20 seconds pass without a change, and each time the researcher comes back to the window. The pause is adjustable from 0.1 to 60 seconds.", "Une version est gardée quand 20 secondes passent sans modification, et chaque fois que le chercheur revient dans la fenêtre. La pause se règle de 0,1 à 60 secondes.")),
             (("No useless versions", "Pas de version inutile"), ("If the content has not changed, no version is created. A burst of quick saves gives a single version.", "Si le contenu n'a pas changé, aucune version n'est créée. Une série d'enregistrements rapprochés donne une seule version.")),
-            (("Deletions recorded", "Suppressions enregistrées"), ("A deleted file keeps its history and can be brought back.", "Un fichier supprimé garde son historique et peut être recréé.")),
-            (("Catching up after a pause", "Rattrapage après une pause"), ("Changes made while R&amp;S was closed are recorded when the project is reopened.", "Les changements faits pendant que R&amp;S était fermé sont enregistrés à la réouverture du projet.")),
-            (("Capture now, pause, resume", "Capturer, suspendre, reprendre"), ("A capture can be forced with F5, and tracking can be paused and resumed at any time.", "Une capture se force avec F5, et le suivi se suspend et reprend à tout moment.")),
+            (("Deleted files kept", "Fichiers supprimés gardés"), ("A deleted file keeps its history. A page lists them all, and puts one back in its place.", "Un fichier supprimé garde son historique. Une page les liste tous, et remet l'un d'eux à sa place.")),
+            (("Catching up after a pause", "Rattrapage après une pause"), ("Changes made while R&amp;S was closed are recorded when the project is reopened: the final state, not the steps in between.", "Les changements faits pendant que R&amp;S était fermé sont enregistrés à la réouverture du projet : l'état final, pas les étapes intermédiaires.")),
+            (("Pause and resume", "Suspendre et reprendre"), ("Tracking can be paused and resumed at any time; the history stays readable.", "Le suivi se suspend et reprend à tout moment ; l'historique reste lisible.")),
             (("Sensible defaults", "Des exclusions sensées"), ("Folders such as <code>node_modules</code>, <code>__pycache__</code>, <code>venv</code>, <code>renv</code>, <code>build</code> are left out by default; editor temporary files are always ignored.", "Les dossiers comme <code>node_modules</code>, <code>__pycache__</code>, <code>venv</code>, <code>renv</code>, <code>build</code> sont exclus par défaut ; les fichiers temporaires des éditeurs sont toujours ignorés.")),
-            (("Settings per project", "Réglages par projet"), ("Extensions, excluded folders, size limit (1 MiB per file by default) and number of files (up to 5,000) can be changed per project.", "Extensions, dossiers exclus, taille maximale (1 Mio par fichier par défaut) et nombre de fichiers (jusqu'à 5&#160;000) se règlent par projet.")),
+            (("Settings per project", "Réglages par projet"), ("File types, excluded folders, size limit (about 1 MB per file, up to 16) and number of files (5,000, up to 100,000) can be changed per project.", "Types de fichiers, dossiers exclus, taille maximale (environ 1 Mo par fichier, jusqu'à 16) et nombre de fichiers (5&#160;000, jusqu'à 100&#160;000) se règlent par projet.")),
         ]))
 
     h.append(chapter("f-memory", ("Project memory", "Mémoire du projet"),
         ("The project's history reads like a lab notebook: sessions of work, important moments, notes and a search that goes back in time.",
          "L'histoire du projet se lit comme un cahier de laboratoire : séances de travail, moments importants, notes, et une recherche qui remonte le temps."),
-        None,
+        shot("journal-light", ("The journal of a project, by work session", "Le journal d'un projet, par séance de travail"), real),
         [
-            (("Journal by session", "Journal par séance"), ("Versions are grouped into work sessions on a timeline, with the files touched in each one.", "Les versions sont regroupées en séances de travail sur un fil chronologique, avec les fichiers touchés à chaque fois.")),
-            (("Named milestones", "Repères nommés"), ("A milestone marks an important moment (“Energy graph validated”). It can be used as a date anywhere in R&amp;S.", "Un repère marque un moment important (« Graphique d'énergie validé »). Il sert de date partout dans R&amp;S.")),
+            (("Journal by session", "Journal par séance"), ("Versions are grouped into work sessions, with the files touched in each one. A new session starts after 30 minutes without a change.", "Les versions sont regroupées en séances de travail, avec les fichiers touchés à chaque fois. Une nouvelle séance commence après 30 minutes sans changement.")),
+            (("Named milestones", "Repères nommés"), ("A milestone marks an important moment (“Energy graph validated”), present or past. It can be used as a date anywhere in R&amp;S.", "Un repère marque un moment important (« Graphique d'énergie validé »), présent ou passé. Il sert de date partout dans R&amp;S.")),
             (("Notes on versions", "Notes sur les versions"), ("Any version can carry a note (“run of 12 March, stable”).", "Chaque version peut porter une note (« run du 12 mars, stable »).")),
             (("Linked renames", "Renommages reliés"), ("A renamed file keeps its history when its content is identical.", "Un fichier renommé garde son histoire quand son contenu est identique.")),
             (("Search through time", "Recherche dans le temps"), ("Find when a passage of text appeared, changed or disappeared, across all versions, notes and milestones.", "Retrouver quand un passage de texte est apparu, a changé ou a disparu, dans toutes les versions, les notes et les repères.")),
-            (("Find a file", "Trouver un fichier"), ("A quick filter in the file list (Ctrl/Cmd+F).", "Un filtre rapide dans la liste des fichiers (Ctrl/Cmd+F).")),
+            (("Session report", "Rapport de séance"), ("One self-contained page per session or period: changed files and their differences, notes, milestones and results. Printable to PDF.", "Une page autonome par séance ou par période : fichiers modifiés et leurs différences, notes, repères et résultats. Imprimable en PDF.")),
         ]))
 
     h.append(chapter("f-compare", ("Compare and restore", "Comparer et restaurer"),
         ("Every past state can be read, compared with today and brought back, without ever losing the current version.",
          "Chaque état passé se relit, se compare à aujourd'hui et se remet en place, sans jamais perdre la version actuelle."),
-        shot("compare-light", ("Two versions of a script compared side by side", "Deux versions d'un script comparées côte à côte"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+        shot("compare-light", ("Two versions of a script compared side by side", "Deux versions d'un script comparées côte à côte"), real),
         [
-            (("Read any version", "Relire n'importe quelle version"), ("Every recorded version of every tracked file stays readable, with code colouring.", "Chaque version enregistrée de chaque fichier suivi reste lisible, avec la coloration du code.")),
-            (("Before and after", "Avant / Après"), ("Two versions side by side, line by line, with changes highlighted.", "Deux versions côte à côte, ligne par ligne, avec les changements en couleur.")),
+            (("Read any version", "Relire n'importe quelle version"), ("Every recorded version of every tracked file stays readable, unless it has been erased or thinned out.", "Chaque version enregistrée de chaque fichier suivi reste lisible, sauf si elle a été effacée ou allégée.")),
+            (("Side by side", "Côte à côte"), ("Two versions, line by line, with the words that changed highlighted.", "Deux versions, ligne par ligne, avec les mots modifiés en couleur.")),
             (("The project at a date", "Le projet à une date"), ("See the whole project as it was at a date or a milestone, and compare it with today.", "Voir tout le projet tel qu'il était à une date ou à un repère, et le comparer à aujourd'hui.")),
             (("Compare two dates", "Comparer deux dates"), ("Everything that changed between two moments, file by file.", "Tout ce qui a changé entre deux moments, fichier par fichier.")),
-            (("Restore a version", "Restaurer une version"), ("A file goes back to an earlier version after confirmation. The restoration is itself a new version, so it can be undone.", "Un fichier revient à une version antérieure après confirmation. La restauration est elle-même une nouvelle version : elle peut être annulée.")),
+            (("Packages and versions", "Paquets et versions"), ("The packages declared by the project at a date (pip, conda, Poetry, uv, renv, Julia), and those added, removed or changed between two dates.", "Les paquets déclarés par le projet à une date (pip, conda, Poetry, uv, renv, Julia), et ceux ajoutés, retirés ou changés entre deux dates.")),
+            (("Restore a version", "Restaurer une version"), ("A file goes back to an earlier version after confirmation. The state it replaces stays in the history, so the restoration can be undone.", "Un fichier revient à une version antérieure après confirmation. L'état remplacé reste dans l'historique : la restauration peut être annulée.")),
             (("Restore a whole project", "Restaurer tout un projet"), ("Put the project back in its state at a date; newer files are kept.", "Remettre le projet dans l'état d'une date ; les fichiers plus récents sont gardés.")),
             (("Export a past state", "Exporter un état passé"), ("Write the project as it was at a date into a new folder, to rerun or share it.", "Écrire le projet tel qu'il était à une date dans un nouveau dossier, pour le relancer ou le partager.")),
             (("Safe by design", "Sûr par construction"), ("If a file changes while a restoration is being confirmed, the operation is cancelled and nothing is written.", "Si un fichier change pendant qu'on confirme une restauration, l'opération est annulée et rien n'est écrit.")),
         ]))
 
     h.append(chapter("f-results", ("Origin of results", "Origine des résultats"),
-        ("For each result file a script writes (graph, table, data), R&amp;S shows the state of the scripts when it was written, and what had just changed. It is a strong clue to the code that produced it, not a proof: R&amp;S does not run the code.",
-         "Pour chaque fichier de résultat écrit par un script (graphique, tableau, données), R&amp;S montre l'état des scripts au moment de son écriture, et ce qui venait de changer. C'est un indice solide sur le code qui l'a produit, pas une preuve : R&amp;S n'exécute pas le code."),
-        shot("origin-light", ("Origin of a result: scripts at the time it was written", "Origine d'un résultat : les scripts au moment de son écriture"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+        ("For each result file a script writes (graph, table, data), R&amp;S shows the state of the scripts when it was written, and what had just changed. It is a strong clue to the code that produced it, not a proof: R&amp;S does not know which script wrote the file.",
+         "Pour chaque fichier de résultat écrit par un script (graphique, tableau, données), R&amp;S montre l'état des scripts au moment de son écriture, et ce qui venait de changer. C'est un indice solide sur le code qui l'a produit, pas une preuve : R&amp;S ne sait pas quel script a écrit le fichier."),
+        shot("origin-light", ("Origin of a result: what had changed before it was written", "Origine d'un résultat : ce qui avait changé avant son écriture"), real),
         [
-            (("20 result formats", "20 formats de résultats"), ("Images, PDF, tables and scientific data files: PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT and more.", "Images, PDF, tableaux et fichiers de données scientifiques : PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT et d'autres.")),
+            (("20 result file types", "20 types de résultats"), ("Images, PDF, tables and scientific data files: PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT and more.", "Images, PDF, tableaux et fichiers de données scientifiques : PNG, SVG, PDF, CSV, Excel, Parquet, HDF5, NetCDF, NumPy, RDS, MAT et d'autres.")),
             (("Every write dated", "Chaque écriture datée"), ("Each write of a result receives a date, a size and a SHA-256 fingerprint. The file itself is never copied.", "Chaque écriture d'un résultat reçoit une date, une taille et une empreinte SHA-256. Le fichier lui-même n'est jamais copié.")),
             (("The scripts of that moment", "Les scripts de ce moment"), ("For each write: every tracked file as it was, and the scripts changed since the previous write.", "Pour chaque écriture : chaque fichier suivi tel qu'il était, et les scripts modifiés depuis l'écriture précédente.")),
-            (("Late writes flagged", "Écritures tardives signalées"), ("A result file written long after the last change to the scripts is flagged, so that a stale result is not mistaken for a fresh one.", "Un fichier de résultat écrit longtemps après la dernière modification des scripts est signalé, pour ne pas prendre un résultat ancien pour un nouveau.")),
-            (("Export the exact state", "Exporter l'état exact"), ("The project as it was when a result file was written can be exported to a new folder.", "Le projet tel qu'il était à l'écriture d'un fichier de résultat s'exporte dans un nouveau dossier.")),
-            (("Session report", "Rapport de séance"), ("One self-contained page per session or period: changed files and their differences, notes, milestones and results. Printable to PDF.", "Une page autonome par séance ou par période : fichiers modifiés et leurs différences, notes, repères et résultats. Imprimable en PDF.")),
+            (("Late writes flagged", "Écritures tardives signalées"), ("A write that R&amp;S noticed only afterwards, because it was closed for example, is flagged: some changes may be missing.", "Une écriture que R&amp;S n'a remarquée qu'après coup, parce qu'il était fermé par exemple, est signalée : des changements peuvent manquer.")),
+            (("Results in a gallery", "Les résultats en galerie"), ("One page shows every result of the project, with its image or its curve.", "Une page montre tous les résultats du projet, avec leur image ou leur courbe.")),
+            (("Export the exact state", "Exporter l'état exact"), ("The project as it was when a result file was written can be restored, exported to a new folder or marked with a milestone.", "Le projet tel qu'il était à l'écriture d'un fichier de résultat se restaure, s'exporte dans un nouveau dossier ou se marque d'un repère.")),
         ]))
 
     h.append(chapter("f-jupyter", ("Jupyter notebooks", "Notebooks Jupyter"),
-        ("Notebooks are read as what they are, a sequence of cells, and not as a block of JSON.",
-         "Les notebooks se lisent pour ce qu'ils sont, une suite de cellules, et non comme un bloc de JSON."),
-        shot("notebook-light", ("A notebook shown cell by cell", "Un notebook affiché cellule par cellule"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+        ("Notebooks are read as what they are, a sequence of cells, and not as a block of JSON. R&amp;S does not run them: Jupyter stays the place for that.",
+         "Les notebooks se lisent pour ce qu'ils sont, une suite de cellules, et non comme un bloc de JSON. R&amp;S ne les exécute pas : Jupyter reste l'endroit pour cela."),
+        shot("notebook-light", ("Two versions of a notebook compared cell by cell", "Deux versions d'un notebook comparées cellule par cellule"), real),
         [
-            (("Cells view", "Vue par cellules"), ("Code and text cells are shown in order, with their type.", "Les cellules de code et de texte s'affichent dans l'ordre, avec leur type.")),
+            (("Cells and outputs", "Cellules et sorties"), ("Code and text cells are shown in order, with their outputs, texts and images.", "Les cellules de code et de texte s'affichent dans l'ordre, avec leurs sorties, textes et images.")),
             (("Comparison on cells", "Comparaison sur les cellules"), ("Differences are computed on code and text. Outputs are counted, not compared, so that a re-run does not drown the real changes.", "Les différences portent sur le code et le texte. Les sorties sont comptées, pas comparées, pour qu'une réexécution ne noie pas les vrais changements.")),
             (("Search in cells", "Recherche dans les cellules"), ("Search through time reads the content of cells.", "La recherche dans le temps lit le contenu des cellules.")),
-            (("Kept byte for byte", "Gardé octet pour octet"), ("The file is stored exactly as saved. The raw JSON remains available.", "Le fichier est gardé exactement tel qu'enregistré. Le JSON brut reste consultable.")),
+            (("Kept byte for byte", "Gardé octet pour octet"), ("The file is stored exactly as saved. The raw text remains available.", "Le fichier est gardé exactement tel qu'enregistré. Le texte brut reste consultable.")),
             (("Assistance without outputs", "Assistance sans les sorties"), ("A notebook sent to an AI model goes without its outputs, which may hold data.", "Un notebook envoyé à un modèle d'IA part sans ses sorties, qui peuvent contenir des données.")),
         ]))
 
     lean_src = p + "assets/formats/mono/lean.svg"
     lean_extra = '<div class="lean-row">%s</div>' % "".join(
         '<div class="lean-card" style="--c:%s"><h4>%s</h4><p>%s</p></div>' % (c, t(*a), t(*b)) for c, a, b in [
-            ("#1E7A4C", ("Verified", "Vérifié"), ("No error, no sorry, no added axiom: Lean accepted every proof in the file.", "Aucune erreur, aucun sorry, aucun axiome ajouté : Lean a accepté toutes les preuves du fichier.")),
-            ("#8A5300", ("Incomplete", "Incomplet"), ("No error, but a step is still assumed: a sorry, or an axiom added in the project, named with the statements that use it.", "Aucune erreur, mais une étape reste admise : un sorry, ou un axiome ajouté dans le projet, nommé avec les énoncés qui l'utilisent.")),
-            ("#B3261E", ("Errors", "Erreurs"), ("Lean rejected the file; its messages are shown with their line.", "Lean a rejeté le fichier ; ses messages s'affichent avec leur ligne.")),
-            ("#686D75", ("Stopped", "Arrêté"), ("The check exceeded the project's time limit (120 s by default).", "La vérification a dépassé la limite de temps du projet (120 s par défaut).")),
+            ("#1E7A4C", ("Accepted", "Acceptée"), ("No error, no <code>sorry</code>, no added axiom: Lean accepted every proof in the file.", "Aucune erreur, aucun <code>sorry</code>, aucun axiome ajouté : Lean a accepté toutes les preuves du fichier.")),
+            ("#8A5300", ("Incomplete", "Incomplète"), ("No error, but a step is still assumed: a <code>sorry</code>, or an added axiom, named with the statements that use it.", "Aucune erreur, mais une étape reste admise : un <code>sorry</code>, ou un axiome ajouté, nommé avec les énoncés qui l'utilisent.")),
+            ("#B3261E", ("Refused", "Refusée"), ("Lean found errors; a click on a message leads to its line.", "Lean a trouvé des erreurs ; un clic sur un message mène à sa ligne.")),
+            ("#686D75", ("Out of time", "Temps dépassé"), ("The check exceeded the project's time limit (120 s by default).", "La vérification a dépassé la limite de temps du projet (120 s par défaut).")),
         ])
     h.append(chapter("f-lean", ("Lean 4 proofs", "Preuves Lean 4"),
         ("AI can now write proofs. A proof written in Lean is settled only once Lean accepts it. R&amp;S checks a Lean file in one click and keeps the result with the exact version checked, whoever wrote it, the researcher or an AI.",
          "L'IA sait maintenant écrire des preuves. Une preuve écrite en Lean n'est acquise qu'une fois acceptée par Lean. R&amp;S vérifie un fichier Lean en un clic et garde le résultat avec la version exacte vérifiée, quel que soit son auteur, chercheur ou IA."),
         '<div><span class="lean-mark" aria-hidden="true" style="display:block;-webkit-mask-image:url(\'%s\');mask-image:url(\'%s\')"></span><p class="body">%s</p></div>' % (lean_src, lean_src,
-            t("Lean is a proof assistant used in mathematics and computer science. When a proof relies on an axiom added in the project, or on <code>native_decide</code>, R&amp;S says so.",
-              "Lean est un assistant de preuve utilisé en mathématiques et en informatique. Quand une preuve repose sur un axiome ajouté dans le projet, ou sur <code>native_decide</code>, R&amp;S le signale.")),
+            t("Lean is a proof assistant used in mathematics and computer science. When a proof relies on an added axiom, or on <code>native_decide</code>, R&amp;S says so.",
+              "Lean est un assistant de preuve utilisé en mathématiques et en informatique. Quand une preuve repose sur un axiome ajouté, ou sur <code>native_decide</code>, R&amp;S le signale.")),
         [
-            (("On request only", "À la demande seulement"), ("Checking is off by default and allowed project by project. It runs only when the researcher asks.", "La vérification est désactivée par défaut et s'autorise projet par projet. Elle ne se lance qu'à la demande du chercheur.")),
+            (("On request only", "À la demande seulement"), ("Checking is off by default and allowed project by project. Lean runs what the file contains: only files of known origin should be checked.", "La vérification est désactivée par défaut et s'autorise projet par projet. Lean exécute ce que contient le fichier : il ne faut vérifier que des fichiers dont on connaît l'origine.")),
             (("The researcher's own Lean", "Le Lean du chercheur"), ("R&amp;S calls the Lean installed on the computer, with the project's own setup.", "R&amp;S appelle le Lean installé sur l'ordinateur, avec la configuration du projet.")),
-            (("Result kept in history", "Résultat gardé dans l'historique"), ("Each check is attached to the version it checked, and can be read again later.", "Chaque vérification est attachée à la version vérifiée, et se relit plus tard.")),
+            (("Result kept in history", "Résultat gardé dans l'historique"), ("Each check is attached to the version it checked. When the file changes, R&amp;S says that the result is older than the text.", "Chaque vérification est attachée à la version vérifiée. Quand le fichier change, R&amp;S dit que le résultat est plus ancien que le texte.")),
+            (("From a text to Lean", "D'un texte à Lean"), ("The assistant can translate a statement and its proof into Lean. The translation becomes a file, to be checked by Lean and read again by the researcher.", "L'assistant peut traduire un énoncé et sa preuve en Lean. La traduction devient un fichier, à faire vérifier par Lean et à relire par le chercheur.")),
         ], lean_extra))
 
-    levels = '<ol class="levels">%s</ol>' % "".join('<li><b>%s</b><h4>%s</h4><p>%s</p></li>' % (n, t(*a), t(*b)) for n, a, b in [
-        ("0", ("Disabled", "Désactivée"), ("Nothing is ever sent. The default.", "Rien n'est jamais envoyé. C'est le réglage par défaut.")),
-        ("1", ("Local", "Locale"), ("Only a model installed on the computer. Nothing leaves it.", "Seulement un modèle installé sur l'ordinateur. Rien n'en sort.")),
-        ("2", ("Local or Mistral AI", "Locale ou Mistral AI"), ("Adds Mistral AI, a French company.", "Ajoute Mistral AI, entreprise française.")),
-        ("3", ("Any provider", "Tout fournisseur"), ("Adds ChatGPT, Claude, Gemini or another compatible service.", "Ajoute ChatGPT, Claude, Gemini ou un autre service compatible.")),
-    ])
-    h.append(chapter("f-assist", ("AI assistance", "Assistance IA"),
-        ("An assistant that answers questions about the project's history, within limits set by the project and with every request shown before it leaves.",
-         "Un assistant qui répond aux questions sur l'histoire du projet, dans les limites fixées par le projet et avec chaque requête montrée avant son départ."),
-        shot("assist-settings-light", ("Assistance settings: sensitivity level and provider", "Réglages de l'assistance : niveau de sensibilité et fournisseur"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+    h.append(chapter("f-state", ("State of the research", "État de la recherche"),
+        ("R&amp;S reads the theorems, lemmas, proofs and cross-references in the documents, and says where the work stands. It is computed on the computer, without AI.",
+         "R&amp;S lit les théorèmes, les lemmes, les preuves et les renvois des documents, et dit où en est le travail. Tout est calculé sur l'ordinateur, sans IA."),
+        shot("state-light", ("Statements of an article and what each proof relies on", "Les énoncés d'un article et ce sur quoi chaque preuve repose"), real),
         [
-            (("Ask about a version", "Questionner une version"), ("Ask a question about a precise version of a file.", "Poser une question sur une version précise d'un fichier.")),
-            (("Explain a change", "Expliquer un changement"), ("In comparison mode, ask what changed and its likely effect on the results.", "En mode comparaison, demander ce qui a changé et son effet probable sur les résultats.")),
-            (("Summarise a session", "Résumer une séance"), ("From the journal, get a summary of the work done in a session.", "Depuis le journal, obtenir un résumé du travail fait pendant une séance.")),
-            (("Suggest a milestone name", "Proposer un nom de repère"), ("A short name is proposed; the researcher corrects it before placing the milestone.", "Un nom court est proposé ; le chercheur le corrige avant de poser le repère.")),
-            (("Keep an answer", "Garder une réponse"), ("An answer can be saved as a note on the version.", "Une réponse peut être gardée comme note de la version.")),
-            (("Test the connection", "Tester la connexion"), ("A fixed message, with nothing from the project, checks address, model and key.", "Un message fixe, sans rien du projet, vérifie l'adresse, le modèle et la clé.")),
-            (("Fixed addresses", "Adresses fixées"), ("For named services the address is set by R&amp;S: a key entered for Claude can only go to Anthropic.", "Pour les services nommés, l'adresse est fixée par R&amp;S : une clé saisie pour Claude ne peut partir que chez Anthropic.")),
-            (("See, confirm, record", "Voir, confirmer, consigner"), ("Exact request shown, secrets to confirm by typing, every sending logged without its content.", "Requête exacte affichée, secrets à confirmer en tapant, chaque envoi consigné sans son contenu.")),
-            (("A level per project", "Un niveau par projet"), ("The project decides where its content may go:", "Le projet décide où son contenu peut aller :")),
+            (("Proved or not", "Démontré ou non"), ("Which statements have a proof, and which are still to be proved. A written proof counts as done, whether it is right or wrong.", "Quels énoncés ont une preuve, et lesquels restent à démontrer. Une preuve rédigée compte pour faite, qu'elle soit juste ou non.")),
+            (("What rests on what", "Ce qui repose sur quoi"), ("A graph shows which statement is used by which proof, and what depends on a statement still without a proof.", "Un graphe montre quel énoncé sert à quelle preuve, et ce qui dépend d'un énoncé encore sans preuve.")),
+            (("Circular proofs", "Preuves qui tournent en rond"), ("A proof that relies on its own conclusion, through other statements, is pointed out.", "Une preuve qui s'appuie sur sa propre conclusion, à travers d'autres énoncés, est signalée.")),
+            (("Problems, leads and notes", "Problèmes, pistes et notes"), ("Open problems, leads with where each one stands, and notes to come back to are listed together.", "Les problèmes ouverts, les pistes avec leur avancement et les notes à reprendre sont listés ensemble.")),
+        ]))
+
+    levels = '<p class="body measure" style="margin-top:36px">%s</p><ol class="levels">%s</ol>' % (
+        t("For a model of their own, the researcher first says how far the content of the project may go:", "Pour son propre modèle, le chercheur dit d'abord jusqu'où le contenu du projet peut aller :"),
+        "".join('<li><b>%s</b><h4>%s</h4><p>%s</p></li>' % (n, t(*a), t(*b)) for n, a, b in [
+        ("0", ("Nowhere", "Nulle part"), ("Nothing is ever sent. The default.", "Rien n'est jamais envoyé. C'est le réglage par défaut.")),
+        ("1", ("On this computer", "Sur cet ordinateur"), ("Only a model installed on the computer. Nothing leaves it.", "Seulement un modèle installé sur l'ordinateur. Rien n'en sort.")),
+        ("2", ("Local or Mistral AI", "Local ou Mistral AI"), ("Adds Mistral AI, a French company.", "Ajoute Mistral AI, entreprise française.")),
+        ("3", ("Any service", "Tout service"), ("Adds ChatGPT, Claude, Gemini or another compatible service, even outside Europe.", "Ajoute ChatGPT, Claude, Gemini ou un autre service compatible, même hors d'Europe.")),
+    ]))
+    h.append(chapter("f-assist", ("The assistant", "L'assistant"),
+        ("An assistant beside the open file. It is answered either by the researcher's own model, or by the agents that R&amp;S or the lab provides. Its answers can be wrong: the window says so, and an answer can be contested.",
+         "Un assistant à côté du fichier ouvert. Il s'appuie soit sur le modèle du chercheur, soit sur les agents fournis par R&amp;S ou par le laboratoire. Ses réponses peuvent être fausses : la fenêtre le rappelle, et une réponse peut être contestée."),
+        shot("request-light", ("The exact text shown before it is sent to a local model", "Le texte exact montré avant son envoi à un modèle local"), ("The exact text, before it leaves for a model on the computer. Real screen, fictitious data.", "Le texte exact, avant son départ vers un modèle de l'ordinateur. Écran réel, données fictives.")),
+        [
+            (("Explain", "Expliquer"), ("What a program computes, what a statement says, what a data file contains.", "Ce que calcule un programme, ce que dit un énoncé, ce que contient un fichier de données.")),
+            (("Help forward", "Aider à avancer"), ("A hint, directions or a written solution: the researcher chooses how much help they want.", "Un indice, des directions ou une solution rédigée : le chercheur choisit combien d'aide il veut.")),
+            (("Review and look for flaws", "Relire et chercher les failles"), ("A proof step by step, a program with its limit cases; counterexamples and hidden hypotheses.", "Une preuve étape par étape, un programme et ses cas limites ; des contre-exemples et des hypothèses cachées.")),
+            (("Search arXiv", "Chercher sur arXiv"), ("Published works that touch on the text (agents only).", "Des travaux publiés qui touchent au texte (agents seulement).")),
+            (("Explain a change", "Expliquer un changement"), ("What changed between two versions, and its likely effect on the results.", "Ce qui a changé entre deux versions, et son effet probable sur les résultats.")),
+            (("Summarise a session", "Résumer une séance"), ("From the journal or between two dates; the assistant can also propose the name of a milestone.", "Depuis le journal ou entre deux dates ; l'assistant peut aussi proposer le nom d'un repère.")),
+            (("See, confirm, record", "Voir, confirmer, consigner"), ("With the researcher's own model, the exact text is shown before it leaves, and each sending is logged without its content.", "Avec le modèle du chercheur, le texte exact est montré avant son départ, et chaque envoi est consigné sans son contenu.")),
+            (("Keep an answer", "Garder une réponse"), ("An answer can be saved as a note on the version it is about.", "Une réponse peut être gardée comme note de la version dont elle parle.")),
+            (("Models of one's own", "Son propre modèle"), ("Ollama, LM Studio, llama.cpp, Mistral AI, OpenAI, Anthropic, Google, or a compatible service. A test message, with nothing from the project, checks address, model and key.", "Ollama, LM Studio, llama.cpp, Mistral AI, OpenAI, Anthropic, Google, ou un service compatible. Un message d'essai, sans rien du projet, vérifie l'adresse, le modèle et la clé.")),
         ], levels))
 
-    h.append(chapter("f-protect", ("Protection of the history", "Protection de l'historique"),
-        ("The history contains unpublished work. It can be encrypted, cleaned of a secret and checked for damage.",
-         "L'historique contient du travail non publié. Il peut être chiffré, débarrassé d'un secret et vérifié."),
-        shot("assist-preview-light", ("The exact request shown before sending", "La requête exacte affichée avant l'envoi"), ("Real screen, fictitious data.", "Écran réel, données fictives.")),
+    h.append(chapter("f-agents", ("Agents that look for links", "Des agents qui cherchent des liens"),
+        ("Two works can say the same thing in two different vocabularies without their authors knowing. The agents compare the texts opened to them and propose precise links: what corresponds to what, by which theorem, and what each side gains.",
+         "Deux travaux peuvent dire la même chose dans deux vocabulaires différents sans que leurs auteurs le sachent. Les agents comparent les textes qu'on leur ouvre et proposent des liens précis : ce qui correspond à quoi, par quel théorème, et ce que chacun y gagne."),
+        shot("access-light", ("Choice of the folders open to the agents, folder by folder", "Le choix des dossiers ouverts aux agents, dossier par dossier"), ("Who may compare what, folder by folder. Real screen, fictitious data.", "Qui peut comparer quoi, dossier par dossier. Écran réel, données fictives.")),
         [
-            (("Passphrase encryption", "Chiffrement par phrase de passe"), ("A passphrase of at least 10 characters encrypts all content (XChaCha20-Poly1305, key derived by Argon2id).", "Une phrase de passe d'au moins 10 caractères chiffre tous les contenus (XChaCha20-Poly1305, clé dérivée par Argon2id).")),
-            (("Recovery code", "Code de secours"), ("A recovery code of 8 groups of 4 characters is shown once, to be kept on paper.", "Un code de secours de 8 groupes de 4 caractères est affiché une seule fois, à garder sur papier.")),
-            (("Locked until unlocked", "Verrouillé jusqu'au déverrouillage"), ("Without the passphrase, file names and dates stay visible but no content can be read, and capture waits.", "Sans la phrase de passe, noms et dates restent visibles mais aucun contenu n'est lisible, et la capture attend.")),
+            (("Closed at first", "Fermé au départ"), ("Each file or folder is opened to one's own agents, to a group or to R&amp;S. Images and settings files are never sent.", "Chaque fichier ou dossier s'ouvre à ses propres agents, à un groupe ou à R&amp;S. Les images et les fichiers de réglages ne sont jamais envoyés.")),
+            (("A second agent refutes", "Un second agent réfute"), ("Each proposal goes to another agent, from another company when possible, asked to refute it. It then searches arXiv to see whether the link is already published.", "Chaque proposition passe à un autre agent, d'une autre entreprise si possible, chargé de la réfuter. Il cherche ensuite sur arXiv si le lien est déjà publié.")),
+            (("An estimated reliability", "Une fiabilité estimée"), ("Each finding carries a percentage, the more cautious of the two agents' figures. It is their estimate, not a measure.", "Chaque découverte porte un pourcentage, le plus prudent des deux agents. C'est leur estimation, pas une mesure.")),
+            (("Rare by nature", "Rares par nature"), ("A common field or a shared vocabulary is not a link. It is normal that findings are few.", "Un domaine commun ou un vocabulaire partagé n'est pas un lien. Il est normal que les découvertes soient rares.")),
+            (("PDF files read too", "Les PDF aussi"), ("Their text is extracted on the computer and only the text is sent. R&amp;S says which PDF files cannot be read, such as scans.", "Leur texte est extrait sur l'ordinateur, et lui seul est envoyé. R&amp;S dit quels PDF ne peuvent pas être lus, comme les pages numérisées.")),
+            (("Models of the lab", "Les modèles du laboratoire"), ("Agents from Anthropic, OpenAI, Google or Mistral AI, or a model running on the lab's own server.", "Des agents d'Anthropic, d'OpenAI, de Google ou de Mistral AI, ou un modèle qui tourne sur le serveur du laboratoire.")),
+        ]))
+
+    h.append(chapter("f-leads", ("Open leads", "Les pistes ouvertes"),
+        ("Beyond proved links, the agents propose directions that nobody has carried through, even when their outcome is unknown. A lead is dropped only for a concrete reason, never because it is unproved.",
+         "Au-delà des liens démontrés, les agents proposent des directions que personne n'a menées au bout, même quand on ignore si elles aboutiront. Une piste n'est écartée que pour une raison concrète, jamais parce qu'elle n'est pas démontrée."),
+        shot("work-light", ("A lead opened as a file, with beginnings proposed beside it", "Une piste ouverte comme un fichier, avec des commencements proposés à côté"), ("Working on a lead. Real screen, fictitious data; example written in advance.", "Le travail sur une piste. Écran réel, données fictives ; exemple rédigé à l'avance.")),
+        [
+            (("Keep or set aside", "Garder ou écarter"), ("A finding is kept at the top of the list, or set aside with a reason: already known, wrong, off topic. This can be undone, and the reasons are sent to no AI.", "Une découverte se garde en haut de la liste, ou s'écarte avec une raison : déjà connu, faux, hors sujet. Cela se défait, et les raisons ne sont envoyées à aucune IA.")),
+            (("Work on a lead", "Travailler sur une piste"), ("R&amp;S creates a file with room to write, and beside it beginnings drawn from the lead: a computation, a proof, a reading, an obstacle to examine.", "R&amp;S crée un fichier où écrire librement, et à côté des commencements tirés de la piste : un calcul, une démonstration, une lecture, un obstacle à examiner.")),
+            (("From a lead to a program", "D'une piste à un programme"), ("For a computation, a program is created beside the lead, in the language most used in the project.", "Pour un calcul, un programme est créé à côté de la piste, dans le langage le plus utilisé du projet.")),
+            (("Where each lead stands", "Où en est chaque piste"), ("Under study, helped, or leads nowhere: the state of the research keeps track of it.", "À l'étude, m'a fait avancer, ou n'aboutit pas : l'état de la recherche en garde la trace.")),
+        ]))
+
+    h.append(chapter("f-groups", ("Groups of researchers", "Groupes de chercheurs"),
+        ("Researchers can form a closed group whose agents compare the works that each member opens to it. Entering a group opens nothing.",
+         "Des chercheurs peuvent former un groupe fermé, dont les agents comparent les travaux que chaque membre lui ouvre. Entrer dans un groupe n'ouvre rien."),
+        None,
+        [
+            (("Entering takes two steps", "Une entrée en deux temps"), ("An invitation link, then the agreement of the person who runs the group.", "Un lien d'invitation, puis l'accord de la personne qui organise le groupe.")),
+            (("Read, not changed", "Lire, sans modifier"), ("Members can read what is opened to the group, and cannot change it. Closing a folder withdraws it.", "Les membres peuvent lire ce qui est ouvert au groupe, sans le modifier. Refermer un dossier le retire.")),
+            (("Across groups, with R&amp;S", "Au-delà du groupe, avec R&amp;S"), ("Participants who agree can have their works compared with everybody's. None can read another's text: each learns only that a link exists and with whom, until both authors agree to share it.", "Les participants qui l'acceptent font comparer leurs travaux à ceux de tous. Aucun ne lit le texte d'un autre : chacun apprend seulement qu'un lien existe et avec qui, jusqu'à ce que les deux auteurs acceptent de l'échanger.")),
+            (("A service installed by the lab", "Un service installé par le laboratoire"), ("A group on several computers needs a common service on a server of the lab. There is no public online service today.", "Un groupe sur plusieurs ordinateurs demande un service commun, sur un serveur du laboratoire. Il n'existe pas de service public en ligne aujourd'hui.")),
+            (("Try it alone", "Essayer seul"), ("Fictitious researchers and two findings written in advance show how a group works, without sending anything.", "Des chercheurs fictifs et deux découvertes rédigées à l'avance montrent le fonctionnement d'un groupe, sans rien envoyer.")),
+        ]))
+
+    h.append(chapter("f-protect", ("Protection of the history", "Protection de l'historique"),
+        ("The history contains unpublished work. It can be encrypted, cleaned of a secret and checked for damage. The encryption has not been audited yet.",
+         "L'historique contient du travail non publié. Il peut être chiffré, débarrassé d'un secret et vérifié. Le chiffrement n'a pas encore été audité."),
+        None,
+        [
+            (("Passphrase encryption", "Chiffrement par phrase secrète"), ("A passphrase of at least 10 characters encrypts the content of the versions, the notes and the names of milestones (XChaCha20-Poly1305, key derived by Argon2id).", "Une phrase secrète d'au moins 10 caractères chiffre le contenu des versions, les notes et les noms des repères (XChaCha20-Poly1305, clé dérivée par Argon2id).")),
+            (("Recovery code", "Code de secours"), ("A recovery code of 8 groups of 4 characters is shown once, to be kept on paper. Without the passphrase or the code, the history is lost.", "Un code de secours de 8 groupes de 4 caractères est affiché une seule fois, à garder sur papier. Sans la phrase ni le code, l'historique est perdu.")),
+            (("Locked until unlocked", "Verrouillé jusqu'au déverrouillage"), ("Without the passphrase, file names and dates stay visible but no content can be read, and capture waits.", "Sans la phrase secrète, noms et dates restent visibles mais aucun contenu n'est lisible, et la capture attend.")),
             (("Change the passphrase", "Changer de phrase"), ("The passphrase can be changed, or reset with the recovery code.", "La phrase se change, ou se remplace avec le code de secours.")),
-            (("Erase a content", "Effacer un contenu"), ("A secret is removed from every version that holds it, even in other projects, after typing ERASE. Versions remain, marked as erased.", "Un secret est retiré de toutes les versions qui le contiennent, même dans d'autres projets, après avoir tapé EFFACER. Les versions restent, marquées « effacé ».")),
-            (("Integrity check", "Vérifier l'intégrité"), ("A command checks that every stored content still matches its fingerprint.", "Une commande vérifie que chaque contenu stocké correspond toujours à son empreinte.")),
+            (("Erase a content", "Effacer un contenu"), ("A secret is removed from every version that holds it, even in other projects, after a typed confirmation. Versions remain, with their date and size.", "Un secret est retiré de toutes les versions qui le contiennent, même dans d'autres projets, après avoir tapé EFFACER. Les versions restent, avec leur date et leur taille.")),
+            (("Integrity check", "Vérifier l'intégrité"), ("A button reads every stored content again and compares it with its fingerprint.", "Un bouton relit tous les contenus stockés et les compare à leur empreinte.")),
         ]))
 
     h.append(chapter("f-keep", ("Space, retention and export", "Place, conservation et export"),
         ("The history stays light and always leaves with the lab.", "L'historique reste léger et part toujours avec le laboratoire."),
         None,
         [
-            (("Space used", "Place prise"), ("See how much space the history takes, project by project.", "Voir la place prise par l'historique, projet par projet.")),
-            (("Retention rules", "Règles de conservation"), ("Thin older versions with a rule, for example: everything for 30 days, then one a day, then one a week. Only on request, after a preview; no rule by default.", "Alléger les anciennes versions selon une règle, par exemple : tout pendant 30 jours, puis une par jour, puis une par semaine. Seulement sur demande, après un aperçu ; aucune règle par défaut.")),
+            (("Space used", "Place prise"), ("See how much space the history takes, in all and for the project.", "Voir la place prise par l'historique, au total et pour le projet.")),
+            (("Retention rules", "Règles de conservation"), ("Everything is kept by default. A rule can thin older versions, for example: everything for 30 days, then one a day for a year, then one a week. Only on request, after a preview.", "Tout est gardé par défaut. Une règle peut alléger les anciennes versions, par exemple : tout pendant 30 jours, puis une par jour pendant un an, puis une par semaine. Seulement sur demande, après un aperçu.")),
+            (("What a rule never removes", "Ce qu'une règle n'enlève jamais"), ("The latest version of each file, those with a note, the files at each milestone and those behind a result that still exists.", "La dernière version de chaque fichier, celles qui ont une note, les fichiers à chaque repère et ceux dont vient un résultat encore présent.")),
             (("Open export", "Export ouvert"), ("One file per version, laid out like the project, with <code>index.csv</code>, <code>index.json</code> and a README. Readable without R&amp;S.", "Un fichier par version, rangé comme le projet, avec <code>index.csv</code>, <code>index.json</code> et un mode d'emploi. Lisible sans R&amp;S.")),
             (("Stored outside the project", "Rangé hors du projet"), ("The history lives in the user's account, never inside the work folders.", "L'historique est rangé dans le compte de l'utilisateur, jamais dans les dossiers de travail.")),
         ]))
@@ -684,13 +798,29 @@ def page():
         ("Details that make the software pleasant to use every day.", "Les détails qui rendent le logiciel agréable à utiliser tous les jours."),
         None,
         [
-            (("Light and dark themes", "Thèmes clair et sombre"), ("With colours in the code.", "Avec la coloration du code.")),
-            (("Keyboard first", "Au clavier"), ("Shortcuts for every common action: compare (Ctrl/Cmd+D), journal (Ctrl/Cmd+J), search (Ctrl/Cmd+Shift+F), milestone (Ctrl/Cmd+Shift+M).", "Des raccourcis pour chaque action courante : comparer (Ctrl/Cmd+D), journal (Ctrl/Cmd+J), recherche (Ctrl/Cmd+Maj+F), repère (Ctrl/Cmd+Maj+M).")),
-            (("Built-in help", "Aide intégrée"), ("A quick reference with F1, and messages that say what to do.", "Un aide-mémoire avec F1, et des messages qui disent quoi faire.")),
+            (("Two examples to start with", "Deux exemples pour commencer"), ("A mathematics project and a computation project, ready to open; the second comes with a history already filled. Everything can be tried without risk.", "Un projet de mathématiques et un projet de calcul, prêts à ouvrir ; le second arrive avec un historique déjà rempli. Tout peut être essayé sans risque.")),
+            (("Light and dark themes", "Thèmes clair et sombre"), ("Or the colours of the system, with colours in the code.", "Ou les couleurs du système, avec la coloration du code.")),
+            (("Keyboard first", "Au clavier"), ("Run (F5), compile (Ctrl/Cmd+Enter), search the project (Ctrl/Cmd+P), journal (Ctrl/Cmd+Shift+J), search through time (Ctrl/Cmd+Shift+F), milestone (Ctrl/Cmd+Shift+M).", "Exécuter (F5), compiler (Ctrl/Cmd+Entrée), chercher dans le projet (Ctrl/Cmd+P), journal (Ctrl/Cmd+Maj+J), recherche dans le temps (Ctrl/Cmd+Maj+F), repère (Ctrl/Cmd+Maj+M).")),
+            (("Built-in help", "Aide intégrée"), ("The guide and a quick reference (F1), and messages that say what to do.", "Le guide et un aide-mémoire (F1), et des messages qui disent quoi faire.")),
             (("Interface in French", "Interface en français"), ("Menus, messages and help are in French.", "Menus, messages et aide sont en français.")),
-            (("Command line", "Ligne de commande"), ("<code>rs-cli</code> uses the same history: session report, encryption, retention, log of AI sendings, space used.", "<code>rs-cli</code> utilise le même historique : rapport de séance, chiffrement, conservation, journal des envois à l'IA, place prise.")),
-            (("Three systems, one behaviour", "Trois systèmes, un même comportement"), ("Linux, Windows and macOS, built and tested automatically on each change.", "Linux, Windows et macOS, compilés et testés automatiquement à chaque modification.")),
+            (("Beside Git", "À côté de Git"), ("R&amp;S does not replace Git. It keeps a simple history, without commits or branches, and works in a folder that already uses Git.", "R&amp;S ne remplace pas Git. Il garde un historique simple, sans commits ni branches, et marche dans un dossier qui utilise déjà Git.")),
         ]))
+
+    # Status and limits
+    h.append('''
+<section class="chap wrap" id="status" aria-labelledby="status-h">
+  <div class="measure"><h3 class="h3" id="status-h">%s</h3><p class="body" style="margin-top:14px">%s</p></div>
+  %s
+</section>''' % (t("Status and limits", "État et limites"),
+        t("Version 0.4 dates from December 2026 and is in development. This is what is known of it today.", "La version 0.4 date de décembre 2026 et elle est en développement. Voici ce qu'on en sait aujourd'hui."),
+        fl([
+            (("Checked on Linux", "Vérifiée sur Linux"), ("559 automated tests passed on 24 December 2026. The real window was used on a virtual screen, not yet in an ordinary desktop session.", "559 tests automatiques réussis le 24 décembre 2026. La fenêtre réelle a été utilisée sur un écran virtuel, pas encore dans une session de bureau ordinaire.")),
+            (("Windows and macOS: to be checked", "Windows et macOS : à vérifier"), ("Version 0.3 was tried on both. Version 0.4 is built for them, but its window has not been opened there yet.", "La version 0.3 a été essayée sur les deux. La version 0.4 est prévue pour eux, mais sa fenêtre n'y a pas encore été ouverte.")),
+            (("AI: first trials only", "IA : premiers essais seulement"), ("The functions that use AI were tried with two open models on one computer, then corrected; the corrected version has only met simulated answers. No online company has answered it yet.", "Les fonctions d'IA ont été essayées avec deux modèles ouverts sur un ordinateur, puis corrigées ; la version corrigée n'a reçu que des réponses simulées. Aucune entreprise en ligne ne lui a encore répondu.")),
+            (("Not for confidential data", "Pas de données confidentielles"), ("The encryption has not been audited. As long as it has not, R&amp;S must not be used on confidential data.", "Le chiffrement n'a pas été audité. Tant qu'il ne l'est pas, R&amp;S ne doit pas servir sur des données confidentielles.")),
+            (("One researcher, one computer", "Un chercheur, un ordinateur"), ("Two people cannot write in the same file at once, and two computers do not synchronise. R&amp;S records nothing while it is closed.", "On ne peut pas écrire à plusieurs dans un même fichier, et deux ordinateurs ne se synchronisent pas. R&amp;S n'enregistre rien quand il est fermé.")),
+            (("Not distributed yet", "Pas encore distribuée"), ("The installers are not signed, there is no automatic update, and access is by invitation.", "Les installateurs ne sont pas signés, il n'y a pas de mise à jour automatique, et l'accès se fait sur invitation.")),
+        ])))
 
     # Deployment
     h.append('''
@@ -714,14 +844,14 @@ def page():
             ("1", ("Research architecture", "Architecture de recherche"), ("Mapping the team's research processes with them.", "Cartographier avec l'équipe ses processus de recherche."),
              [("Roles and limits of agents", "Rôles et limites des agents"), ("Supervision and validation rules", "Règles de supervision et de validation")]),
             ("2", ("Software deployment", "Déploiement du logiciel"), ("Installed in the institution's environment and connected through defined interfaces.", "Installé dans l'environnement de l'institution et relié par des interfaces définies."),
-             [("Connectors to existing tools and data", "Connecteurs vers les outils et données existants"), ("Access control under internal policy", "Contrôle d'accès conforme à la politique interne")]),
+             [("Agents and AI models on the lab's own server", "Agents et modèles d'IA sur le serveur du laboratoire"), ("Connectors to existing tools and data", "Connecteurs vers les outils et données existants"), ("Access control under internal policy", "Contrôle d'accès conforme à la politique interne")]),
             ("3", ("Scientific adoption", "Adoption scientifique"), ("Researchers learn to supervise agents, read research traces and validate results.", "Les chercheurs apprennent à superviser des agents, à lire les traces de recherche et à valider les résultats."),
              [("Pilot projects first", "Projets pilotes d'abord"), ("Ongoing support after deployment", "Accompagnement continu après le déploiement")]),
         ]),
         t("Stays in place", "Reste en place"),
         "".join("<li>%s</li>" % t(*x) for x in [("Compute clusters and HPC allocations", "Clusters de calcul et allocations HPC"), ("Data warehouses and lab information systems", "Entrepôts de données et systèmes d'information du laboratoire"), ("Scientific software and in-house code", "Logiciels scientifiques et code interne"), ("Review and publication procedures", "Procédures de relecture et de publication")]),
         t("Added by R&amp;S", "Ajouté par R&amp;S"),
-        "".join("<li>%s</li>" % t(*x) for x in [("Coordinated research agents", "Agents de recherche coordonnés"), ("Supervision interface", "Interface de supervision"), ("Persistent research memory", "Mémoire de recherche persistante"), ("Verification and traceability of results", "Vérification et traçabilité des résultats")])))
+        "".join("<li>%s</li>" % t(*x) for x in [("One window to write, compute and prove", "Une fenêtre pour écrire, calculer et prouver"), ("Coordinated research agents", "Agents de recherche coordonnés"), ("Supervision interface", "Interface de supervision"), ("Persistent research memory", "Mémoire de recherche persistante"), ("Verification and traceability of results", "Vérification et traçabilité des résultats")])))
 
     # Vision
     h.append('''
@@ -774,7 +904,7 @@ def page():
        t("Institutions", "Institutions"), t("Labs, institutes and R&amp;D departments that want to frame its use.", "Laboratoires, instituts et départements de R&amp;D qui veulent encadrer son usage."),
        t("Technical partners", "Partenaires techniques"), t("Scientific computing, research software, AI infrastructure.", "Calcul scientifique, logiciel de recherche, infrastructure d'IA."),
        MAIL, MAIL, MAIL, t("Address copied.", "Adresse copiée."), t("Copy the address", "Copier l'adresse"),
-       p, V, t("Presentation (PDF)", "Présentation (PDF)"),
+       p, V, t("Presentation (PDF, French)", "Présentation (PDF)"),
        t("France · Founded in 2026", "France · Fondée en 2026"),
        t("Back to top", "Haut de page"), other, t("fr", "en"), t("fr", "en"), t("fr", "en"), t("Français", "English"),
        p, V))
