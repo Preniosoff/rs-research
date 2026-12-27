@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comprendre prend du temps</title>
+<meta name="claude:search" content="Page d'introduction du site de R&S. Elle présente l'enjeu avant le logiciel : la recherche, la vérification et l'arrivée de l'IA, avec de grandes photos de nature et de terrain sur fond blanc et vert.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="La recherche repose sur ce qu'on peut vérifier. L'IA change la vitesse, pas cette règle.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(../assets/fonts/inter-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-weight: 400 600; font-display: swap; src: url(../assets/fonts/source-serif-4-latin.woff2) format('woff2'); }
+:root { color-scheme: light; --ink: #16211a; --soft: #48554c; --forest: #17352a; --leaf: #cfe3b4; --side: max(24px, 6vw); }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { background: #fff; color: var(--ink); font: 18px/1.65 'Inter', system-ui, sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+img { display: block; width: 100%; height: auto; }
+h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6.4vw, 92px); line-height: 1.02; max-width: 11ch; }
+h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.08; }
+p { max-width: 34em; }
+a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; }
+
+.open { position: relative; min-height: min(100svh, 980px); display: flex; flex-direction: column; color: #fff; background: #1b2a1f url(img/foret.jpg) 50% 60% / cover; }
+.open::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 20 13 / .62), rgb(10 20 13 / .1) 70%), linear-gradient(0deg, rgb(10 20 13 / .6), transparent 45%), linear-gradient(rgb(10 20 13 / .7), transparent 24%); }
+.open > * { position: relative; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px var(--side); }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 600 22px/1 'Source Serif 4', Georgia, serif; }
+.brand img { width: 32px; }
+header a:last-child { color: inherit; font-size: 16px; text-underline-offset: 5px; padding-block: 10px; }
+.open div { margin-top: auto; padding: 40px var(--side) clamp(48px, 8vh, 96px); }
+.open p { margin-top: 24px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 30em; }
+
+.question { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; padding-left: var(--side); }
+.question img { height: 100%; min-height: 520px; object-fit: cover; object-position: 55% 50%; -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); }
+.question p, .proof p { margin-top: 22px; color: var(--soft); }
+
+.field { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; padding: clamp(28px, 4vw, 56px) var(--side) clamp(72px, 9vw, 130px); }
+.field img { height: clamp(300px, 36vw, 560px); object-fit: cover; }
+figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+
+.proof { background: var(--forest); color: #fff; padding: clamp(72px, 9vw, 130px) var(--side); }
+.proof p { color: #dbe6da; }
+.proof dl { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); margin: clamp(44px, 5vw, 72px) 0; }
+.proof dt { font: 400 clamp(56px, 8vw, 112px)/1 'Source Serif 4', Georgia, serif; color: var(--leaf); letter-spacing: -.03em; }
+.proof dd { margin: 14px 0 0; max-width: 27em; line-height: 1.55; }
+.proof dd a { display: block; margin-top: 8px; font-size: 15px; color: #b9cbb9; text-underline-offset: 3px; }
+
+.close { min-height: min(92svh, 860px); display: flex; flex-direction: column; justify-content: center; padding: 72px var(--side); background: #cfd6d2 url(img/riviere.jpg) 40% 100% / cover; }
+.close div { background: #fff; padding: clamp(28px, 4vw, 56px); max-width: 640px; margin-left: auto; }
+.close h2 { font-size: clamp(30px, 3.2vw, 44px); }
+.close p { margin-top: 18px; color: var(--soft); }
+.go { display: inline-block; margin-top: 28px; padding: 15px 26px; background: var(--forest); color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; }
+.go:hover { background: #0f261d; }
+footer { padding: 28px var(--side); font-size: 14px; line-height: 1.6; color: var(--soft); }
+footer p { max-width: none; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .open { background-position: 62% 60%; }
+  .question { grid-template-columns: 1fr; padding: 72px 0 0; }
+  .question > div { padding-inline: var(--side); }
+  .question img { min-height: 0; aspect-ratio: 1; -webkit-mask: linear-gradient(transparent, #000 18%); mask: linear-gradient(transparent, #000 18%); }
+  .field, .proof dl { grid-template-columns: 1fr; }
+  .field { padding-top: 24px; gap: 32px; }
+  .close { padding: 45vh 0 0; } .close div { max-width: none; }
+}
+</style>
+</head>
+<body>
+<section class="open">
+  <header>
+    <a class="brand" href="#"><img src="../assets/emblem-dark.svg" alt="" width="32" height="34">R&amp;S</a>
+    <a href="../fr/">Le logiciel</a>
+  </header>
+  <div>
+    <h1>Comprendre prend du temps.</h1>
+    <p>Observer, mesurer, se tromper, recommencer. La recherche avance lentement, parce qu'elle ne garde que ce que d'autres peuvent vérifier.</p>
+  </div>
+</section>
+
+<main>
+  <section class="question">
+    <div>
+      <h2>Tout commence par une question.</h2>
+      <p>Comment un renard trouve-t-il une souris cachée sous la neige ? Pourquoi une suite de nombres se comporte-t-elle ainsi ? Au départ, personne ne sait si la réponse existe.</p>
+      <p>Viennent ensuite les carnets, les mesures, les calculs, les preuves reprises dix fois. La plupart des pistes n'aboutissent pas. On les note quand même : elles font partie du résultat.</p>
+    </div>
+    <img src="img/renard.jpg" alt="Un renard roux assis dans la neige, à Yellowstone" width="1024" height="683">
+  </section>
+
+  <section class="field">
+    <figure>
+      <img src="img/terrain.jpg" alt="Une personne, de dos, vérifie un filet dans les hautes herbes" width="1024" height="683">
+      <figcaption>Yellowstone. L'équipe qui étudie les oiseaux du parc vérifie ses filets.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/aile.jpg" alt="Deux mains déplient avec précaution l'aile d'un bruant" width="1024" height="683">
+      <figcaption>L'aile d'un bruant chanteur, examinée à la main.</figcaption>
+    </figure>
+  </section>
+
+  <section class="proof">
+    <h2>L'IA accélère la recherche.<br>Pas la vérification.</h2>
+    <p>Une IA rédige, calcule et propose en quelques secondes. Relire, refaire et comprendre demande toujours du temps, et ce n'était déjà pas facile avant elle.</p>
+    <dl>
+      <div>
+        <dt>70 %</dt>
+        <dd>Plus de 70 % des 1 576 chercheurs qui ont répondu à une enquête avaient déjà échoué à reproduire l'expérience d'un autre.
+          <a href="https://www.nature.com/articles/533452a">Nature, 2016. Réponses volontaires, avant l'IA générative.</a></dd>
+      </div>
+      <div>
+        <dt>13,5 %</dt>
+        <dd>Au moins 13,5 % des résumés d'articles biomédicaux de 2024 seraient passés par une IA, d'après leur vocabulaire.
+          <a href="https://doi.org/10.1126/sciadv.adt3813">Science Advances, 2025. Estimation basse, sur PubMed.</a></dd>
+      </div>
+    </dl>
+    <p>Se servir de l'IA n'est pas un problème en soi. Le problème commence quand on ne sait plus d'où vient un résultat, ni qui l'a vérifié.</p>
+  </section>
+
+  <section class="close">
+    <div>
+      <h2>La décision doit rester au chercheur.</h2>
+      <p>Savoir ce qui a changé, et quand. Pouvoir remonter d'un résultat au calcul qui l'a produit. Choisir ce qu'une IA a le droit de lire.</p>
+      <p>C'est pour cela que nous construisons R&amp;S.</p>
+      <a class="go" href="../fr/">Découvrir le logiciel</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Photos : National Park Service, parc de Yellowstone (A. Falgoust, J. W. Frank, A. Hooker), domaine public. Le National Park Service n'est pas associé à R&amp;S.</p>
+</footer>
+</body>
+</html>
