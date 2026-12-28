@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 6 216 228" width="216" height="228" role="img" aria-label="R&amp;S">
+  <title>R&amp;S — Research &amp; Supervision</title>
+  <g stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M208.3 69.0 L120.0 18.0 L31.7 69.0 L88.2 101.6 L120.0 83.3 L151.8 101.6 Z" fill="#9DB3C6"/>
+    <path d="M31.7 69.0 L88.2 101.6 L88.2 138.4 L120.0 156.7 L120.0 222.0 L31.7 171.0 Z" fill="#16324A"/>
+    <path d="M208.3 69.0 L151.8 101.6 L151.8 138.4 L120.0 156.7 L120.0 222.0 L208.3 171.0 Z" fill="#14161A"/>
+    <path d="M120.0 120.0 L88.2 138.4 L120.0 156.7 L151.8 138.4 Z" fill="#9DB3C6"/>
+    <path d="M120.0 83.3 L88.2 101.6 L88.2 138.4 L120.0 120.0 Z" fill="#14161A"/>
+    <path d="M120.0 83.3 L151.8 101.6 L151.8 138.4 L120.0 120.0 Z" fill="#16324A"/>
+  </g>
+</svg>
