@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>R&amp;S, un atelier pour la recherche</title>
+<meta name="claude:search" content="Projet de nouveau site pour le logiciel de recherche R&amp;S. Menu fixe, mode clair et sombre, huit écrans du logiciel à parcourir, un essai où l'on choisit les phrases qu'une IA pourrait lire, questions fréquentes et contact. Grandes photos couleur de banquise, de nuit étoilée et de prairie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="emblem.svg">
+<link rel="stylesheet" href="fonts.css">
+<script>try{const t=localStorage.getItem('rs-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d25);--ink:light-dark(#0e2530,#eef5f6);--soft:light-dark(#4b626c,#a9bec5);--line:light-dark(#d5e0e3,#29424c);--ice:light-dark(#e6f3f4,#12303a);--card:light-dark(#fff,#12262f);--sea:#0f3a49;--teal:light-dark(#0f7583,#6accd6);--red:#d63a17;--pick:light-dark(#ffe3d9,#5b2a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,92px)}h2{font-size:clamp(34px,4.3vw,58px)}h3{font-size:25px;line-height:1.15}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(64px,8.5vw,124px)}
+.in{max-width:36em;margin-top:16px;color:var(--soft);font-size:20px}
+:focus-visible{outline:3px solid #e8663f;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:8px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#b52d0e}
+.btn.alt{background:#fff;color:#0e2530}.btn.alt:hover{background:#dcebee}
+/* menu */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 27px 'Playfair Display',Georgia,serif;text-decoration:none;margin-right:auto}.logo img{height:34px}
+.top nav{display:flex;align-items:center;gap:26px}.top nav a{text-decoration:none;font-size:17px;padding:12px 0}.top nav a:hover,.top nav a.on{color:var(--teal);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.top .btn{min-height:44px;padding:0 18px;font-size:17px}.ic{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;display:grid;place-items:center}.ic:hover{background:var(--ice)}
+#mb{display:none}
+/* ouverture */
+.hero{position:relative;overflow:hidden;color:#fff;padding:0;background:#0f3a49}
+.hero>img{width:100%;height:min(82vh,820px);min-height:600px;object-fit:cover;object-position:40% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a2a3600 30%,#082430e0)}
+.hero>div{position:absolute;z-index:1;left:0;right:0;bottom:clamp(34px,5vw,64px)}
+.hero p{font-size:21px;max-width:34em;margin:18px 0 26px}.hero .bs{display:flex;flex-wrap:wrap;gap:12px}
+/* problème */
+.pb{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}.pb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:18px}.pb p{margin-top:8px;color:var(--soft)}
+/* logiciel */
+#logiciel{background:var(--ice)}
+.exp{display:grid;grid-template-columns:330px 1fr;gap:34px;margin-top:40px;align-items:start}
+[role=tablist]{display:grid;gap:4px}
+[role=tab]{text-align:left;border:0;background:none;border-radius:8px;padding:12px 16px;font-weight:600;min-height:48px}
+[role=tab]:hover{background:color-mix(in srgb,var(--teal) 12%,transparent)}[role=tab][aria-selected=true]{background:var(--sea);color:#fff}
+.ecran{border:0;padding:0;background:none;display:block;width:100%;cursor:zoom-in;position:relative}.ecran img{width:100%;aspect-ratio:1800/1013;object-fit:contain;background:var(--card);border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 44px #0f3a4926}
+.ecran span{position:absolute;right:14px;bottom:14px;background:var(--sea);color:#fff;border-radius:6px;padding:5px 12px;font-size:15px}
+.exp h3{margin-top:22px}.exp [role=tabpanel] p{margin-top:8px;max-width:44em}.exp small{display:block;margin-top:10px;color:var(--soft);font-size:15px}
+dialog{border:0;padding:0;width:min(1600px,96vw);max-width:none;max-height:94vh;margin:auto;background:var(--card);color:var(--ink);border-radius:10px;overflow:auto}dialog::backdrop{background:#04141bd9}dialog img{width:100%}dialog button{position:sticky;top:10px;float:right;margin:10px;z-index:2}
+/* essai */
+.es{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:40px;background:var(--card)}
+.es>div{padding:clamp(20px,2.6vw,36px)}.es h3{font:600 19px 'Instrument Sans',sans-serif;letter-spacing:0;margin-bottom:14px}
+.ph{display:grid;gap:4px}.ph button{text-align:left;border:0;background:none;border-radius:6px;padding:9px 12px;font-size:19px;line-height:1.45;min-height:44px}.ph button:hover{background:var(--ice)}.ph button[aria-pressed=true]{background:var(--pick);box-shadow:inset 4px 0 var(--red)}
+.es .d{background:var(--sea);color:#fff;display:flex;flex-direction:column}
+.dest{display:grid;gap:4px;border:0;padding:0}.dest label{display:flex;gap:11px;align-items:center;min-height:44px}.dest input{width:20px;height:20px;accent-color:#ff8a66}
+.env{margin-top:20px;background:#fff;color:#0e2530;border-radius:8px;padding:18px;flex:1;min-height:215px}.env b{display:block;margin-bottom:8px}.env p+p{margin-top:8px}.env .n{color:#4b626c;font-size:16px;margin-top:14px;border-top:1px solid #d5e0e3;padding-top:10px}
+.lien{border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;margin-right:22px}
+/* données */
+.nuit{position:relative;background:#101a14;color:#fff;overflow:hidden}.nuit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:brightness(1.5) saturate(1.15)}.nuit::after{content:"";position:absolute;inset:0;background:#0a141066}.nuit .w{position:relative;z-index:1}.nuit .in{color:#e3ebe3}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:52px}.g4 div{border-top:2px solid #ffffff90;padding-top:16px}.g4 p{margin-top:8px;font-size:17px}
+/* état, questions */
+.et{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(34px,6vw,90px)}
+.et ul{list-style:none;padding:0;margin-top:26px}.et li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:13px 0}.et li b{text-align:right}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1;color:var(--teal)}[open]>summary::after{content:"−"}details p{padding-bottom:20px;color:var(--soft);max-width:38em}
+/* contact */
+.ct{position:relative;color:#fff;background:#25343b}.ct>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.ct::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a2028d9,#0a202830)}.ct .w{position:relative;z-index:1}.ct .in{color:#fff}.ct .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+footer{padding:34px 0 46px;font-size:16px;color:var(--soft)}footer .w{display:grid;gap:14px}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding:8px 0}footer small{font-size:14.5px}
+.sombre{display:none}:root[data-theme=dark] .sombre{display:block}:root[data-theme=dark] .clair{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sombre{display:block}:root:not([data-theme=light]) .clair{display:none}}
+@media(max-width:1080px){.g4{grid-template-columns:1fr 1fr}.exp{grid-template-columns:minmax(0,1fr);gap:22px}[role=tablist]{display:flex;overflow-x:auto;gap:8px;padding-bottom:8px}[role=tab]{flex:none;background:var(--card)}
+#mb{display:grid}.top .w{gap:10px}.top nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 16px}.top nav.o{display:flex}.top nav a{border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.pb,.es,.et,.g4{grid-template-columns:minmax(0,1fr)}.hero>img{object-position:29% 100%;height:86vh;transform:scale(1.4);transform-origin:32% 100%}h1{font-size:40px}.hero p{font-size:19px}.g4{gap:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="#haut"><img class="clair" src="emblem.svg" alt=""><img class="sombre" src="emblem-dark.svg" alt="">R&amp;S</a>
+<nav id="nav" aria-label="Principale"><a href="#probleme">Le problème</a><a href="#logiciel">Le logiciel</a><a href="#essai">Essayer</a><a href="#donnees">Vos données</a><a href="#questions">Questions</a><a href="https://preniosoff.github.io/rs-research/" lang="en" hreflang="en">English</a></nav>
+<button class="ic" id="th" aria-label="Changer entre clair et sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<a class="btn" href="#contact">Nous écrire</a>
+<button class="ic" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+<main id="haut">
+<div class="hero"><img src="marche.webp" alt="Deux chercheurs minuscules marchent sur une banquise trouée de mares turquoise"><div class="w"><h1>L’IA va vite.<br>La recherche garde le cap.</h1><p>R&amp;S est un atelier pour les chercheurs : écrire, calculer, vérifier et retrouver chaque étape, avec ou sans IA.</p><div class="bs"><a class="btn" href="#logiciel">Voir le logiciel</a><a class="btn alt" href="#essai">Essayer une fonction</a></div></div></div>
+
+<section id="probleme"><div class="w"><h2>Le paysage a changé en quelques années</h2><p class="in">Beaucoup de chercheurs utilisent déjà l’IA, souvent seuls et sans règle commune. Elle aide vraiment. Elle pose aussi trois problèmes.</p>
+<div class="pb"><div><img src="banquise.webp" alt="La banquise en morceaux, sous un ciel qui se reflète dans l’eau"><h3>On ne sait plus d’où vient un résultat</h3><p>Une réponse arrive en quelques secondes, juste ou fausse, avec la même assurance.</p></div><div><img src="carnet.webp" alt="Une main trace un croquis dans un carnet posé sur la neige"><h3>Le chemin se perd</h3><p>Le carnet disait ce qu’on avait essayé. Une conversation avec une IA se ferme, et la trace disparaît.</p></div><div><img src="terrain.webp" alt="Une personne penchée sur de hautes herbes vertes"><h3>Le travail part ailleurs</h3><p>Des années de terrain peuvent finir sur des serveurs dont le laboratoire ne sait presque rien.</p></div></div></div></section>
+
+<section id="logiciel"><div class="w"><h2>Que voulez-vous faire ?</h2><p class="in">Choisissez une tâche, l’écran correspondant s’affiche. Cliquez dessus pour l’agrandir.</p><div class="exp"><div role="tablist" aria-label="Tâches" id="tl"></div><div role="tabpanel" id="tp" aria-live="polite"><button class="ecran" id="ec"><img class="clair" id="ic" alt=""><img class="sombre" id="is" alt=""><span>Agrandir</span></button><h3 id="ft"></h3><p id="fp"></p><small>Écran réel du logiciel, données fictives.</small></div></div></div></section>
+
+<section id="essai"><div class="w"><h2>Choisissez ce que l’IA a le droit de lire</h2><p class="in">Cliquez sur les phrases de ce carnet. À droite, vous voyez exactement ce qu’elle lirait.</p>
+<div class="es"><div><h3>Carnet de terrain (exemple inventé)</h3><div class="ph" id="ph"></div><button class="lien" id="tt">Tout choisir</button><button class="lien" id="rz">Tout retirer</button></div>
+<div class="d"><fieldset class="dest"><legend style="font-weight:600;font-size:19px;margin-bottom:8px">Qui peut répondre ?</legend><label><input type="radio" name="d" id="d0" value="0">Personne, je travaille sans IA</label><label><input type="radio" name="d" id="d1" value="1" checked>Un modèle sur mon ordinateur</label><label><input type="radio" name="d" id="d2" value="2">Mistral AI, entreprise française</label><label><input type="radio" name="d" id="d3" value="3">Un autre service, à mon choix</label></fieldset><div class="env" id="env" aria-live="polite"></div></div></div>
+<p style="margin-top:14px;color:var(--soft);font-size:16px">Démonstration : cette page n’envoie rien et n’appelle aucune IA.</p></div></section>
+
+<section class="nuit" id="donnees"><img src="nuit.webp" alt=""><div class="w"><h2>Votre travail reste le vôtre</h2><p class="in">L’IA est éteinte au départ. Tout le reste fonctionne sans elle.</p><div class="g4"><div><h3>Sur votre ordinateur</h3><p>Vos fichiers restent dans vos dossiers, et l’historique à côté. R&amp;S n’en garde aucune copie.</p></div><div><h3>Rien sans votre accord</h3><p>Un texte ne part que si vous le demandez, ou si vous avez ouvert ce fichier aux agents.</p></div><div><h3>Une trace de tout</h3><p>Chaque envoi à votre modèle est noté : la date, la destination et les fichiers.</p></div><div><h3>Libre de partir</h3><p>Tout l’historique s’exporte en fichiers ordinaires, lisibles sans R&amp;S.</p></div></div></div></section>
+
+<section id="questions"><div class="w et"><div><h2>Où en est-on ?</h2><p class="in">Le logiciel existe et se perfectionne. Voici son état, sans l’embellir.</p><ul><li>Version actuelle<b>0.4, décembre 2026</b></li><li>Linux<b>Tests automatiques réussis</b></li><li>macOS et Windows<b>Version 0.4 à vérifier</b></li><li>Audit de sécurité<b>Pas encore fait</b></li><li>Accès<b>Sur invitation</b></li></ul></div>
+<div id="q"><details open><summary>Faut-il utiliser l’IA ?</summary><p>Non. Écrire, lancer ses programmes, garder l’historique et vérifier une preuve se font sans aucune IA.</p></details><details><summary>Dois-je changer mes outils ?</summary><p>Non. R&amp;S s’ouvre sur un dossier existant. Vous pouvez continuer avec votre éditeur habituel : les changements sont enregistrés quand R&amp;S est ouvert.</p></details><details><summary>Pour quelles disciplines ?</summary><p>Toutes celles où l’on écrit, calcule ou démontre. Onze langages se lancent depuis la fenêtre, dont Python, R, Julia et MATLAB.</p></details><details><summary>L’IA peut-elle modifier mes fichiers ?</summary><p>Les agents n’y écrivent rien. Ils proposent, et une piste ne devient un fichier que si vous le demandez.</p></details><details><summary>Puis-je y mettre des données confidentielles ?</summary><p>Pas encore. Le chiffrement existe, mais aucun audit indépendant ne l’a vérifié.</p></details><details><summary>Qui est derrière R&amp;S ?</summary><p>Une jeune équipe française. Nous cherchons des chercheurs prêts à regarder le logiciel et à nous dire ce qui manque.</p></details></div></div></section>
+
+<section class="ct" id="contact"><img src="horizon.webp" alt=""><div class="w"><h2>Montrez-nous comment vous travaillez</h2><p class="in">Nous vous montrons R&amp;S, vous nous dites ce qui vous servirait vraiment.</p><div class="bs"><a class="btn" href="mailto:aboulkerjoseph@gmail.com?subject=R%26S">aboulkerjoseph@gmail.com</a><button class="btn alt" id="cp">Copier l’adresse</button><a class="btn alt" href="https://preniosoff.github.io/rs-research/docs/presentation/RS-dossier.pdf">Présentation (PDF)</a></div></div></section>
+</main>
+<footer><div class="w"><nav aria-label="Pied de page"><a href="#probleme">Le problème</a><a href="#logiciel">Le logiciel</a><a href="#essai">Essayer</a><a href="#donnees">Vos données</a><a href="#questions">Questions</a><a href="#haut">Haut de page</a></nav><span>R&amp;S, Research &amp; Supervision. France, 2026.</span><small>Photographies : NASA, mission ICESCAPE, océan Arctique, 2011 (banquise, carnet, horizon) ; NASA/Bill Ingalls (nuit) ; National Park Service, Yellowstone (prairie). Ces organismes ne sont pas liés à R&amp;S.</small></div></footer>
+<dialog id="dg" aria-label="Écran agrandi"><button class="btn" id="dx">Fermer</button><img id="di" alt=""></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+// menu et thème
+const mb=$('mb'),nav=$('nav'),menu=o=>{nav.classList.toggle('o',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>menu(!nav.classList.contains('o'));nav.onclick=e=>e.target.closest('a')&&menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('o')){menu(false);mb.focus()}});
+const dark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+$('th').onclick=()=>{R.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('rs-theme',R.dataset.theme)}catch{}};
+const vus=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('main section').forEach(s=>vus.observe(s));
+// écrans
+const T=[['write','Écrire un article','Le texte à gauche, le PDF à droite. Vos fichiers restent des fichiers ordinaires, lisibles partout.'],['run','Lancer un calcul','Onze langages, avec les outils déjà installés sur votre ordinateur. Le résultat s’ouvre à côté.'],['compare','Retrouver une version','Chaque état passé se relit, se compare à aujourd’hui et se remet en place, sans perdre la version actuelle.'],['origin','Savoir d’où vient un graphique','R&S montre l’état des programmes au moment où le graphique a été écrit. C’est un indice solide, pas une preuve.'],['lean','Vérifier une preuve','Une preuve écrite en Lean, par vous ou par une IA, est contrôlée en un clic. Le résultat est gardé avec la version vérifiée.'],['request','Demander à une IA','Le texte exact s’affiche avant de partir vers votre modèle. Vous l’envoyez, ou non.'],['link','Trouver des liens entre travaux','Des agents comparent les textes que vous leur ouvrez. Un second agent essaie de réfuter chaque lien. Fonction à l’essai.'],['state','Voir ce qui reste à faire','Ce qui est démontré, ce qui manque, et ce qui repose dessus. Tout est calculé sans IA.']];
+let cur=0;const tl=$('tl');
+T.forEach((t,i)=>{const b=document.createElement('button');b.role='tab';b.id='t-'+t[0];b.textContent=t[1];b.setAttribute('aria-controls','tp');b.onclick=()=>go(i);tl.append(b)});
+const tabs=[...tl.children];
+function go(i,f){cur=(i+T.length)%T.length;const t=T[cur];tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===cur);b.tabIndex=j===cur?0:-1});$('ic').src=`e/${t[0]}-light.webp`;$('is').src=`e/${t[0]}-dark.webp`;$('ic').alt=$('is').alt='Écran de R&S : '+t[1];$('ft').textContent=t[1];$('fp').textContent=t[2];$('tp').setAttribute('aria-labelledby','t-'+t[0]);if(f)tabs[cur].focus();const b=tabs[cur];if(tl.scrollWidth>tl.clientWidth)tl.scrollTo({left:b.offsetLeft-tl.offsetLeft-20,behavior:'smooth'})}
+tl.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d,true)}};go(0);
+$('ec').onclick=()=>{$('di').src=`e/${T[cur][0]}-${dark()?'dark':'light'}.webp`;$('di').alt='Écran de R&S : '+T[cur][1];$('dg').showModal()};
+$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>e.target===$('dg')&&$('dg').close();
+// essai
+const P=['Troisième jour sur la glace, vent faible, ciel couvert.','La mare la plus sombre est aussi la plus chaude.','Je me demande si la couleur de l’eau suffit à prévoir la fonte.','Camille pense que non, nous en reparlerons.','Prochaine sortie : même endroit, même heure, avec deux capteurs.'],on=new Set([2]);
+const ph=$('ph');P.forEach((p,i)=>{const b=document.createElement('button');b.id='p'+i;b.textContent=p;b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);draw()};ph.append(b)});
+const N=['','le modèle de votre ordinateur, sans passer par Internet','Mistral AI','le service de votre choix'];
+function draw(){[...ph.children].forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i)));const d=+document.querySelector('[name=d]:checked').value,E=$('env');E.textContent='';const add=(g,t,c)=>{const x=document.createElement(g);x.textContent=t;if(c)x.className=c;E.append(x)};
+const n=P.length-on.size,r=n===0?'Tout le carnet est choisi.':n===1?'1 phrase reste hors de portée de l’IA.':n+' phrases restent hors de portée de l’IA.';
+if(!d){add('b','Rien ne part');add('p','Aucune IA ne peut répondre. Le reste du logiciel fonctionne normalement.')}
+else if(!on.size){add('b','Rien ne part');add('p','Choisissez au moins une phrase à gauche.')}
+else{add('b','Serait lu par '+N[d]);[...on].sort().forEach(i=>add('p','« '+P[i]+' »'));add('p',r,'n')}}
+document.querySelectorAll('[name=d]').forEach(x=>x.onchange=draw);$('tt').onclick=()=>{P.forEach((_,i)=>on.add(i));draw()};$('rz').onclick=()=>{on.clear();draw()};draw();
+// contact
+$('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('aboulkerjoseph@gmail.com')}catch{ok=false}$('cp').textContent=ok?'Adresse copiée':'Copie impossible ici';setTimeout(()=>$('cp').textContent='Copier l’adresse',2500)};
+}
+</script>
+</body></html>
